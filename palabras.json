@@ -1,0 +1,7415 @@
+[
+ {
+  "nivel": "A1",
+  "en": "apple",
+  "es": "manzana",
+  "emoji": "🍎",
+  "frase": "I eat an apple every morning."
+ },
+ {
+  "nivel": "A1",
+  "en": "bread",
+  "es": "pan",
+  "emoji": "🍞",
+  "frase": "We need bread for the sandwiches."
+ },
+ {
+  "nivel": "A1",
+  "en": "water",
+  "es": "agua",
+  "emoji": "💧",
+  "frase": "Can I have a glass of water, please?"
+ },
+ {
+  "nivel": "A1",
+  "en": "milk",
+  "es": "leche",
+  "emoji": "🥛",
+  "frase": "There is milk in the fridge."
+ },
+ {
+  "nivel": "A1",
+  "en": "egg",
+  "es": "huevo",
+  "emoji": "🥚",
+  "frase": "I'd like an egg for breakfast."
+ },
+ {
+  "nivel": "A1",
+  "en": "cheese",
+  "es": "queso",
+  "emoji": "🧀",
+  "frase": "She likes cheese on her pizza."
+ },
+ {
+  "nivel": "A1",
+  "en": "chicken",
+  "es": "pollo",
+  "emoji": "🍗",
+  "frase": "We're having chicken and rice tonight."
+ },
+ {
+  "nivel": "A1",
+  "en": "fish",
+  "es": "pescado",
+  "emoji": "🐟",
+  "frase": "My father cooks fish on Fridays."
+ },
+ {
+  "nivel": "A1",
+  "en": "rice",
+  "es": "arroz",
+  "emoji": "🍚",
+  "frase": "Do you want rice or potatoes?"
+ },
+ {
+  "nivel": "A1",
+  "en": "coffee",
+  "es": "café",
+  "emoji": "☕",
+  "frase": "I drink coffee before work."
+ },
+ {
+  "nivel": "A1",
+  "en": "tea",
+  "es": "té",
+  "emoji": "🍵",
+  "frase": "A cup of tea with lemon, please."
+ },
+ {
+  "nivel": "A1",
+  "en": "sugar",
+  "es": "azúcar",
+  "emoji": "🍬",
+  "frase": "Do you take sugar in your coffee?"
+ },
+ {
+  "nivel": "A1",
+  "en": "salt",
+  "es": "sal",
+  "emoji": "🧂",
+  "frase": "This soup needs more salt."
+ },
+ {
+  "nivel": "A1",
+  "en": "breakfast",
+  "es": "desayuno",
+  "emoji": "🥞",
+  "frase": "I have breakfast at seven."
+ },
+ {
+  "nivel": "A1",
+  "en": "lunch",
+  "es": "comida (del mediodía)",
+  "emoji": "🥪",
+  "frase": "We eat lunch at school."
+ },
+ {
+  "nivel": "A1",
+  "en": "dinner",
+  "es": "cena",
+  "emoji": "🍽️",
+  "frase": "Dinner is ready!"
+ },
+ {
+  "nivel": "A1",
+  "en": "house",
+  "es": "casa",
+  "emoji": "🏠",
+  "frase": "They live in a big house."
+ },
+ {
+  "nivel": "A1",
+  "en": "door",
+  "es": "puerta",
+  "emoji": "🚪",
+  "frase": "Please close the door."
+ },
+ {
+  "nivel": "A1",
+  "en": "window",
+  "es": "ventana",
+  "emoji": "🪟",
+  "frase": "Open the window, it's hot."
+ },
+ {
+  "nivel": "A1",
+  "en": "table",
+  "es": "mesa",
+  "emoji": "🪑",
+  "frase": "Your keys are on the table."
+ },
+ {
+  "nivel": "A1",
+  "en": "chair",
+  "es": "silla",
+  "emoji": "🪑",
+  "frase": "Sit on that chair."
+ },
+ {
+  "nivel": "A1",
+  "en": "bed",
+  "es": "cama",
+  "emoji": "🛏️",
+  "frase": "I go to bed at eleven."
+ },
+ {
+  "nivel": "A1",
+  "en": "kitchen",
+  "es": "cocina",
+  "emoji": "🍳",
+  "frase": "Mum is in the kitchen."
+ },
+ {
+  "nivel": "A1",
+  "en": "bathroom",
+  "es": "baño",
+  "emoji": "🛁",
+  "frase": "Where is the bathroom, please?"
+ },
+ {
+  "nivel": "A1",
+  "en": "garden",
+  "es": "jardín",
+  "emoji": "🌷",
+  "frase": "The children are playing in the garden."
+ },
+ {
+  "nivel": "A1",
+  "en": "key",
+  "es": "llave",
+  "emoji": "🔑",
+  "frase": "I can't find my key."
+ },
+ {
+  "nivel": "A1",
+  "en": "clock",
+  "es": "reloj de pared",
+  "emoji": "🕰️",
+  "frase": "The clock on the wall is slow."
+ },
+ {
+  "nivel": "A1",
+  "en": "phone",
+  "es": "teléfono",
+  "emoji": "📱",
+  "frase": "My phone is in my bag."
+ },
+ {
+  "nivel": "A1",
+  "en": "computer",
+  "es": "computadora",
+  "emoji": "💻",
+  "frase": "I use a computer at work."
+ },
+ {
+  "nivel": "A1",
+  "en": "book",
+  "es": "libro",
+  "emoji": "📕",
+  "frase": "This book is very interesting."
+ },
+ {
+  "nivel": "A1",
+  "en": "pen",
+  "es": "pluma",
+  "emoji": "🖊️",
+  "frase": "Can I use your pen?"
+ },
+ {
+  "nivel": "A1",
+  "en": "paper",
+  "es": "papel",
+  "emoji": "📄",
+  "frase": "Write your name on this paper."
+ },
+ {
+  "nivel": "A1",
+  "en": "bag",
+  "es": "bolsa",
+  "emoji": "👜",
+  "frase": "Her bag is blue."
+ },
+ {
+  "nivel": "A1",
+  "en": "school",
+  "es": "escuela",
+  "emoji": "🏫",
+  "frase": "My sister goes to school by bus."
+ },
+ {
+  "nivel": "A1",
+  "en": "teacher",
+  "es": "maestro",
+  "emoji": "👩‍🏫",
+  "frase": "Our teacher is from Canada."
+ },
+ {
+  "nivel": "A1",
+  "en": "student",
+  "es": "estudiante",
+  "emoji": "🧑‍🎓",
+  "frase": "He is a student at the university."
+ },
+ {
+  "nivel": "A1",
+  "en": "friend",
+  "es": "amigo",
+  "emoji": "🧑‍🤝‍🧑",
+  "frase": "Ana is my best friend."
+ },
+ {
+  "nivel": "A1",
+  "en": "family",
+  "es": "familia",
+  "emoji": "👨‍👩‍👧‍👦",
+  "frase": "I have a big family."
+ },
+ {
+  "nivel": "A1",
+  "en": "mother",
+  "es": "madre",
+  "emoji": "👩",
+  "frase": "My mother works in a bank."
+ },
+ {
+  "nivel": "A1",
+  "en": "father",
+  "es": "padre",
+  "emoji": "👨",
+  "frase": "His father is a doctor."
+ },
+ {
+  "nivel": "A1",
+  "en": "brother",
+  "es": "hermano",
+  "emoji": "👦",
+  "frase": "My brother is ten years old."
+ },
+ {
+  "nivel": "A1",
+  "en": "sister",
+  "es": "hermana",
+  "emoji": "👧",
+  "frase": "Do you have a sister?"
+ },
+ {
+  "nivel": "A1",
+  "en": "baby",
+  "es": "bebé",
+  "emoji": "👶",
+  "frase": "The baby is sleeping."
+ },
+ {
+  "nivel": "A1",
+  "en": "child",
+  "es": "niño",
+  "emoji": "🧒",
+  "frase": "Every child gets a present."
+ },
+ {
+  "nivel": "A1",
+  "en": "man",
+  "es": "hombre",
+  "emoji": "👨",
+  "frase": "That man is my uncle."
+ },
+ {
+  "nivel": "A1",
+  "en": "woman",
+  "es": "mujer",
+  "emoji": "👩",
+  "frase": "The woman in red is my boss."
+ },
+ {
+  "nivel": "A1",
+  "en": "people",
+  "es": "gente",
+  "emoji": "👥",
+  "frase": "There are a lot of people here."
+ },
+ {
+  "nivel": "A1",
+  "en": "name",
+  "es": "nombre",
+  "emoji": "📛",
+  "frase": "What's your name?"
+ },
+ {
+  "nivel": "A1",
+  "en": "doctor",
+  "es": "médico",
+  "emoji": "🧑‍⚕️",
+  "frase": "You should see a doctor."
+ },
+ {
+  "nivel": "A1",
+  "en": "police",
+  "es": "policía",
+  "emoji": "👮",
+  "frase": "Call the police!"
+ },
+ {
+  "nivel": "A1",
+  "en": "dog",
+  "es": "perro",
+  "emoji": "🐕",
+  "frase": "Their dog is very friendly."
+ },
+ {
+  "nivel": "A1",
+  "en": "cat",
+  "es": "gato",
+  "emoji": "🐈",
+  "frase": "The cat is under the bed."
+ },
+ {
+  "nivel": "A1",
+  "en": "bird",
+  "es": "pájaro",
+  "emoji": "🐦",
+  "frase": "There's a bird in that tree."
+ },
+ {
+  "nivel": "A1",
+  "en": "horse",
+  "es": "caballo",
+  "emoji": "🐎",
+  "frase": "She can ride a horse."
+ },
+ {
+  "nivel": "A1",
+  "en": "tree",
+  "es": "árbol",
+  "emoji": "🌳",
+  "frase": "We sat under a tree."
+ },
+ {
+  "nivel": "A1",
+  "en": "flower",
+  "es": "flor",
+  "emoji": "🌸",
+  "frase": "This flower smells nice."
+ },
+ {
+  "nivel": "A1",
+  "en": "sun",
+  "es": "sol",
+  "emoji": "☀️",
+  "frase": "The sun is very strong today."
+ },
+ {
+  "nivel": "A1",
+  "en": "moon",
+  "es": "luna",
+  "emoji": "🌕",
+  "frase": "Look at the moon tonight."
+ },
+ {
+  "nivel": "A1",
+  "en": "rain",
+  "es": "lluvia",
+  "emoji": "🌧️",
+  "frase": "I don't like the rain."
+ },
+ {
+  "nivel": "A1",
+  "en": "snow",
+  "es": "nieve",
+  "emoji": "❄️",
+  "frase": "There is snow on the mountains."
+ },
+ {
+  "nivel": "A1",
+  "en": "wind",
+  "es": "viento",
+  "emoji": "🌬️",
+  "frase": "The wind is cold today."
+ },
+ {
+  "nivel": "A1",
+  "en": "sea",
+  "es": "mar",
+  "emoji": "🌊",
+  "frase": "We swim in the sea in summer."
+ },
+ {
+  "nivel": "A1",
+  "en": "river",
+  "es": "río",
+  "emoji": "🏞️",
+  "frase": "A river goes through the city."
+ },
+ {
+  "nivel": "A1",
+  "en": "mountain",
+  "es": "montaña",
+  "emoji": "⛰️",
+  "frase": "That mountain is very high."
+ },
+ {
+  "nivel": "A1",
+  "en": "beach",
+  "es": "playa",
+  "emoji": "🏖️",
+  "frase": "Let's go to the beach."
+ },
+ {
+  "nivel": "A1",
+  "en": "city",
+  "es": "ciudad",
+  "emoji": "🏙️",
+  "frase": "Tokyo is a very big city."
+ },
+ {
+  "nivel": "A1",
+  "en": "street",
+  "es": "calle",
+  "emoji": "🛣️",
+  "frase": "I live on a quiet street."
+ },
+ {
+  "nivel": "A1",
+  "en": "shop",
+  "es": "tienda",
+  "emoji": "🏪",
+  "frase": "The shop opens at nine."
+ },
+ {
+  "nivel": "A1",
+  "en": "market",
+  "es": "mercado",
+  "emoji": "🧺",
+  "frase": "We buy fruit at the market."
+ },
+ {
+  "nivel": "A1",
+  "en": "bank",
+  "es": "banco",
+  "emoji": "🏦",
+  "frase": "Is there a bank near here?"
+ },
+ {
+  "nivel": "A1",
+  "en": "hospital",
+  "es": "hospital",
+  "emoji": "🏥",
+  "frase": "She works in a hospital."
+ },
+ {
+  "nivel": "A1",
+  "en": "station",
+  "es": "estación",
+  "emoji": "🚉",
+  "frase": "The station is on the left."
+ },
+ {
+  "nivel": "A1",
+  "en": "airport",
+  "es": "aeropuerto",
+  "emoji": "🛫",
+  "frase": "We're at the airport now."
+ },
+ {
+  "nivel": "A1",
+  "en": "hotel",
+  "es": "hotel",
+  "emoji": "🏨",
+  "frase": "Our hotel is near the beach."
+ },
+ {
+  "nivel": "A1",
+  "en": "restaurant",
+  "es": "restaurante",
+  "emoji": "🍴",
+  "frase": "This restaurant is very cheap."
+ },
+ {
+  "nivel": "A1",
+  "en": "car",
+  "es": "coche",
+  "emoji": "🚗",
+  "frase": "He goes to work by car."
+ },
+ {
+  "nivel": "A1",
+  "en": "bus",
+  "es": "autobús",
+  "emoji": "🚌",
+  "frase": "The bus is late again."
+ },
+ {
+  "nivel": "A1",
+  "en": "train",
+  "es": "tren",
+  "emoji": "🚆",
+  "frase": "The train leaves at six."
+ },
+ {
+  "nivel": "A1",
+  "en": "plane",
+  "es": "avión",
+  "emoji": "✈️",
+  "frase": "The plane arrives at noon."
+ },
+ {
+  "nivel": "A1",
+  "en": "bike",
+  "es": "bicicleta",
+  "emoji": "🚲",
+  "frase": "I ride my bike to school."
+ },
+ {
+  "nivel": "A1",
+  "en": "boat",
+  "es": "barco pequeño",
+  "emoji": "⛵",
+  "frase": "They have a small boat."
+ },
+ {
+  "nivel": "A1",
+  "en": "ticket",
+  "es": "boleto",
+  "emoji": "🎫",
+  "frase": "I need a ticket to London."
+ },
+ {
+  "nivel": "A1",
+  "en": "money",
+  "es": "dinero",
+  "emoji": "💵",
+  "frase": "I don't have any money."
+ },
+ {
+  "nivel": "A1",
+  "en": "day",
+  "es": "día",
+  "emoji": "📅",
+  "frase": "Have a nice day!"
+ },
+ {
+  "nivel": "A1",
+  "en": "night",
+  "es": "noche",
+  "emoji": "🌃",
+  "frase": "It's very quiet at night."
+ },
+ {
+  "nivel": "A1",
+  "en": "morning",
+  "es": "mañana",
+  "emoji": "🌅",
+  "frase": "I study in the morning."
+ },
+ {
+  "nivel": "A1",
+  "en": "afternoon",
+  "es": "tarde",
+  "emoji": "🌤️",
+  "frase": "See you this afternoon."
+ },
+ {
+  "nivel": "A1",
+  "en": "evening",
+  "es": "tarde-noche",
+  "emoji": "🌆",
+  "frase": "We watch TV in the evening."
+ },
+ {
+  "nivel": "A1",
+  "en": "week",
+  "es": "semana",
+  "emoji": "🗓️",
+  "frase": "There are seven days in a week."
+ },
+ {
+  "nivel": "A1",
+  "en": "month",
+  "es": "mes",
+  "emoji": "📆",
+  "frase": "My birthday is next month."
+ },
+ {
+  "nivel": "A1",
+  "en": "year",
+  "es": "año",
+  "emoji": "🎆",
+  "frase": "Happy new year!"
+ },
+ {
+  "nivel": "A1",
+  "en": "today",
+  "es": "hoy",
+  "emoji": "📍",
+  "frase": "Today is Monday."
+ },
+ {
+  "nivel": "A1",
+  "en": "tomorrow",
+  "es": "mañana (el día siguiente)",
+  "emoji": "⏭️",
+  "frase": "I'll call you tomorrow."
+ },
+ {
+  "nivel": "A1",
+  "en": "yesterday",
+  "es": "ayer",
+  "emoji": "⏮️",
+  "frase": "I saw her yesterday."
+ },
+ {
+  "nivel": "A1",
+  "en": "hour",
+  "es": "hora",
+  "emoji": "⏰",
+  "frase": "The film starts in an hour."
+ },
+ {
+  "nivel": "A1",
+  "en": "time",
+  "es": "tiempo / hora",
+  "emoji": "⌚",
+  "frase": "What time is it?"
+ },
+ {
+  "nivel": "A1",
+  "en": "hand",
+  "es": "mano",
+  "emoji": "✋",
+  "frase": "Put your hand up."
+ },
+ {
+  "nivel": "A1",
+  "en": "head",
+  "es": "cabeza",
+  "emoji": "🗣️",
+  "frase": "My head hurts."
+ },
+ {
+  "nivel": "A1",
+  "en": "eye",
+  "es": "ojo",
+  "emoji": "👁️",
+  "frase": "I have something in my eye."
+ },
+ {
+  "nivel": "A1",
+  "en": "mouth",
+  "es": "boca",
+  "emoji": "👄",
+  "frase": "Open your mouth, please."
+ },
+ {
+  "nivel": "A1",
+  "en": "nose",
+  "es": "nariz",
+  "emoji": "👃",
+  "frase": "His nose is red."
+ },
+ {
+  "nivel": "A1",
+  "en": "ear",
+  "es": "oreja",
+  "emoji": "👂",
+  "frase": "She said it in my ear."
+ },
+ {
+  "nivel": "A1",
+  "en": "foot",
+  "es": "pie",
+  "emoji": "🦶",
+  "frase": "My left foot hurts."
+ },
+ {
+  "nivel": "A1",
+  "en": "hair",
+  "es": "cabello",
+  "emoji": "💇",
+  "frase": "He has short hair."
+ },
+ {
+  "nivel": "A1",
+  "en": "face",
+  "es": "cara",
+  "emoji": "🙂",
+  "frase": "Wash your face."
+ },
+ {
+  "nivel": "A1",
+  "en": "shirt",
+  "es": "camisa",
+  "emoji": "👔",
+  "frase": "That shirt is too big."
+ },
+ {
+  "nivel": "A1",
+  "en": "shoe",
+  "es": "zapato",
+  "emoji": "👞",
+  "frase": "I can't find my other shoe."
+ },
+ {
+  "nivel": "A1",
+  "en": "dress",
+  "es": "vestido",
+  "emoji": "👗",
+  "frase": "She's wearing a green dress."
+ },
+ {
+  "nivel": "A1",
+  "en": "hat",
+  "es": "sombrero",
+  "emoji": "👒",
+  "frase": "It's sunny, take a hat."
+ },
+ {
+  "nivel": "A1",
+  "en": "coat",
+  "es": "abrigo",
+  "emoji": "🧥",
+  "frase": "Put on your coat, it's cold."
+ },
+ {
+  "nivel": "A1",
+  "en": "red",
+  "es": "rojo",
+  "emoji": "🔴",
+  "frase": "My favourite colour is red."
+ },
+ {
+  "nivel": "A1",
+  "en": "blue",
+  "es": "azul",
+  "emoji": "🔵",
+  "frase": "The sky is blue."
+ },
+ {
+  "nivel": "A1",
+  "en": "green",
+  "es": "verde",
+  "emoji": "🟢",
+  "frase": "He has green eyes."
+ },
+ {
+  "nivel": "A1",
+  "en": "yellow",
+  "es": "amarillo",
+  "emoji": "🟡",
+  "frase": "I want the yellow one."
+ },
+ {
+  "nivel": "A1",
+  "en": "black",
+  "es": "negro",
+  "emoji": "⚫",
+  "frase": "She drinks black coffee."
+ },
+ {
+  "nivel": "A1",
+  "en": "white",
+  "es": "blanco",
+  "emoji": "⚪",
+  "frase": "They have a white car."
+ },
+ {
+  "nivel": "A1",
+  "en": "big",
+  "es": "grande",
+  "emoji": "🐘",
+  "frase": "Elephants are very big."
+ },
+ {
+  "nivel": "A1",
+  "en": "small",
+  "es": "pequeño",
+  "emoji": "🐜",
+  "frase": "I live in a small flat."
+ },
+ {
+  "nivel": "A1",
+  "en": "new",
+  "es": "nuevo",
+  "emoji": "🆕",
+  "frase": "I've got a new job."
+ },
+ {
+  "nivel": "A1",
+  "en": "old",
+  "es": "viejo",
+  "emoji": "🧓",
+  "frase": "This is an old photo."
+ },
+ {
+  "nivel": "A1",
+  "en": "good",
+  "es": "bueno",
+  "emoji": "👍",
+  "frase": "That's a good idea."
+ },
+ {
+  "nivel": "A1",
+  "en": "bad",
+  "es": "malo",
+  "emoji": "👎",
+  "frase": "The weather is bad today."
+ },
+ {
+  "nivel": "A1",
+  "en": "hot",
+  "es": "caliente",
+  "emoji": "🔥",
+  "frase": "Be careful, the plate is hot."
+ },
+ {
+  "nivel": "A1",
+  "en": "cold",
+  "es": "frío",
+  "emoji": "🥶",
+  "frase": "The water is cold."
+ },
+ {
+  "nivel": "A1",
+  "en": "happy",
+  "es": "feliz",
+  "emoji": "😊",
+  "frase": "I'm happy to see you."
+ },
+ {
+  "nivel": "A1",
+  "en": "sad",
+  "es": "triste",
+  "emoji": "😢",
+  "frase": "Why are you sad?"
+ },
+ {
+  "nivel": "A1",
+  "en": "tired",
+  "es": "cansado",
+  "emoji": "😴",
+  "frase": "I'm tired, I'm going to bed."
+ },
+ {
+  "nivel": "A1",
+  "en": "hungry",
+  "es": "hambriento",
+  "emoji": "😋",
+  "frase": "I'm hungry. Let's eat."
+ },
+ {
+  "nivel": "A1",
+  "en": "thirsty",
+  "es": "sediento",
+  "emoji": "🥤",
+  "frase": "Are you thirsty? Have some juice."
+ },
+ {
+  "nivel": "A1",
+  "en": "young",
+  "es": "joven",
+  "emoji": "🧑",
+  "frase": "She is too young to drive."
+ },
+ {
+  "nivel": "A1",
+  "en": "tall",
+  "es": "alto (persona)",
+  "emoji": "🦒",
+  "frase": "My brother is very tall."
+ },
+ {
+  "nivel": "A1",
+  "en": "short",
+  "es": "bajo / corto",
+  "emoji": "📏",
+  "frase": "He's short but very strong."
+ },
+ {
+  "nivel": "A1",
+  "en": "long",
+  "es": "largo",
+  "emoji": "🐍",
+  "frase": "She has long hair."
+ },
+ {
+  "nivel": "A1",
+  "en": "fast",
+  "es": "rápido",
+  "emoji": "🏎️",
+  "frase": "That car is very fast."
+ },
+ {
+  "nivel": "A1",
+  "en": "slow",
+  "es": "lento",
+  "emoji": "🐌",
+  "frase": "This computer is slow."
+ },
+ {
+  "nivel": "A1",
+  "en": "easy",
+  "es": "fácil",
+  "emoji": "👌",
+  "frase": "The exam was easy."
+ },
+ {
+  "nivel": "A1",
+  "en": "difficult",
+  "es": "difícil",
+  "emoji": "🧩",
+  "frase": "Chinese is a difficult language."
+ },
+ {
+  "nivel": "A1",
+  "en": "beautiful",
+  "es": "hermoso",
+  "emoji": "🌹",
+  "frase": "What a beautiful day!"
+ },
+ {
+  "nivel": "A1",
+  "en": "cheap",
+  "es": "barato",
+  "emoji": "🏷️",
+  "frase": "These shoes are cheap."
+ },
+ {
+  "nivel": "A1",
+  "en": "expensive",
+  "es": "caro",
+  "emoji": "💎",
+  "frase": "That watch is very expensive."
+ },
+ {
+  "nivel": "A1",
+  "en": "open",
+  "es": "abierto / abrir",
+  "emoji": "📂",
+  "frase": "Is the museum open today?"
+ },
+ {
+  "nivel": "A1",
+  "en": "eat",
+  "es": "comer",
+  "emoji": "🍴",
+  "frase": "We eat a lot of vegetables."
+ },
+ {
+  "nivel": "A1",
+  "en": "drink",
+  "es": "beber",
+  "emoji": "🥤",
+  "frase": "I drink two litres of water a day."
+ },
+ {
+  "nivel": "A1",
+  "en": "sleep",
+  "es": "dormir",
+  "emoji": "💤",
+  "frase": "Babies sleep a lot."
+ },
+ {
+  "nivel": "A1",
+  "en": "walk",
+  "es": "caminar",
+  "emoji": "🚶",
+  "frase": "I walk to work."
+ },
+ {
+  "nivel": "A1",
+  "en": "run",
+  "es": "correr",
+  "emoji": "🏃",
+  "frase": "I run in the park on Sundays."
+ },
+ {
+  "nivel": "A1",
+  "en": "swim",
+  "es": "nadar",
+  "emoji": "🏊",
+  "frase": "Can you swim?"
+ },
+ {
+  "nivel": "A1",
+  "en": "read",
+  "es": "leer",
+  "emoji": "📖",
+  "frase": "I read before bed."
+ },
+ {
+  "nivel": "A1",
+  "en": "write",
+  "es": "escribir",
+  "emoji": "✍️",
+  "frase": "Please write your address here."
+ },
+ {
+  "nivel": "A1",
+  "en": "speak",
+  "es": "hablar",
+  "emoji": "💬",
+  "frase": "Do you speak English?"
+ },
+ {
+  "nivel": "A1",
+  "en": "listen",
+  "es": "escuchar",
+  "emoji": "🎧",
+  "frase": "I listen to music on the bus."
+ },
+ {
+  "nivel": "A1",
+  "en": "see",
+  "es": "ver",
+  "emoji": "👀",
+  "frase": "I can see the sea from here."
+ },
+ {
+  "nivel": "A1",
+  "en": "look",
+  "es": "mirar",
+  "emoji": "🔎",
+  "frase": "Look at this picture!"
+ },
+ {
+  "nivel": "A1",
+  "en": "go",
+  "es": "ir",
+  "emoji": "➡️",
+  "frase": "Let's go home."
+ },
+ {
+  "nivel": "A1",
+  "en": "come",
+  "es": "venir",
+  "emoji": "🫴",
+  "frase": "Come here, please."
+ },
+ {
+  "nivel": "A1",
+  "en": "live",
+  "es": "vivir",
+  "emoji": "🏡",
+  "frase": "Where do you live?"
+ },
+ {
+  "nivel": "A1",
+  "en": "work",
+  "es": "trabajar / trabajo",
+  "emoji": "💼",
+  "frase": "I work in an office."
+ },
+ {
+  "nivel": "A1",
+  "en": "play",
+  "es": "jugar / tocar",
+  "emoji": "🎮",
+  "frase": "They play football after school."
+ },
+ {
+  "nivel": "A1",
+  "en": "study",
+  "es": "estudiar",
+  "emoji": "📚",
+  "frase": "I study English every day."
+ },
+ {
+  "nivel": "A1",
+  "en": "buy",
+  "es": "comprar",
+  "emoji": "🛒",
+  "frase": "I want to buy a new phone."
+ },
+ {
+  "nivel": "A1",
+  "en": "sell",
+  "es": "vender",
+  "emoji": "💰",
+  "frase": "They sell fresh fruit."
+ },
+ {
+  "nivel": "A1",
+  "en": "give",
+  "es": "dar",
+  "emoji": "🎁",
+  "frase": "Give me your hand."
+ },
+ {
+  "nivel": "A1",
+  "en": "take",
+  "es": "tomar / llevar",
+  "emoji": "🤲",
+  "frase": "Take an umbrella with you."
+ },
+ {
+  "nivel": "A1",
+  "en": "help",
+  "es": "ayudar / ayuda",
+  "emoji": "🆘",
+  "frase": "Can you help me?"
+ },
+ {
+  "nivel": "A1",
+  "en": "like",
+  "es": "gustar",
+  "emoji": "❤️",
+  "frase": "I like Italian food."
+ },
+ {
+  "nivel": "A1",
+  "en": "love",
+  "es": "amar / encantar",
+  "emoji": "😍",
+  "frase": "I love this song."
+ },
+ {
+  "nivel": "A1",
+  "en": "want",
+  "es": "querer",
+  "emoji": "🙋",
+  "frase": "I want a sandwich."
+ },
+ {
+  "nivel": "A1",
+  "en": "need",
+  "es": "necesitar",
+  "emoji": "❗",
+  "frase": "I need a new pair of shoes."
+ },
+ {
+  "nivel": "A1",
+  "en": "know",
+  "es": "saber / conocer",
+  "emoji": "🧠",
+  "frase": "I don't know the answer."
+ },
+ {
+  "nivel": "A1",
+  "en": "think",
+  "es": "pensar",
+  "emoji": "💭",
+  "frase": "I think it's a good film."
+ },
+ {
+  "nivel": "A1",
+  "en": "ask",
+  "es": "preguntar",
+  "emoji": "❓",
+  "frase": "Can I ask a question?"
+ },
+ {
+  "nivel": "A1",
+  "en": "answer",
+  "es": "respuesta",
+  "emoji": "✅",
+  "frase": "What is the answer?"
+ },
+ {
+  "nivel": "A1",
+  "en": "wait",
+  "es": "esperar",
+  "emoji": "⏳",
+  "frase": "Wait for me!"
+ },
+ {
+  "nivel": "A1",
+  "en": "start",
+  "es": "empezar",
+  "emoji": "▶️",
+  "frase": "Classes start at eight."
+ },
+ {
+  "nivel": "A1",
+  "en": "finish",
+  "es": "terminar",
+  "emoji": "🏁",
+  "frase": "What time do you finish work?"
+ },
+ {
+  "nivel": "A1",
+  "en": "stop",
+  "es": "parar",
+  "emoji": "🛑",
+  "frase": "Stop! The light is red."
+ },
+ {
+  "nivel": "A1",
+  "en": "sit",
+  "es": "sentarse",
+  "emoji": "🪑",
+  "frase": "You can sit here."
+ },
+ {
+  "nivel": "A1",
+  "en": "stand",
+  "es": "estar de pie",
+  "emoji": "🧍",
+  "frase": "Please stand up."
+ },
+ {
+  "nivel": "A1",
+  "en": "sing",
+  "es": "cantar",
+  "emoji": "🎤",
+  "frase": "She likes to sing in the shower."
+ },
+ {
+  "nivel": "A1",
+  "en": "dance",
+  "es": "bailar",
+  "emoji": "💃",
+  "frase": "Do you want to dance?"
+ },
+ {
+  "nivel": "A1",
+  "en": "cook",
+  "es": "cocinar",
+  "emoji": "👩‍🍳",
+  "frase": "I can't cook very well."
+ },
+ {
+  "nivel": "A1",
+  "en": "drive",
+  "es": "conducir",
+  "emoji": "🚘",
+  "frase": "I can't drive."
+ },
+ {
+  "nivel": "A1",
+  "en": "music",
+  "es": "música",
+  "emoji": "🎵",
+  "frase": "What kind of music do you like?"
+ },
+ {
+  "nivel": "A1",
+  "en": "song",
+  "es": "canción",
+  "emoji": "🎶",
+  "frase": "This is my favourite song."
+ },
+ {
+  "nivel": "A1",
+  "en": "film",
+  "es": "película",
+  "emoji": "🎬",
+  "frase": "Let's watch a film."
+ },
+ {
+  "nivel": "A1",
+  "en": "game",
+  "es": "juego",
+  "emoji": "🎲",
+  "frase": "It's only a game."
+ },
+ {
+  "nivel": "A1",
+  "en": "ball",
+  "es": "pelota",
+  "emoji": "⚽",
+  "frase": "Throw me the ball."
+ },
+ {
+  "nivel": "A1",
+  "en": "picture",
+  "es": "imagen / foto",
+  "emoji": "🖼️",
+  "frase": "There's a picture on the wall."
+ },
+ {
+  "nivel": "A1",
+  "en": "colour",
+  "es": "color",
+  "emoji": "🎨",
+  "frase": "What colour is your car?"
+ },
+ {
+  "nivel": "A1",
+  "en": "number",
+  "es": "número",
+  "emoji": "🔢",
+  "frase": "What's your phone number?"
+ },
+ {
+  "nivel": "A1",
+  "en": "word",
+  "es": "palabra",
+  "emoji": "🔤",
+  "frase": "What does this word mean?"
+ },
+ {
+  "nivel": "A1",
+  "en": "language",
+  "es": "idioma",
+  "emoji": "🌐",
+  "frase": "Spanish is my first language."
+ },
+ {
+  "nivel": "A1",
+  "en": "country",
+  "es": "país",
+  "emoji": "🗺️",
+  "frase": "Which country are you from?"
+ },
+ {
+  "nivel": "A1",
+  "en": "world",
+  "es": "mundo",
+  "emoji": "🌍",
+  "frase": "I want to travel around the world."
+ },
+ {
+  "nivel": "A1",
+  "en": "job",
+  "es": "empleo",
+  "emoji": "👷",
+  "frase": "He has a new job."
+ },
+ {
+  "nivel": "A1",
+  "en": "office",
+  "es": "oficina",
+  "emoji": "🏢",
+  "frase": "Her office is on the third floor."
+ },
+ {
+  "nivel": "A1",
+  "en": "birthday",
+  "es": "cumpleaños",
+  "emoji": "🎂",
+  "frase": "Happy birthday!"
+ },
+ {
+  "nivel": "A1",
+  "en": "party",
+  "es": "fiesta",
+  "emoji": "🎉",
+  "frase": "There's a party on Saturday."
+ },
+ {
+  "nivel": "A1",
+  "en": "holiday",
+  "es": "vacaciones",
+  "emoji": "🏝️",
+  "frase": "We're on holiday in Spain."
+ },
+ {
+  "nivel": "A1",
+  "en": "left",
+  "es": "izquierda",
+  "emoji": "⬅️",
+  "frase": "Turn left at the bank."
+ },
+ {
+  "nivel": "A1",
+  "en": "right",
+  "es": "derecha / correcto",
+  "emoji": "➡️",
+  "frase": "The hotel is on the right."
+ },
+ {
+  "nivel": "A1",
+  "en": "near",
+  "es": "cerca",
+  "emoji": "📌",
+  "frase": "I live near the station."
+ },
+ {
+  "nivel": "A1",
+  "en": "far",
+  "es": "lejos",
+  "emoji": "🔭",
+  "frase": "Is it far from here?"
+ },
+ {
+  "nivel": "A1",
+  "en": "always",
+  "es": "siempre",
+  "emoji": "♾️",
+  "frase": "She is always late."
+ },
+ {
+  "nivel": "A1",
+  "en": "never",
+  "es": "nunca",
+  "emoji": "🚫",
+  "frase": "I never drink coffee."
+ },
+ {
+  "nivel": "A1",
+  "en": "sometimes",
+  "es": "a veces",
+  "emoji": "🎭",
+  "frase": "Sometimes I walk to work."
+ },
+ {
+  "nivel": "A2",
+  "en": "arrive",
+  "es": "llegar",
+  "emoji": "🛬",
+  "frase": "What time did you arrive?"
+ },
+ {
+  "nivel": "A2",
+  "en": "leave",
+  "es": "irse / dejar",
+  "emoji": "👋",
+  "frase": "We have to leave now."
+ },
+ {
+  "nivel": "A2",
+  "en": "borrow",
+  "es": "pedir prestado",
+  "emoji": "🤝",
+  "frase": "Can I borrow your pen?"
+ },
+ {
+  "nivel": "A2",
+  "en": "lend",
+  "es": "prestar",
+  "emoji": "🫱",
+  "frase": "Could you lend me ten euros?"
+ },
+ {
+  "nivel": "A2",
+  "en": "bring",
+  "es": "traer",
+  "emoji": "🎒",
+  "frase": "Bring your books tomorrow."
+ },
+ {
+  "nivel": "A2",
+  "en": "carry",
+  "es": "cargar",
+  "emoji": "📦",
+  "frase": "Can you help me carry this box?"
+ },
+ {
+  "nivel": "A2",
+  "en": "choose",
+  "es": "elegir",
+  "emoji": "☝️",
+  "frase": "You can choose any colour."
+ },
+ {
+  "nivel": "A2",
+  "en": "change",
+  "es": "cambiar",
+  "emoji": "🔄",
+  "frase": "I'd like to change my ticket."
+ },
+ {
+  "nivel": "A2",
+  "en": "clean",
+  "es": "limpiar / limpio",
+  "emoji": "🧹",
+  "frase": "I clean my room on Saturdays."
+ },
+ {
+  "nivel": "A2",
+  "en": "wash",
+  "es": "lavar",
+  "emoji": "🧼",
+  "frase": "Wash your hands before dinner."
+ },
+ {
+  "nivel": "A2",
+  "en": "break",
+  "es": "romper / descanso",
+  "emoji": "💔",
+  "frase": "Be careful not to break the glass."
+ },
+ {
+  "nivel": "A2",
+  "en": "build",
+  "es": "construir",
+  "emoji": "🏗️",
+  "frase": "They want to build a new school."
+ },
+ {
+  "nivel": "A2",
+  "en": "catch",
+  "es": "atrapar / tomar (transporte)",
+  "emoji": "🧤",
+  "frase": "I have to catch the last bus."
+ },
+ {
+  "nivel": "A2",
+  "en": "climb",
+  "es": "escalar",
+  "emoji": "🧗",
+  "frase": "They want to climb that mountain."
+ },
+ {
+  "nivel": "A2",
+  "en": "cut",
+  "es": "cortar",
+  "emoji": "✂️",
+  "frase": "Cut the bread into slices."
+ },
+ {
+  "nivel": "A2",
+  "en": "decide",
+  "es": "decidir",
+  "emoji": "🤔",
+  "frase": "I can't decide what to wear."
+ },
+ {
+  "nivel": "A2",
+  "en": "draw",
+  "es": "dibujar",
+  "emoji": "✏️",
+  "frase": "My daughter loves to draw."
+ },
+ {
+  "nivel": "A2",
+  "en": "dream",
+  "es": "sueño / soñar",
+  "emoji": "🌙",
+  "frase": "I had a strange dream last night."
+ },
+ {
+  "nivel": "A2",
+  "en": "enjoy",
+  "es": "disfrutar",
+  "emoji": "😄",
+  "frase": "I really enjoy cooking."
+ },
+ {
+  "nivel": "A2",
+  "en": "explain",
+  "es": "explicar",
+  "emoji": "🧑‍🏫",
+  "frase": "Can you explain this exercise?"
+ },
+ {
+  "nivel": "A2",
+  "en": "fall",
+  "es": "caer",
+  "emoji": "🍂",
+  "frase": "Be careful, don't fall."
+ },
+ {
+  "nivel": "A2",
+  "en": "feel",
+  "es": "sentir",
+  "emoji": "🫶",
+  "frase": "I feel much better today."
+ },
+ {
+  "nivel": "A2",
+  "en": "find",
+  "es": "encontrar",
+  "emoji": "🔍",
+  "frase": "I can't find my glasses."
+ },
+ {
+  "nivel": "A2",
+  "en": "fly",
+  "es": "volar",
+  "emoji": "🪽",
+  "frase": "I'd love to fly a plane."
+ },
+ {
+  "nivel": "A2",
+  "en": "forget",
+  "es": "olvidar",
+  "emoji": "🫥",
+  "frase": "Don't forget your passport."
+ },
+ {
+  "nivel": "A2",
+  "en": "remember",
+  "es": "recordar",
+  "emoji": "🧠",
+  "frase": "I can't remember his name."
+ },
+ {
+  "nivel": "A2",
+  "en": "grow",
+  "es": "crecer",
+  "emoji": "🌱",
+  "frase": "Tomatoes grow well here."
+ },
+ {
+  "nivel": "A2",
+  "en": "happen",
+  "es": "suceder",
+  "emoji": "💥",
+  "frase": "What time did the accident happen?"
+ },
+ {
+  "nivel": "A2",
+  "en": "hate",
+  "es": "odiar",
+  "emoji": "😠",
+  "frase": "I hate getting up early."
+ },
+ {
+  "nivel": "A2",
+  "en": "hear",
+  "es": "oír",
+  "emoji": "👂",
+  "frase": "Did you hear that noise?"
+ },
+ {
+  "nivel": "A2",
+  "en": "hope",
+  "es": "esperar (desear)",
+  "emoji": "🤞",
+  "frase": "I hope you have a good trip."
+ },
+ {
+  "nivel": "A2",
+  "en": "hurt",
+  "es": "doler / lastimar",
+  "emoji": "🤕",
+  "frase": "My back hurt all day."
+ },
+ {
+  "nivel": "A2",
+  "en": "invite",
+  "es": "invitar",
+  "emoji": "💌",
+  "frase": "I want to invite you to dinner."
+ },
+ {
+  "nivel": "A2",
+  "en": "keep",
+  "es": "guardar / conservar",
+  "emoji": "🗄️",
+  "frase": "You can keep the change."
+ },
+ {
+  "nivel": "A2",
+  "en": "laugh",
+  "es": "reír",
+  "emoji": "😂",
+  "frase": "His jokes always make me laugh."
+ },
+ {
+  "nivel": "A2",
+  "en": "learn",
+  "es": "aprender",
+  "emoji": "🎓",
+  "frase": "I'd like to learn to cook."
+ },
+ {
+  "nivel": "A2",
+  "en": "lose",
+  "es": "perder",
+  "emoji": "📉",
+  "frase": "I always lose my umbrella."
+ },
+ {
+  "nivel": "A2",
+  "en": "win",
+  "es": "ganar",
+  "emoji": "🏆",
+  "frase": "I think our team will win."
+ },
+ {
+  "nivel": "A2",
+  "en": "meet",
+  "es": "conocer / reunirse",
+  "emoji": "🤝",
+  "frase": "Let's meet at the station."
+ },
+ {
+  "nivel": "A2",
+  "en": "miss",
+  "es": "extrañar / perder (transporte)",
+  "emoji": "🥺",
+  "frase": "I miss my family a lot."
+ },
+ {
+  "nivel": "A2",
+  "en": "move",
+  "es": "mover / mudarse",
+  "emoji": "🚚",
+  "frase": "We're going to move to Leeds."
+ },
+ {
+  "nivel": "A2",
+  "en": "pay",
+  "es": "pagar",
+  "emoji": "💳",
+  "frase": "Can I pay by card?"
+ },
+ {
+  "nivel": "A2",
+  "en": "plan",
+  "es": "plan / planear",
+  "emoji": "🗒️",
+  "frase": "What's the plan for tonight?"
+ },
+ {
+  "nivel": "A2",
+  "en": "practise",
+  "es": "practicar",
+  "emoji": "🎹",
+  "frase": "You need to practise every day."
+ },
+ {
+  "nivel": "A2",
+  "en": "prepare",
+  "es": "preparar",
+  "emoji": "🥗",
+  "frase": "I have to prepare for the exam."
+ },
+ {
+  "nivel": "A2",
+  "en": "rent",
+  "es": "rentar / renta",
+  "emoji": "🏘️",
+  "frase": "We're going to rent a flat."
+ },
+ {
+  "nivel": "A2",
+  "en": "repeat",
+  "es": "repetir",
+  "emoji": "🔁",
+  "frase": "Could you repeat that, please?"
+ },
+ {
+  "nivel": "A2",
+  "en": "return",
+  "es": "regresar",
+  "emoji": "↩️",
+  "frase": "I'll return the book tomorrow."
+ },
+ {
+  "nivel": "A2",
+  "en": "save",
+  "es": "ahorrar / salvar",
+  "emoji": "🐖",
+  "frase": "I'm trying to save money."
+ },
+ {
+  "nivel": "A2",
+  "en": "send",
+  "es": "enviar",
+  "emoji": "📤",
+  "frase": "Send me a message when you arrive."
+ },
+ {
+  "nivel": "A2",
+  "en": "share",
+  "es": "compartir",
+  "emoji": "🍕",
+  "frase": "Do you want to share a pizza?"
+ },
+ {
+  "nivel": "A2",
+  "en": "shout",
+  "es": "gritar",
+  "emoji": "📢",
+  "frase": "You don't have to shout."
+ },
+ {
+  "nivel": "A2",
+  "en": "show",
+  "es": "mostrar",
+  "emoji": "📺",
+  "frase": "Show me your photos."
+ },
+ {
+  "nivel": "A2",
+  "en": "smile",
+  "es": "sonreír / sonrisa",
+  "emoji": "😁",
+  "frase": "She has a lovely smile."
+ },
+ {
+  "nivel": "A2",
+  "en": "spend",
+  "es": "gastar / pasar tiempo",
+  "emoji": "💸",
+  "frase": "I spend too much on clothes."
+ },
+ {
+  "nivel": "A2",
+  "en": "teach",
+  "es": "enseñar",
+  "emoji": "🍎",
+  "frase": "I teach maths at a school."
+ },
+ {
+  "nivel": "A2",
+  "en": "throw",
+  "es": "lanzar",
+  "emoji": "🤾",
+  "frase": "Don't throw it away!"
+ },
+ {
+  "nivel": "A2",
+  "en": "travel",
+  "es": "viajar",
+  "emoji": "🧳",
+  "frase": "I love to travel by train."
+ },
+ {
+  "nivel": "A2",
+  "en": "try",
+  "es": "intentar",
+  "emoji": "🎯",
+  "frase": "Try to speak slowly."
+ },
+ {
+  "nivel": "A2",
+  "en": "turn",
+  "es": "girar / turno",
+  "emoji": "↪️",
+  "frase": "It's your turn."
+ },
+ {
+  "nivel": "A2",
+  "en": "visit",
+  "es": "visitar",
+  "emoji": "🏛️",
+  "frase": "We're going to visit the castle."
+ },
+ {
+  "nivel": "A2",
+  "en": "wear",
+  "es": "usar (ropa)",
+  "emoji": "👕",
+  "frase": "You have to wear a uniform."
+ },
+ {
+  "nivel": "A2",
+  "en": "worry",
+  "es": "preocuparse",
+  "emoji": "😟",
+  "frase": "Don't worry, it's fine."
+ },
+ {
+  "nivel": "A2",
+  "en": "accident",
+  "es": "accidente",
+  "emoji": "🚑",
+  "frase": "There was an accident on the road."
+ },
+ {
+  "nivel": "A2",
+  "en": "address",
+  "es": "dirección",
+  "emoji": "📮",
+  "frase": "What's your email address?"
+ },
+ {
+  "nivel": "A2",
+  "en": "advice",
+  "es": "consejo",
+  "emoji": "💡",
+  "frase": "Can I give you some advice?"
+ },
+ {
+  "nivel": "A2",
+  "en": "age",
+  "es": "edad",
+  "emoji": "🎂",
+  "frase": "We're the same age."
+ },
+ {
+  "nivel": "A2",
+  "en": "animal",
+  "es": "animal",
+  "emoji": "🐾",
+  "frase": "What's your favourite animal?"
+ },
+ {
+  "nivel": "A2",
+  "en": "area",
+  "es": "zona",
+  "emoji": "🗺️",
+  "frase": "This is a quiet area."
+ },
+ {
+  "nivel": "A2",
+  "en": "bill",
+  "es": "cuenta / recibo",
+  "emoji": "🧾",
+  "frase": "Can we have the bill, please?"
+ },
+ {
+  "nivel": "A2",
+  "en": "blanket",
+  "es": "cobija",
+  "emoji": "🛌",
+  "frase": "There's a blanket on the bed."
+ },
+ {
+  "nivel": "A2",
+  "en": "bottle",
+  "es": "botella",
+  "emoji": "🍾",
+  "frase": "I bought a bottle of water."
+ },
+ {
+  "nivel": "A2",
+  "en": "bowl",
+  "es": "tazón",
+  "emoji": "🥣",
+  "frase": "He ate a bowl of soup."
+ },
+ {
+  "nivel": "A2",
+  "en": "bridge",
+  "es": "puente",
+  "emoji": "🌉",
+  "frase": "Cross the bridge and turn right."
+ },
+ {
+  "nivel": "A2",
+  "en": "building",
+  "es": "edificio",
+  "emoji": "🏢",
+  "frase": "That building is a hotel."
+ },
+ {
+  "nivel": "A2",
+  "en": "business",
+  "es": "negocio",
+  "emoji": "💼",
+  "frase": "She has her own business."
+ },
+ {
+  "nivel": "A2",
+  "en": "camera",
+  "es": "cámara",
+  "emoji": "📷",
+  "frase": "I took this with my new camera."
+ },
+ {
+  "nivel": "A2",
+  "en": "castle",
+  "es": "castillo",
+  "emoji": "🏰",
+  "frase": "The castle is 500 years old."
+ },
+ {
+  "nivel": "A2",
+  "en": "ceiling",
+  "es": "techo (interior)",
+  "emoji": "💡",
+  "frase": "There's a spider on the ceiling."
+ },
+ {
+  "nivel": "A2",
+  "en": "chance",
+  "es": "oportunidad",
+  "emoji": "🎰",
+  "frase": "Give me another chance."
+ },
+ {
+  "nivel": "A2",
+  "en": "clothes",
+  "es": "ropa",
+  "emoji": "👚",
+  "frase": "I need some new clothes."
+ },
+ {
+  "nivel": "A2",
+  "en": "cloud",
+  "es": "nube",
+  "emoji": "☁️",
+  "frase": "There isn't a cloud in the sky."
+ },
+ {
+  "nivel": "A2",
+  "en": "cold drink",
+  "es": "bebida fría",
+  "emoji": "🧊",
+  "frase": "I'd love a cold drink."
+ },
+ {
+  "nivel": "A2",
+  "en": "competition",
+  "es": "competencia / concurso",
+  "emoji": "🥇",
+  "frase": "She won a singing competition."
+ },
+ {
+  "nivel": "A2",
+  "en": "concert",
+  "es": "concierto",
+  "emoji": "🎸",
+  "frase": "The concert starts at nine."
+ },
+ {
+  "nivel": "A2",
+  "en": "corner",
+  "es": "esquina",
+  "emoji": "📐",
+  "frase": "The café is on the corner."
+ },
+ {
+  "nivel": "A2",
+  "en": "cousin",
+  "es": "primo",
+  "emoji": "👫",
+  "frase": "My cousin lives in Mexico."
+ },
+ {
+  "nivel": "A2",
+  "en": "dangerous",
+  "es": "peligroso",
+  "emoji": "⚠️",
+  "frase": "This road is dangerous at night."
+ },
+ {
+  "nivel": "A2",
+  "en": "date",
+  "es": "fecha / cita",
+  "emoji": "📅",
+  "frase": "What's the date today?"
+ },
+ {
+  "nivel": "A2",
+  "en": "dentist",
+  "es": "dentista",
+  "emoji": "🦷",
+  "frase": "I'm going to the dentist tomorrow."
+ },
+ {
+  "nivel": "A2",
+  "en": "desert",
+  "es": "desierto",
+  "emoji": "🏜️",
+  "frase": "It hardly ever rains in the desert."
+ },
+ {
+  "nivel": "A2",
+  "en": "dictionary",
+  "es": "diccionario",
+  "emoji": "📔",
+  "frase": "Look it up in a dictionary."
+ },
+ {
+  "nivel": "A2",
+  "en": "dirty",
+  "es": "sucio",
+  "emoji": "🐽",
+  "frase": "My shoes are dirty."
+ },
+ {
+  "nivel": "A2",
+  "en": "driver",
+  "es": "conductor",
+  "emoji": "🚕",
+  "frase": "The driver was very kind."
+ },
+ {
+  "nivel": "A2",
+  "en": "early",
+  "es": "temprano",
+  "emoji": "🐓",
+  "frase": "I got up early this morning."
+ },
+ {
+  "nivel": "A2",
+  "en": "earth",
+  "es": "tierra",
+  "emoji": "🌎",
+  "frase": "The earth goes round the sun."
+ },
+ {
+  "nivel": "A2",
+  "en": "empty",
+  "es": "vacío",
+  "emoji": "🫙",
+  "frase": "The fridge is empty."
+ },
+ {
+  "nivel": "A2",
+  "en": "engine",
+  "es": "motor",
+  "emoji": "⚙️",
+  "frase": "There's a problem with the engine."
+ },
+ {
+  "nivel": "A2",
+  "en": "enough",
+  "es": "suficiente",
+  "emoji": "🆗",
+  "frase": "We don't have enough time."
+ },
+ {
+  "nivel": "A2",
+  "en": "exam",
+  "es": "examen",
+  "emoji": "📝",
+  "frase": "I've got an exam on Friday."
+ },
+ {
+  "nivel": "A2",
+  "en": "exciting",
+  "es": "emocionante",
+  "emoji": "🎢",
+  "frase": "It was an exciting match."
+ },
+ {
+  "nivel": "A2",
+  "en": "factory",
+  "es": "fábrica",
+  "emoji": "🏭",
+  "frase": "He works in a car factory."
+ },
+ {
+  "nivel": "A2",
+  "en": "famous",
+  "es": "famoso",
+  "emoji": "🌟",
+  "frase": "She's a famous singer."
+ },
+ {
+  "nivel": "A2",
+  "en": "farm",
+  "es": "granja",
+  "emoji": "🚜",
+  "frase": "My uncle has a farm."
+ },
+ {
+  "nivel": "A2",
+  "en": "fire",
+  "es": "fuego",
+  "emoji": "🔥",
+  "frase": "We sat around the fire."
+ },
+ {
+  "nivel": "A2",
+  "en": "flat",
+  "es": "departamento",
+  "emoji": "🏬",
+  "frase": "They live in a small flat."
+ },
+ {
+  "nivel": "A2",
+  "en": "floor",
+  "es": "piso",
+  "emoji": "🪜",
+  "frase": "My flat is on the fourth floor."
+ },
+ {
+  "nivel": "A2",
+  "en": "foreign",
+  "es": "extranjero",
+  "emoji": "🛂",
+  "frase": "Do you speak any foreign languages?"
+ },
+ {
+  "nivel": "A2",
+  "en": "forest",
+  "es": "bosque",
+  "emoji": "🌲",
+  "frase": "We went for a walk in the forest."
+ },
+ {
+  "nivel": "A2",
+  "en": "fork",
+  "es": "tenedor",
+  "emoji": "🍴",
+  "frase": "Can I have a clean fork?"
+ },
+ {
+  "nivel": "A2",
+  "en": "free",
+  "es": "libre / gratis",
+  "emoji": "🆓",
+  "frase": "The museum is free on Sundays."
+ },
+ {
+  "nivel": "A2",
+  "en": "fresh",
+  "es": "fresco",
+  "emoji": "🥬",
+  "frase": "I love fresh orange juice."
+ },
+ {
+  "nivel": "A2",
+  "en": "full",
+  "es": "lleno",
+  "emoji": "🈵",
+  "frase": "The bus was full."
+ },
+ {
+  "nivel": "A2",
+  "en": "funny",
+  "es": "gracioso",
+  "emoji": "🤡",
+  "frase": "He told us a funny story."
+ },
+ {
+  "nivel": "A2",
+  "en": "furniture",
+  "es": "muebles",
+  "emoji": "🛋️",
+  "frase": "We bought some new furniture."
+ },
+ {
+  "nivel": "A2",
+  "en": "future",
+  "es": "futuro",
+  "emoji": "🔮",
+  "frase": "What are your plans for the future?"
+ },
+ {
+  "nivel": "A2",
+  "en": "glass",
+  "es": "vaso / vidrio",
+  "emoji": "🥃",
+  "frase": "Can I have a glass of juice?"
+ },
+ {
+  "nivel": "A2",
+  "en": "glasses",
+  "es": "lentes",
+  "emoji": "👓",
+  "frase": "I can't read without my glasses."
+ },
+ {
+  "nivel": "A2",
+  "en": "gold",
+  "es": "oro",
+  "emoji": "🪙",
+  "frase": "She's wearing a gold ring."
+ },
+ {
+  "nivel": "A2",
+  "en": "grass",
+  "es": "pasto",
+  "emoji": "🌿",
+  "frase": "Don't walk on the grass."
+ },
+ {
+  "nivel": "A2",
+  "en": "guest",
+  "es": "invitado",
+  "emoji": "🛎️",
+  "frase": "We have a guest this weekend."
+ },
+ {
+  "nivel": "A2",
+  "en": "guide",
+  "es": "guía",
+  "emoji": "🧭",
+  "frase": "Our guide spoke perfect Spanish."
+ },
+ {
+  "nivel": "A2",
+  "en": "health",
+  "es": "salud",
+  "emoji": "❤️‍🩹",
+  "frase": "Sleep is good for your health."
+ },
+ {
+  "nivel": "A2",
+  "en": "healthy",
+  "es": "saludable",
+  "emoji": "🥗",
+  "frase": "I'm trying to eat healthy food."
+ },
+ {
+  "nivel": "A2",
+  "en": "heavy",
+  "es": "pesado",
+  "emoji": "🏋️",
+  "frase": "This suitcase is really heavy."
+ },
+ {
+  "nivel": "A2",
+  "en": "hill",
+  "es": "colina",
+  "emoji": "⛰️",
+  "frase": "The church is on the hill."
+ },
+ {
+  "nivel": "A2",
+  "en": "history",
+  "es": "historia",
+  "emoji": "🏺",
+  "frase": "I love reading about history."
+ },
+ {
+  "nivel": "A2",
+  "en": "hobby",
+  "es": "pasatiempo",
+  "emoji": "🎨",
+  "frase": "My hobby is painting."
+ },
+ {
+  "nivel": "A2",
+  "en": "hole",
+  "es": "agujero",
+  "emoji": "🕳️",
+  "frase": "There's a hole in my sock."
+ },
+ {
+  "nivel": "A2",
+  "en": "homework",
+  "es": "tarea",
+  "emoji": "📓",
+  "frase": "Have you done your homework?"
+ },
+ {
+  "nivel": "A2",
+  "en": "idea",
+  "es": "idea",
+  "emoji": "💡",
+  "frase": "Whose idea was this?"
+ },
+ {
+  "nivel": "A2",
+  "en": "important",
+  "es": "importante",
+  "emoji": "❗",
+  "frase": "This is an important meeting."
+ },
+ {
+  "nivel": "A2",
+  "en": "insect",
+  "es": "insecto",
+  "emoji": "🐞",
+  "frase": "What's that insect on your arm?"
+ },
+ {
+  "nivel": "A2",
+  "en": "interview",
+  "es": "entrevista",
+  "emoji": "🎙️",
+  "frase": "I've got a job interview today."
+ },
+ {
+  "nivel": "A2",
+  "en": "island",
+  "es": "isla",
+  "emoji": "🏝️",
+  "frase": "They spent a week on an island."
+ },
+ {
+  "nivel": "A2",
+  "en": "jewellery",
+  "es": "joyería",
+  "emoji": "💍",
+  "frase": "She makes her own jewellery."
+ },
+ {
+  "nivel": "A2",
+  "en": "journey",
+  "es": "viaje (trayecto)",
+  "emoji": "🛤️",
+  "frase": "The journey takes three hours."
+ },
+ {
+  "nivel": "A2",
+  "en": "joke",
+  "es": "broma",
+  "emoji": "🃏",
+  "frase": "It was only a joke."
+ },
+ {
+  "nivel": "A2",
+  "en": "kind",
+  "es": "amable / tipo",
+  "emoji": "🤗",
+  "frase": "That's very kind of you."
+ },
+ {
+  "nivel": "A2",
+  "en": "kitchen knife",
+  "es": "cuchillo de cocina",
+  "emoji": "🔪",
+  "frase": "Be careful with that kitchen knife."
+ },
+ {
+  "nivel": "A2",
+  "en": "lake",
+  "es": "lago",
+  "emoji": "🏞️",
+  "frase": "We swam in the lake."
+ },
+ {
+  "nivel": "A2",
+  "en": "late",
+  "es": "tarde",
+  "emoji": "⏱️",
+  "frase": "Sorry I'm late."
+ },
+ {
+  "nivel": "A2",
+  "en": "lazy",
+  "es": "perezoso",
+  "emoji": "🦥",
+  "frase": "Don't be so lazy!"
+ },
+ {
+  "nivel": "A2",
+  "en": "leaf",
+  "es": "hoja",
+  "emoji": "🍃",
+  "frase": "A leaf fell on my head."
+ },
+ {
+  "nivel": "A2",
+  "en": "letter",
+  "es": "carta",
+  "emoji": "✉️",
+  "frase": "I got a letter from my bank."
+ },
+ {
+  "nivel": "A2",
+  "en": "library",
+  "es": "biblioteca",
+  "emoji": "📚",
+  "frase": "I study at the library."
+ },
+ {
+  "nivel": "A2",
+  "en": "light",
+  "es": "luz / ligero",
+  "emoji": "💡",
+  "frase": "Turn on the light, please."
+ },
+ {
+  "nivel": "A2",
+  "en": "lucky",
+  "es": "afortunado",
+  "emoji": "🍀",
+  "frase": "You're so lucky!"
+ },
+ {
+  "nivel": "A2",
+  "en": "luggage",
+  "es": "equipaje",
+  "emoji": "🧳",
+  "frase": "You can leave your luggage here."
+ },
+ {
+  "nivel": "A2",
+  "en": "map",
+  "es": "mapa",
+  "emoji": "🗺️",
+  "frase": "Can you show me on the map?"
+ },
+ {
+  "nivel": "A2",
+  "en": "meal",
+  "es": "comida",
+  "emoji": "🍛",
+  "frase": "It was a delicious meal."
+ },
+ {
+  "nivel": "A2",
+  "en": "medicine",
+  "es": "medicina",
+  "emoji": "💊",
+  "frase": "Take this medicine twice a day."
+ },
+ {
+  "nivel": "A2",
+  "en": "message",
+  "es": "mensaje",
+  "emoji": "💬",
+  "frase": "I'll send you a message."
+ },
+ {
+  "nivel": "A2",
+  "en": "mirror",
+  "es": "espejo",
+  "emoji": "🪞",
+  "frase": "He looked at himself in the mirror."
+ },
+ {
+  "nivel": "A2",
+  "en": "mistake",
+  "es": "error",
+  "emoji": "❌",
+  "frase": "I made a mistake."
+ },
+ {
+  "nivel": "A2",
+  "en": "museum",
+  "es": "museo",
+  "emoji": "🖼️",
+  "frase": "The museum closes at five."
+ },
+ {
+  "nivel": "A2",
+  "en": "neighbour",
+  "es": "vecino",
+  "emoji": "🏘️",
+  "frase": "My neighbour has three dogs."
+ },
+ {
+  "nivel": "A2",
+  "en": "news",
+  "es": "noticias",
+  "emoji": "📰",
+  "frase": "Have you heard the news?"
+ },
+ {
+  "nivel": "A2",
+  "en": "noise",
+  "es": "ruido",
+  "emoji": "🔊",
+  "frase": "What's that noise?"
+ },
+ {
+  "nivel": "A2",
+  "en": "noisy",
+  "es": "ruidoso",
+  "emoji": "📣",
+  "frase": "This street is very noisy."
+ },
+ {
+  "nivel": "A2",
+  "en": "ocean",
+  "es": "océano",
+  "emoji": "🌊",
+  "frase": "The Pacific is the biggest ocean."
+ },
+ {
+  "nivel": "A2",
+  "en": "passenger",
+  "es": "pasajero",
+  "emoji": "💺",
+  "frase": "Every passenger needs a ticket."
+ },
+ {
+  "nivel": "A2",
+  "en": "passport",
+  "es": "pasaporte",
+  "emoji": "🛂",
+  "frase": "Can I see your passport?"
+ },
+ {
+  "nivel": "A2",
+  "en": "path",
+  "es": "sendero",
+  "emoji": "🥾",
+  "frase": "Follow the path to the river."
+ },
+ {
+  "nivel": "A2",
+  "en": "patient",
+  "es": "paciente",
+  "emoji": "🧘",
+  "frase": "You have to be patient with children."
+ },
+ {
+  "nivel": "A2",
+  "en": "pocket",
+  "es": "bolsillo",
+  "emoji": "👖",
+  "frase": "The ticket is in my pocket."
+ },
+ {
+  "nivel": "A2",
+  "en": "polite",
+  "es": "educado",
+  "emoji": "🙇",
+  "frase": "He's always polite to guests."
+ },
+ {
+  "nivel": "A2",
+  "en": "pool",
+  "es": "alberca",
+  "emoji": "🏊‍♀️",
+  "frase": "The hotel has a pool."
+ },
+ {
+  "nivel": "A2",
+  "en": "possible",
+  "es": "posible",
+  "emoji": "✔️",
+  "frase": "Is it possible to pay online?"
+ },
+ {
+  "nivel": "A2",
+  "en": "present",
+  "es": "regalo",
+  "emoji": "🎁",
+  "frase": "I bought a present for my dad."
+ },
+ {
+  "nivel": "A2",
+  "en": "price",
+  "es": "precio",
+  "emoji": "💲",
+  "frase": "What's the price of this jacket?"
+ },
+ {
+  "nivel": "A2",
+  "en": "prize",
+  "es": "premio",
+  "emoji": "🏅",
+  "frase": "She won first prize."
+ },
+ {
+  "nivel": "A2",
+  "en": "problem",
+  "es": "problema",
+  "emoji": "🧨",
+  "frase": "There's a problem with my computer."
+ },
+ {
+  "nivel": "A2",
+  "en": "quick",
+  "es": "rápido",
+  "emoji": "⚡",
+  "frase": "Let's have a quick lunch."
+ },
+ {
+  "nivel": "A2",
+  "en": "quiet",
+  "es": "callado / tranquilo",
+  "emoji": "🤫",
+  "frase": "Please be quiet."
+ },
+ {
+  "nivel": "A2",
+  "en": "recipe",
+  "es": "receta de cocina",
+  "emoji": "👩‍🍳",
+  "frase": "Can you give me the recipe?"
+ },
+ {
+  "nivel": "A2",
+  "en": "rich",
+  "es": "rico",
+  "emoji": "🤑",
+  "frase": "If I were rich, I'd travel."
+ },
+ {
+  "nivel": "A2",
+  "en": "ring",
+  "es": "anillo",
+  "emoji": "💍",
+  "frase": "He gave her a beautiful ring."
+ },
+ {
+  "nivel": "A2",
+  "en": "roof",
+  "es": "techo (exterior)",
+  "emoji": "🏠",
+  "frase": "There's a cat on the roof."
+ },
+ {
+  "nivel": "A2",
+  "en": "rubbish",
+  "es": "basura",
+  "emoji": "🗑️",
+  "frase": "Can you take out the rubbish?"
+ },
+ {
+  "nivel": "A2",
+  "en": "rude",
+  "es": "grosero",
+  "emoji": "😤",
+  "frase": "It's rude to talk with your mouth full."
+ },
+ {
+  "nivel": "A2",
+  "en": "safe",
+  "es": "seguro",
+  "emoji": "🔒",
+  "frase": "Is it safe to swim here?"
+ },
+ {
+  "nivel": "A2",
+  "en": "science",
+  "es": "ciencia",
+  "emoji": "🔬",
+  "frase": "My favourite subject is science."
+ },
+ {
+  "nivel": "A2",
+  "en": "seat",
+  "es": "asiento",
+  "emoji": "💺",
+  "frase": "Is this seat free?"
+ },
+ {
+  "nivel": "A2",
+  "en": "shelf",
+  "es": "estante",
+  "emoji": "📚",
+  "frase": "The glasses are on the top shelf."
+ },
+ {
+  "nivel": "A2",
+  "en": "sick",
+  "es": "enfermo",
+  "emoji": "🤒",
+  "frase": "I felt sick after lunch."
+ },
+ {
+  "nivel": "A2",
+  "en": "sky",
+  "es": "cielo",
+  "emoji": "🌌",
+  "frase": "The sky was full of stars."
+ },
+ {
+  "nivel": "A2",
+  "en": "soap",
+  "es": "jabón",
+  "emoji": "🧼",
+  "frase": "There's no soap in the bathroom."
+ },
+ {
+  "nivel": "A2",
+  "en": "spoon",
+  "es": "cuchara",
+  "emoji": "🥄",
+  "frase": "I need a spoon for my soup."
+ },
+ {
+  "nivel": "A2",
+  "en": "square",
+  "es": "plaza / cuadrado",
+  "emoji": "⏹️",
+  "frase": "Meet me in the main square."
+ },
+ {
+  "nivel": "A2",
+  "en": "stairs",
+  "es": "escaleras",
+  "emoji": "🪜",
+  "frase": "Take the stairs, the lift is broken."
+ },
+ {
+  "nivel": "A2",
+  "en": "strange",
+  "es": "extraño",
+  "emoji": "👽",
+  "frase": "I heard a strange noise."
+ },
+ {
+  "nivel": "A2",
+  "en": "strong",
+  "es": "fuerte",
+  "emoji": "💪",
+  "frase": "She's stronger than she looks, very strong."
+ },
+ {
+  "nivel": "A2",
+  "en": "suitcase",
+  "es": "maleta",
+  "emoji": "🧳",
+  "frase": "I haven't packed my suitcase yet."
+ },
+ {
+  "nivel": "A2",
+  "en": "surprise",
+  "es": "sorpresa",
+  "emoji": "🎊",
+  "frase": "Don't tell her, it's a surprise."
+ },
+ {
+  "nivel": "A2",
+  "en": "sweet",
+  "es": "dulce",
+  "emoji": "🍭",
+  "frase": "This cake is too sweet."
+ },
+ {
+  "nivel": "A2",
+  "en": "team",
+  "es": "equipo",
+  "emoji": "👥",
+  "frase": "Which team do you support?"
+ },
+ {
+  "nivel": "A2",
+  "en": "temperature",
+  "es": "temperatura",
+  "emoji": "🌡️",
+  "frase": "The temperature is 30 degrees."
+ },
+ {
+  "nivel": "A2",
+  "en": "thief",
+  "es": "ladrón",
+  "emoji": "🦹",
+  "frase": "The thief ran away."
+ },
+ {
+  "nivel": "A2",
+  "en": "tool",
+  "es": "herramienta",
+  "emoji": "🔧",
+  "frase": "I need a tool to open this."
+ },
+ {
+  "nivel": "A2",
+  "en": "towel",
+  "es": "toalla",
+  "emoji": "🧖",
+  "frase": "Bring a towel to the beach."
+ },
+ {
+  "nivel": "A2",
+  "en": "traffic",
+  "es": "tráfico",
+  "emoji": "🚦",
+  "frase": "There's a lot of traffic today."
+ },
+ {
+  "nivel": "A2",
+  "en": "trip",
+  "es": "viaje",
+  "emoji": "🚐",
+  "frase": "How was your trip?"
+ },
+ {
+  "nivel": "A2",
+  "en": "umbrella",
+  "es": "paraguas",
+  "emoji": "☂️",
+  "frase": "Take an umbrella, it's raining."
+ },
+ {
+  "nivel": "A2",
+  "en": "uniform",
+  "es": "uniforme",
+  "emoji": "🥋",
+  "frase": "Do you wear a uniform at work?"
+ },
+ {
+  "nivel": "A2",
+  "en": "village",
+  "es": "pueblo",
+  "emoji": "🏡",
+  "frase": "He grew up in a small village."
+ },
+ {
+  "nivel": "A2",
+  "en": "wallet",
+  "es": "cartera",
+  "emoji": "👛",
+  "frase": "Someone stole my wallet."
+ },
+ {
+  "nivel": "A2",
+  "en": "weather",
+  "es": "clima",
+  "emoji": "⛅",
+  "frase": "What's the weather like?"
+ },
+ {
+  "nivel": "A2",
+  "en": "wedding",
+  "es": "boda",
+  "emoji": "💒",
+  "frase": "We're going to a wedding on Saturday."
+ },
+ {
+  "nivel": "A2",
+  "en": "wild",
+  "es": "salvaje",
+  "emoji": "🐺",
+  "frase": "You can see wild animals there."
+ },
+ {
+  "nivel": "A2",
+  "en": "wood",
+  "es": "madera",
+  "emoji": "🪵",
+  "frase": "The table is made of wood."
+ },
+ {
+  "nivel": "B1",
+  "en": "achieve",
+  "es": "lograr",
+  "emoji": "🏆",
+  "frase": "You can achieve anything if you work hard."
+ },
+ {
+  "nivel": "B1",
+  "en": "admit",
+  "es": "admitir",
+  "emoji": "🙊",
+  "frase": "I admit that I was wrong."
+ },
+ {
+  "nivel": "B1",
+  "en": "advertisement",
+  "es": "anuncio",
+  "emoji": "📺",
+  "frase": "I saw an advertisement for a job."
+ },
+ {
+  "nivel": "B1",
+  "en": "afford",
+  "es": "poder pagar",
+  "emoji": "💸",
+  "frase": "We can't afford a new car."
+ },
+ {
+  "nivel": "B1",
+  "en": "although",
+  "es": "aunque",
+  "emoji": "🌦️",
+  "frase": "Although it was raining, we went out."
+ },
+ {
+  "nivel": "B1",
+  "en": "amount",
+  "es": "cantidad",
+  "emoji": "⚖️",
+  "frase": "It takes a huge amount of time."
+ },
+ {
+  "nivel": "B1",
+  "en": "announce",
+  "es": "anunciar",
+  "emoji": "📢",
+  "frase": "They will announce the winner tonight."
+ },
+ {
+  "nivel": "B1",
+  "en": "annoy",
+  "es": "molestar",
+  "emoji": "😤",
+  "frase": "Does this noise annoy you?"
+ },
+ {
+  "nivel": "B1",
+  "en": "apologise",
+  "es": "disculparse",
+  "emoji": "🙏",
+  "frase": "I'd like to apologise for being late."
+ },
+ {
+  "nivel": "B1",
+  "en": "appear",
+  "es": "aparecer",
+  "emoji": "🎩",
+  "frase": "A strange light began to appear."
+ },
+ {
+  "nivel": "B1",
+  "en": "apply",
+  "es": "solicitar",
+  "emoji": "📝",
+  "frase": "I'm going to apply for that job."
+ },
+ {
+  "nivel": "B1",
+  "en": "appointment",
+  "es": "cita",
+  "emoji": "📆",
+  "frase": "I have an appointment at ten."
+ },
+ {
+  "nivel": "B1",
+  "en": "argue",
+  "es": "discutir",
+  "emoji": "🗯️",
+  "frase": "My brothers argue about everything."
+ },
+ {
+  "nivel": "B1",
+  "en": "arrange",
+  "es": "organizar",
+  "emoji": "🗂️",
+  "frase": "Let's arrange a meeting for Tuesday."
+ },
+ {
+  "nivel": "B1",
+  "en": "attend",
+  "es": "asistir",
+  "emoji": "🙋",
+  "frase": "Over 200 people will attend the event."
+ },
+ {
+  "nivel": "B1",
+  "en": "attitude",
+  "es": "actitud",
+  "emoji": "😎",
+  "frase": "She has a very positive attitude."
+ },
+ {
+  "nivel": "B1",
+  "en": "attract",
+  "es": "atraer",
+  "emoji": "🧲",
+  "frase": "The festival will attract many tourists."
+ },
+ {
+  "nivel": "B1",
+  "en": "available",
+  "es": "disponible",
+  "emoji": "🟢",
+  "frase": "This shirt is available in three colours."
+ },
+ {
+  "nivel": "B1",
+  "en": "average",
+  "es": "promedio",
+  "emoji": "📊",
+  "frase": "The average age here is 25."
+ },
+ {
+  "nivel": "B1",
+  "en": "avoid",
+  "es": "evitar",
+  "emoji": "↩️",
+  "frase": "I try to avoid sugar."
+ },
+ {
+  "nivel": "B1",
+  "en": "aware",
+  "es": "consciente",
+  "emoji": "👁️",
+  "frase": "Were you aware of the problem?"
+ },
+ {
+  "nivel": "B1",
+  "en": "balance",
+  "es": "equilibrio",
+  "emoji": "⚖️",
+  "frase": "I need a better balance between work and life."
+ },
+ {
+  "nivel": "B1",
+  "en": "behave",
+  "es": "comportarse",
+  "emoji": "😇",
+  "frase": "The children know how to behave."
+ },
+ {
+  "nivel": "B1",
+  "en": "behaviour",
+  "es": "comportamiento",
+  "emoji": "🐒",
+  "frase": "His behaviour surprised everyone."
+ },
+ {
+  "nivel": "B1",
+  "en": "belong",
+  "es": "pertenecer",
+  "emoji": "🏷️",
+  "frase": "Does this jacket belong to you?"
+ },
+ {
+  "nivel": "B1",
+  "en": "benefit",
+  "es": "beneficio",
+  "emoji": "➕",
+  "frase": "One benefit of the job is free travel."
+ },
+ {
+  "nivel": "B1",
+  "en": "blame",
+  "es": "culpar",
+  "emoji": "👉",
+  "frase": "Don't blame me for your mistake."
+ },
+ {
+  "nivel": "B1",
+  "en": "boring",
+  "es": "aburrido",
+  "emoji": "🥱",
+  "frase": "The film was long and boring."
+ },
+ {
+  "nivel": "B1",
+  "en": "brave",
+  "es": "valiente",
+  "emoji": "🦁",
+  "frase": "It was brave of you to speak."
+ },
+ {
+  "nivel": "B1",
+  "en": "breathe",
+  "es": "respirar",
+  "emoji": "😮‍💨",
+  "frase": "Close your eyes and breathe slowly."
+ },
+ {
+  "nivel": "B1",
+  "en": "career",
+  "es": "carrera profesional",
+  "emoji": "📈",
+  "frase": "He began his career as a chef."
+ },
+ {
+  "nivel": "B1",
+  "en": "cause",
+  "es": "causar / causa",
+  "emoji": "🎳",
+  "frase": "Heavy rain can cause floods."
+ },
+ {
+  "nivel": "B1",
+  "en": "celebrate",
+  "es": "celebrar",
+  "emoji": "🥳",
+  "frase": "How do you celebrate New Year?"
+ },
+ {
+  "nivel": "B1",
+  "en": "challenge",
+  "es": "reto",
+  "emoji": "🧗",
+  "frase": "Learning to sail was a real challenge."
+ },
+ {
+  "nivel": "B1",
+  "en": "charge",
+  "es": "cobrar / cargar",
+  "emoji": "🔌",
+  "frase": "I forgot to charge my phone."
+ },
+ {
+  "nivel": "B1",
+  "en": "cheerful",
+  "es": "alegre",
+  "emoji": "😃",
+  "frase": "She's always cheerful in the morning."
+ },
+ {
+  "nivel": "B1",
+  "en": "choice",
+  "es": "elección",
+  "emoji": "🔀",
+  "frase": "You have a choice between tea and coffee."
+ },
+ {
+  "nivel": "B1",
+  "en": "climate",
+  "es": "clima",
+  "emoji": "🌍",
+  "frase": "The climate here is dry."
+ },
+ {
+  "nivel": "B1",
+  "en": "colleague",
+  "es": "colega",
+  "emoji": "👩‍💼",
+  "frase": "A colleague helped me with the report."
+ },
+ {
+  "nivel": "B1",
+  "en": "comfortable",
+  "es": "cómodo",
+  "emoji": "🛋️",
+  "frase": "This sofa is so comfortable."
+ },
+ {
+  "nivel": "B1",
+  "en": "common",
+  "es": "común",
+  "emoji": "🔁",
+  "frase": "It's a very common mistake."
+ },
+ {
+  "nivel": "B1",
+  "en": "communicate",
+  "es": "comunicar",
+  "emoji": "📡",
+  "frase": "We communicate mainly by email."
+ },
+ {
+  "nivel": "B1",
+  "en": "community",
+  "es": "comunidad",
+  "emoji": "🏘️",
+  "frase": "The whole community helped."
+ },
+ {
+  "nivel": "B1",
+  "en": "compare",
+  "es": "comparar",
+  "emoji": "🆚",
+  "frase": "You should compare prices before buying."
+ },
+ {
+  "nivel": "B1",
+  "en": "complain",
+  "es": "quejarse",
+  "emoji": "😒",
+  "frase": "The guests began to complain about the noise."
+ },
+ {
+  "nivel": "B1",
+  "en": "concentrate",
+  "es": "concentrarse",
+  "emoji": "🎯",
+  "frase": "I can't concentrate with that music on."
+ },
+ {
+  "nivel": "B1",
+  "en": "condition",
+  "es": "condición",
+  "emoji": "📋",
+  "frase": "The bike is in good condition."
+ },
+ {
+  "nivel": "B1",
+  "en": "confident",
+  "es": "seguro de sí mismo",
+  "emoji": "🦚",
+  "frase": "I feel confident about the exam."
+ },
+ {
+  "nivel": "B1",
+  "en": "connect",
+  "es": "conectar",
+  "emoji": "🔗",
+  "frase": "I can't connect to the internet."
+ },
+ {
+  "nivel": "B1",
+  "en": "consider",
+  "es": "considerar",
+  "emoji": "🤔",
+  "frase": "Would you consider moving abroad?"
+ },
+ {
+  "nivel": "B1",
+  "en": "contain",
+  "es": "contener",
+  "emoji": "🥫",
+  "frase": "Does this soup contain milk?"
+ },
+ {
+  "nivel": "B1",
+  "en": "convince",
+  "es": "convencer",
+  "emoji": "🗣️",
+  "frase": "I tried to convince her to stay."
+ },
+ {
+  "nivel": "B1",
+  "en": "crowd",
+  "es": "multitud",
+  "emoji": "👥",
+  "frase": "A crowd was waiting outside."
+ },
+ {
+  "nivel": "B1",
+  "en": "culture",
+  "es": "cultura",
+  "emoji": "🎎",
+  "frase": "I'm interested in Japanese culture."
+ },
+ {
+  "nivel": "B1",
+  "en": "curious",
+  "es": "curioso",
+  "emoji": "🐱",
+  "frase": "I'm curious to know what happened."
+ },
+ {
+  "nivel": "B1",
+  "en": "customer",
+  "es": "cliente",
+  "emoji": "🛍️",
+  "frase": "The customer is always right."
+ },
+ {
+  "nivel": "B1",
+  "en": "damage",
+  "es": "daño / dañar",
+  "emoji": "🏚️",
+  "frase": "The storm did a lot of damage."
+ },
+ {
+  "nivel": "B1",
+  "en": "deal with",
+  "es": "encargarse de",
+  "emoji": "🛠️",
+  "frase": "I have to deal with this problem now."
+ },
+ {
+  "nivel": "B1",
+  "en": "decision",
+  "es": "decisión",
+  "emoji": "⚖️",
+  "frase": "It was a difficult decision."
+ },
+ {
+  "nivel": "B1",
+  "en": "decrease",
+  "es": "disminuir",
+  "emoji": "📉",
+  "frase": "Sales often decrease in January."
+ },
+ {
+  "nivel": "B1",
+  "en": "delay",
+  "es": "retraso",
+  "emoji": "⏳",
+  "frase": "There was a two-hour delay."
+ },
+ {
+  "nivel": "B1",
+  "en": "deliver",
+  "es": "entregar",
+  "emoji": "🚚",
+  "frase": "They deliver pizza until midnight."
+ },
+ {
+  "nivel": "B1",
+  "en": "demand",
+  "es": "demanda / exigir",
+  "emoji": "📣",
+  "frase": "There's a lot of demand for these phones."
+ },
+ {
+  "nivel": "B1",
+  "en": "depend",
+  "es": "depender",
+  "emoji": "🪢",
+  "frase": "Prices depend on the season."
+ },
+ {
+  "nivel": "B1",
+  "en": "describe",
+  "es": "describir",
+  "emoji": "🖌️",
+  "frase": "Can you describe the man you saw?"
+ },
+ {
+  "nivel": "B1",
+  "en": "destroy",
+  "es": "destruir",
+  "emoji": "💣",
+  "frase": "Fires destroy large areas of forest."
+ },
+ {
+  "nivel": "B1",
+  "en": "develop",
+  "es": "desarrollar",
+  "emoji": "🌱",
+  "frase": "We want to develop a new app."
+ },
+ {
+  "nivel": "B1",
+  "en": "disappointed",
+  "es": "decepcionado",
+  "emoji": "😞",
+  "frase": "I was disappointed with the food."
+ },
+ {
+  "nivel": "B1",
+  "en": "discover",
+  "es": "descubrir",
+  "emoji": "🔦",
+  "frase": "Scientists hope to discover new planets."
+ },
+ {
+  "nivel": "B1",
+  "en": "discuss",
+  "es": "hablar sobre",
+  "emoji": "💬",
+  "frase": "We need to discuss the plan."
+ },
+ {
+  "nivel": "B1",
+  "en": "disease",
+  "es": "enfermedad",
+  "emoji": "🦠",
+  "frase": "It's a rare disease."
+ },
+ {
+  "nivel": "B1",
+  "en": "distance",
+  "es": "distancia",
+  "emoji": "📏",
+  "frase": "You can see it from a distance."
+ },
+ {
+  "nivel": "B1",
+  "en": "divide",
+  "es": "dividir",
+  "emoji": "➗",
+  "frase": "Divide the cake into six pieces."
+ },
+ {
+  "nivel": "B1",
+  "en": "doubt",
+  "es": "duda",
+  "emoji": "❔",
+  "frase": "I have no doubt that she'll win."
+ },
+ {
+  "nivel": "B1",
+  "en": "earn",
+  "es": "ganar (dinero)",
+  "emoji": "💵",
+  "frase": "How much do teachers earn?"
+ },
+ {
+  "nivel": "B1",
+  "en": "effect",
+  "es": "efecto",
+  "emoji": "🌊",
+  "frase": "The medicine had no effect."
+ },
+ {
+  "nivel": "B1",
+  "en": "effort",
+  "es": "esfuerzo",
+  "emoji": "💪",
+  "frase": "It takes effort to learn a language."
+ },
+ {
+  "nivel": "B1",
+  "en": "embarrassed",
+  "es": "avergonzado",
+  "emoji": "😳",
+  "frase": "I was so embarrassed that I left."
+ },
+ {
+  "nivel": "B1",
+  "en": "emergency",
+  "es": "emergencia",
+  "emoji": "🚨",
+  "frase": "Call this number in an emergency."
+ },
+ {
+  "nivel": "B1",
+  "en": "employ",
+  "es": "emplear",
+  "emoji": "👷",
+  "frase": "The hotel plans to employ fifty people."
+ },
+ {
+  "nivel": "B1",
+  "en": "encourage",
+  "es": "animar",
+  "emoji": "📣",
+  "frase": "My parents encourage me to study."
+ },
+ {
+  "nivel": "B1",
+  "en": "energy",
+  "es": "energía",
+  "emoji": "⚡",
+  "frase": "I don't have the energy to go out."
+ },
+ {
+  "nivel": "B1",
+  "en": "environment",
+  "es": "medio ambiente",
+  "emoji": "🌳",
+  "frase": "We must protect the environment."
+ },
+ {
+  "nivel": "B1",
+  "en": "equipment",
+  "es": "equipo (material)",
+  "emoji": "🧰",
+  "frase": "The gym has new equipment."
+ },
+ {
+  "nivel": "B1",
+  "en": "escape",
+  "es": "escapar",
+  "emoji": "🏃",
+  "frase": "The bird tried to escape."
+ },
+ {
+  "nivel": "B1",
+  "en": "event",
+  "es": "evento",
+  "emoji": "🎪",
+  "frase": "It was the biggest event of the year."
+ },
+ {
+  "nivel": "B1",
+  "en": "eventually",
+  "es": "al final / con el tiempo",
+  "emoji": "🏁",
+  "frase": "Eventually, we found the hotel."
+ },
+ {
+  "nivel": "B1",
+  "en": "evidence",
+  "es": "pruebas",
+  "emoji": "🔍",
+  "frase": "There is no evidence that he did it."
+ },
+ {
+  "nivel": "B1",
+  "en": "exchange",
+  "es": "intercambio",
+  "emoji": "💱",
+  "frase": "She went to France on an exchange."
+ },
+ {
+  "nivel": "B1",
+  "en": "expect",
+  "es": "esperar (prever)",
+  "emoji": "📬",
+  "frase": "I didn't expect to see you here."
+ },
+ {
+  "nivel": "B1",
+  "en": "experience",
+  "es": "experiencia",
+  "emoji": "🎖️",
+  "frase": "You don't need experience for this job."
+ },
+ {
+  "nivel": "B1",
+  "en": "explore",
+  "es": "explorar",
+  "emoji": "🧭",
+  "frase": "Let's explore the old town."
+ },
+ {
+  "nivel": "B1",
+  "en": "express",
+  "es": "expresar",
+  "emoji": "🎭",
+  "frase": "It's hard to express my feelings."
+ },
+ {
+  "nivel": "B1",
+  "en": "extremely",
+  "es": "extremadamente",
+  "emoji": "🌋",
+  "frase": "It was extremely cold."
+ },
+ {
+  "nivel": "B1",
+  "en": "failure",
+  "es": "fracaso",
+  "emoji": "💥",
+  "frase": "The project was a failure."
+ },
+ {
+  "nivel": "B1",
+  "en": "fair",
+  "es": "justo",
+  "emoji": "⚖️",
+  "frase": "That's not fair!"
+ },
+ {
+  "nivel": "B1",
+  "en": "familiar",
+  "es": "conocido / familiar",
+  "emoji": "👤",
+  "frase": "Your face looks familiar."
+ },
+ {
+  "nivel": "B1",
+  "en": "fashion",
+  "es": "moda",
+  "emoji": "👠",
+  "frase": "She works in the fashion industry."
+ },
+ {
+  "nivel": "B1",
+  "en": "fear",
+  "es": "miedo",
+  "emoji": "😱",
+  "frase": "I have a fear of heights."
+ },
+ {
+  "nivel": "B1",
+  "en": "fix",
+  "es": "arreglar",
+  "emoji": "🔧",
+  "frase": "Can you fix my bike?"
+ },
+ {
+  "nivel": "B1",
+  "en": "flood",
+  "es": "inundación",
+  "emoji": "🌊",
+  "frase": "The flood damaged many homes."
+ },
+ {
+  "nivel": "B1",
+  "en": "follow",
+  "es": "seguir",
+  "emoji": "👣",
+  "frase": "Follow the signs to the exit."
+ },
+ {
+  "nivel": "B1",
+  "en": "force",
+  "es": "fuerza / obligar",
+  "emoji": "🥊",
+  "frase": "You can't force me to go."
+ },
+ {
+  "nivel": "B1",
+  "en": "forgive",
+  "es": "perdonar",
+  "emoji": "🕊️",
+  "frase": "Can you ever forgive me?"
+ },
+ {
+  "nivel": "B1",
+  "en": "frightened",
+  "es": "asustado",
+  "emoji": "😨",
+  "frase": "The dog was frightened of the noise."
+ },
+ {
+  "nivel": "B1",
+  "en": "gather",
+  "es": "reunir",
+  "emoji": "🧺",
+  "frase": "We gather at my grandmother's every Sunday."
+ },
+ {
+  "nivel": "B1",
+  "en": "generous",
+  "es": "generoso",
+  "emoji": "🤲",
+  "frase": "It was generous of you to pay."
+ },
+ {
+  "nivel": "B1",
+  "en": "get on with",
+  "es": "llevarse bien con",
+  "emoji": "👯",
+  "frase": "I get on with all my colleagues."
+ },
+ {
+  "nivel": "B1",
+  "en": "give up",
+  "es": "rendirse / dejar de",
+  "emoji": "🏳️",
+  "frase": "Don't give up now!"
+ },
+ {
+  "nivel": "B1",
+  "en": "goal",
+  "es": "meta / gol",
+  "emoji": "🥅",
+  "frase": "My goal is to pass the exam."
+ },
+ {
+  "nivel": "B1",
+  "en": "government",
+  "es": "gobierno",
+  "emoji": "🏛️",
+  "frase": "The government has changed the law."
+ },
+ {
+  "nivel": "B1",
+  "en": "guess",
+  "es": "adivinar",
+  "emoji": "🎲",
+  "frase": "Can you guess how old I am?"
+ },
+ {
+  "nivel": "B1",
+  "en": "habit",
+  "es": "hábito",
+  "emoji": "🔂",
+  "frase": "Reading is a good habit."
+ },
+ {
+  "nivel": "B1",
+  "en": "honest",
+  "es": "honesto",
+  "emoji": "😇",
+  "frase": "To be honest, I didn't like it."
+ },
+ {
+  "nivel": "B1",
+  "en": "however",
+  "es": "sin embargo",
+  "emoji": "↔️",
+  "frase": "It was expensive. However, it was worth it."
+ },
+ {
+  "nivel": "B1",
+  "en": "huge",
+  "es": "enorme",
+  "emoji": "🐋",
+  "frase": "They live in a huge house."
+ },
+ {
+  "nivel": "B1",
+  "en": "imagine",
+  "es": "imaginar",
+  "emoji": "🌈",
+  "frase": "Imagine living on the moon!"
+ },
+ {
+  "nivel": "B1",
+  "en": "improve",
+  "es": "mejorar",
+  "emoji": "📈",
+  "frase": "I want to improve my English."
+ },
+ {
+  "nivel": "B1",
+  "en": "include",
+  "es": "incluir",
+  "emoji": "➕",
+  "frase": "Does the price include breakfast?"
+ },
+ {
+  "nivel": "B1",
+  "en": "increase",
+  "es": "aumentar",
+  "emoji": "⬆️",
+  "frase": "They plan to increase the price."
+ },
+ {
+  "nivel": "B1",
+  "en": "independent",
+  "es": "independiente",
+  "emoji": "🦅",
+  "frase": "She's very independent for her age."
+ },
+ {
+  "nivel": "B1",
+  "en": "influence",
+  "es": "influencia",
+  "emoji": "🧲",
+  "frase": "Friends have a big influence on us."
+ },
+ {
+  "nivel": "B1",
+  "en": "instead",
+  "es": "en su lugar",
+  "emoji": "🔄",
+  "frase": "There was no tea, so I had coffee instead."
+ },
+ {
+  "nivel": "B1",
+  "en": "instructions",
+  "es": "instrucciones",
+  "emoji": "📜",
+  "frase": "Read the instructions first."
+ },
+ {
+  "nivel": "B1",
+  "en": "intelligent",
+  "es": "inteligente",
+  "emoji": "🧠",
+  "frase": "Dolphins are intelligent animals."
+ },
+ {
+  "nivel": "B1",
+  "en": "interrupt",
+  "es": "interrumpir",
+  "emoji": "✋",
+  "frase": "Sorry to interrupt you."
+ },
+ {
+  "nivel": "B1",
+  "en": "introduce",
+  "es": "presentar",
+  "emoji": "🤝",
+  "frase": "Let me introduce my wife."
+ },
+ {
+  "nivel": "B1",
+  "en": "invent",
+  "es": "inventar",
+  "emoji": "💡",
+  "frase": "Who managed to invent the telephone?"
+ },
+ {
+  "nivel": "B1",
+  "en": "judge",
+  "es": "juez / juzgar",
+  "emoji": "🧑‍⚖️",
+  "frase": "Don't judge a book by its cover."
+ },
+ {
+  "nivel": "B1",
+  "en": "knowledge",
+  "es": "conocimiento",
+  "emoji": "📚",
+  "frase": "She has a good knowledge of history."
+ },
+ {
+  "nivel": "B1",
+  "en": "lack",
+  "es": "falta",
+  "emoji": "🈳",
+  "frase": "He failed because of a lack of practice."
+ },
+ {
+  "nivel": "B1",
+  "en": "law",
+  "es": "ley",
+  "emoji": "📜",
+  "frase": "It's against the law to park here."
+ },
+ {
+  "nivel": "B1",
+  "en": "lift",
+  "es": "elevador / levantar",
+  "emoji": "🛗",
+  "frase": "The lift is out of order."
+ },
+ {
+  "nivel": "B1",
+  "en": "limit",
+  "es": "límite",
+  "emoji": "🚧",
+  "frase": "There's a time limit of two hours."
+ },
+ {
+  "nivel": "B1",
+  "en": "loan",
+  "es": "préstamo",
+  "emoji": "🏦",
+  "frase": "They got a loan to buy the house."
+ },
+ {
+  "nivel": "B1",
+  "en": "local",
+  "es": "local",
+  "emoji": "📍",
+  "frase": "We ate at a local restaurant."
+ },
+ {
+  "nivel": "B1",
+  "en": "lonely",
+  "es": "solitario",
+  "emoji": "🧍",
+  "frase": "He felt lonely in the big city."
+ },
+ {
+  "nivel": "B1",
+  "en": "look after",
+  "es": "cuidar",
+  "emoji": "🧑‍🍼",
+  "frase": "Can you look after my cat?"
+ },
+ {
+  "nivel": "B1",
+  "en": "look forward to",
+  "es": "esperar con ganas",
+  "emoji": "🤩",
+  "frase": "I look forward to meeting you."
+ },
+ {
+  "nivel": "B1",
+  "en": "loud",
+  "es": "ruidoso / fuerte",
+  "emoji": "🔊",
+  "frase": "The music was too loud."
+ },
+ {
+  "nivel": "B1",
+  "en": "main",
+  "es": "principal",
+  "emoji": "⭐",
+  "frase": "What's the main idea of the text?"
+ },
+ {
+  "nivel": "B1",
+  "en": "manage",
+  "es": "lograr / administrar",
+  "emoji": "🧑‍💼",
+  "frase": "How do you manage to do it all?"
+ },
+ {
+  "nivel": "B1",
+  "en": "mark",
+  "es": "calificación / marca",
+  "emoji": "💯",
+  "frase": "I got a good mark in maths."
+ },
+ {
+  "nivel": "B1",
+  "en": "memory",
+  "es": "memoria / recuerdo",
+  "emoji": "🐘",
+  "frase": "I have a terrible memory."
+ },
+ {
+  "nivel": "B1",
+  "en": "mention",
+  "es": "mencionar",
+  "emoji": "🗨️",
+  "frase": "Did she mention my name?"
+ },
+ {
+  "nivel": "B1",
+  "en": "mess",
+  "es": "desorden",
+  "emoji": "🌪️",
+  "frase": "Your room is a mess!"
+ },
+ {
+  "nivel": "B1",
+  "en": "method",
+  "es": "método",
+  "emoji": "🧪",
+  "frase": "This method really works."
+ },
+ {
+  "nivel": "B1",
+  "en": "narrow",
+  "es": "estrecho",
+  "emoji": "🪡",
+  "frase": "The streets here are narrow."
+ },
+ {
+  "nivel": "B1",
+  "en": "nature",
+  "es": "naturaleza",
+  "emoji": "🍃",
+  "frase": "I love spending time in nature."
+ },
+ {
+  "nivel": "B1",
+  "en": "necessary",
+  "es": "necesario",
+  "emoji": "☑️",
+  "frase": "It isn't necessary to book."
+ },
+ {
+  "nivel": "B1",
+  "en": "notice",
+  "es": "notar / aviso",
+  "emoji": "📌",
+  "frase": "Did you notice his new haircut?"
+ },
+ {
+  "nivel": "B1",
+  "en": "obvious",
+  "es": "obvio",
+  "emoji": "🙄",
+  "frase": "The answer is obvious."
+ },
+ {
+  "nivel": "B1",
+  "en": "offer",
+  "es": "oferta / ofrecer",
+  "emoji": "🤝",
+  "frase": "They made me an offer."
+ },
+ {
+  "nivel": "B1",
+  "en": "opinion",
+  "es": "opinión",
+  "emoji": "🗳️",
+  "frase": "In my opinion, it's too long."
+ },
+ {
+  "nivel": "B1",
+  "en": "opportunity",
+  "es": "oportunidad",
+  "emoji": "🚪",
+  "frase": "It's a great opportunity."
+ },
+ {
+  "nivel": "B1",
+  "en": "option",
+  "es": "opción",
+  "emoji": "🔘",
+  "frase": "We have only one option."
+ },
+ {
+  "nivel": "B1",
+  "en": "organise",
+  "es": "organizar",
+  "emoji": "🗓️",
+  "frase": "I helped to organise the party."
+ },
+ {
+  "nivel": "B1",
+  "en": "original",
+  "es": "original",
+  "emoji": "🎨",
+  "frase": "The original painting is in Paris."
+ },
+ {
+  "nivel": "B1",
+  "en": "painful",
+  "es": "doloroso",
+  "emoji": "🩹",
+  "frase": "The injection wasn't painful."
+ },
+ {
+  "nivel": "B1",
+  "en": "participate",
+  "es": "participar",
+  "emoji": "🙌",
+  "frase": "Anyone can participate in the race."
+ },
+ {
+  "nivel": "B1",
+  "en": "persuade",
+  "es": "persuadir",
+  "emoji": "🐍",
+  "frase": "I managed to persuade him to come."
+ },
+ {
+  "nivel": "B1",
+  "en": "pollution",
+  "es": "contaminación",
+  "emoji": "🏭",
+  "frase": "Air pollution is a serious problem."
+ },
+ {
+  "nivel": "B1",
+  "en": "population",
+  "es": "población",
+  "emoji": "👪",
+  "frase": "The population is growing."
+ },
+ {
+  "nivel": "B1",
+  "en": "predict",
+  "es": "predecir",
+  "emoji": "🔮",
+  "frase": "Nobody can predict the future."
+ },
+ {
+  "nivel": "B1",
+  "en": "prefer",
+  "es": "preferir",
+  "emoji": "💖",
+  "frase": "I prefer the blue one."
+ },
+ {
+  "nivel": "B1",
+  "en": "pressure",
+  "es": "presión",
+  "emoji": "🎈",
+  "frase": "She works well under pressure."
+ },
+ {
+  "nivel": "B1",
+  "en": "prevent",
+  "es": "prevenir",
+  "emoji": "🛡️",
+  "frase": "This cream helps to prevent sunburn."
+ },
+ {
+  "nivel": "B1",
+  "en": "previous",
+  "es": "anterior",
+  "emoji": "◀️",
+  "frase": "Do you have previous experience?"
+ },
+ {
+  "nivel": "B1",
+  "en": "private",
+  "es": "privado",
+  "emoji": "🔐",
+  "frase": "This is a private beach."
+ },
+ {
+  "nivel": "B1",
+  "en": "produce",
+  "es": "producir",
+  "emoji": "🏭",
+  "frase": "They produce a lot of wine here."
+ },
+ {
+  "nivel": "B1",
+  "en": "project",
+  "es": "proyecto",
+  "emoji": "📐",
+  "frase": "We're working on a new project."
+ },
+ {
+  "nivel": "B1",
+  "en": "promise",
+  "es": "promesa / prometer",
+  "emoji": "🤞",
+  "frase": "I promise I'll call you."
+ },
+ {
+  "nivel": "B1",
+  "en": "protect",
+  "es": "proteger",
+  "emoji": "🛡️",
+  "frase": "Sunglasses protect your eyes."
+ },
+ {
+  "nivel": "B1",
+  "en": "proud",
+  "es": "orgulloso",
+  "emoji": "🦚",
+  "frase": "I'm so proud of you."
+ },
+ {
+  "nivel": "B1",
+  "en": "prove",
+  "es": "demostrar",
+  "emoji": "🧮",
+  "frase": "Can you prove it?"
+ },
+ {
+  "nivel": "B1",
+  "en": "provide",
+  "es": "proporcionar",
+  "emoji": "🍱",
+  "frase": "The school will provide lunch."
+ },
+ {
+  "nivel": "B1",
+  "en": "public",
+  "es": "público",
+  "emoji": "📢",
+  "frase": "I hate speaking in public."
+ },
+ {
+  "nivel": "B1",
+  "en": "purpose",
+  "es": "propósito",
+  "emoji": "🎯",
+  "frase": "What's the purpose of your visit?"
+ },
+ {
+  "nivel": "B1",
+  "en": "put off",
+  "es": "posponer",
+  "emoji": "⏰",
+  "frase": "Don't put off your homework."
+ },
+ {
+  "nivel": "B1",
+  "en": "quality",
+  "es": "calidad",
+  "emoji": "🏅",
+  "frase": "The quality is excellent."
+ },
+ {
+  "nivel": "B1",
+  "en": "queue",
+  "es": "fila",
+  "emoji": "🚶‍♂️",
+  "frase": "There was a long queue at the bank."
+ },
+ {
+  "nivel": "B1",
+  "en": "quit",
+  "es": "dejar / renunciar",
+  "emoji": "🚭",
+  "frase": "I want to quit my job."
+ },
+ {
+  "nivel": "B1",
+  "en": "realise",
+  "es": "darse cuenta",
+  "emoji": "💡",
+  "frase": "I didn't realise it was so late."
+ },
+ {
+  "nivel": "B1",
+  "en": "reason",
+  "es": "razón",
+  "emoji": "❓",
+  "frase": "What's the reason for the delay?"
+ },
+ {
+  "nivel": "B1",
+  "en": "receive",
+  "es": "recibir",
+  "emoji": "📥",
+  "frase": "Did you receive my email?"
+ },
+ {
+  "nivel": "B1",
+  "en": "recently",
+  "es": "recientemente",
+  "emoji": "🕐",
+  "frase": "Have you seen any good films recently?"
+ },
+ {
+  "nivel": "B1",
+  "en": "recognise",
+  "es": "reconocer",
+  "emoji": "🕵️",
+  "frase": "I didn't recognise you!"
+ },
+ {
+  "nivel": "B1",
+  "en": "recommend",
+  "es": "recomendar",
+  "emoji": "👍",
+  "frase": "Can you recommend a good hotel?"
+ },
+ {
+  "nivel": "B1",
+  "en": "recover",
+  "es": "recuperarse",
+  "emoji": "🩺",
+  "frase": "It took him weeks to recover."
+ },
+ {
+  "nivel": "B1",
+  "en": "reduce",
+  "es": "reducir",
+  "emoji": "🔻",
+  "frase": "We must reduce our costs."
+ },
+ {
+  "nivel": "B1",
+  "en": "refuse",
+  "es": "negarse",
+  "emoji": "🙅",
+  "frase": "I refuse to pay for this."
+ },
+ {
+  "nivel": "B1",
+  "en": "relationship",
+  "es": "relación",
+  "emoji": "💞",
+  "frase": "They have a good relationship."
+ },
+ {
+  "nivel": "B1",
+  "en": "relax",
+  "es": "relajarse",
+  "emoji": "🧘",
+  "frase": "I just want to relax at home."
+ },
+ {
+  "nivel": "B1",
+  "en": "reliable",
+  "es": "confiable",
+  "emoji": "🐕",
+  "frase": "Our car is old but reliable."
+ },
+ {
+  "nivel": "B1",
+  "en": "remind",
+  "es": "recordar (a alguien)",
+  "emoji": "🔔",
+  "frase": "Remind me to buy milk."
+ },
+ {
+  "nivel": "B1",
+  "en": "replace",
+  "es": "reemplazar",
+  "emoji": "🔁",
+  "frase": "We need to replace the battery."
+ },
+ {
+  "nivel": "B1",
+  "en": "research",
+  "es": "investigación",
+  "emoji": "🔬",
+  "frase": "She's doing research on sleep."
+ },
+ {
+  "nivel": "B1",
+  "en": "responsible",
+  "es": "responsable",
+  "emoji": "🧑‍✈️",
+  "frase": "Who is responsible for this?"
+ },
+ {
+  "nivel": "B1",
+  "en": "result",
+  "es": "resultado",
+  "emoji": "📊",
+  "frase": "I'm happy with the result."
+ },
+ {
+  "nivel": "B1",
+  "en": "risk",
+  "es": "riesgo",
+  "emoji": "🎲",
+  "frase": "Is it worth the risk?"
+ },
+ {
+  "nivel": "B1",
+  "en": "satisfied",
+  "es": "satisfecho",
+  "emoji": "😌",
+  "frase": "We're satisfied with the service."
+ },
+ {
+  "nivel": "B1",
+  "en": "search",
+  "es": "buscar / búsqueda",
+  "emoji": "🔎",
+  "frase": "The search took three days."
+ },
+ {
+  "nivel": "B1",
+  "en": "serious",
+  "es": "serio / grave",
+  "emoji": "😐",
+  "frase": "It isn't a serious injury."
+ },
+ {
+  "nivel": "B1",
+  "en": "similar",
+  "es": "parecido",
+  "emoji": "👯",
+  "frase": "Our jackets are very similar."
+ },
+ {
+  "nivel": "B1",
+  "en": "skill",
+  "es": "habilidad",
+  "emoji": "🤹",
+  "frase": "Listening is an important skill."
+ },
+ {
+  "nivel": "B1",
+  "en": "solve",
+  "es": "resolver",
+  "emoji": "🧩",
+  "frase": "We need to solve this quickly."
+ },
+ {
+  "nivel": "B1",
+  "en": "succeed",
+  "es": "tener éxito",
+  "emoji": "🚀",
+  "frase": "You need patience to succeed."
+ },
+ {
+  "nivel": "B1",
+  "en": "suggest",
+  "es": "sugerir",
+  "emoji": "💁",
+  "frase": "I suggest that we take a taxi."
+ },
+ {
+  "nivel": "B1",
+  "en": "support",
+  "es": "apoyo / apoyar",
+  "emoji": "🏋️",
+  "frase": "Thank you for your support."
+ },
+ {
+  "nivel": "B1",
+  "en": "survive",
+  "es": "sobrevivir",
+  "emoji": "🏕️",
+  "frase": "Plants can't survive without water."
+ },
+ {
+  "nivel": "B1",
+  "en": "turn down",
+  "es": "rechazar / bajar",
+  "emoji": "🔉",
+  "frase": "Why did you turn down the job?"
+ },
+ {
+  "nivel": "B1",
+  "en": "unfortunately",
+  "es": "desafortunadamente",
+  "emoji": "😔",
+  "frase": "Unfortunately, the shop was closed."
+ },
+ {
+  "nivel": "B1",
+  "en": "unless",
+  "es": "a menos que",
+  "emoji": "⛔",
+  "frase": "I won't go unless you come too."
+ },
+ {
+  "nivel": "B1",
+  "en": "waste",
+  "es": "desperdiciar",
+  "emoji": "🚮",
+  "frase": "Don't waste your time."
+ },
+ {
+  "nivel": "B1",
+  "en": "whether",
+  "es": "si (duda)",
+  "emoji": "🔀",
+  "frase": "I don't know whether to go or stay."
+ },
+ {
+  "nivel": "B2",
+  "en": "abandon",
+  "es": "abandonar",
+  "emoji": "🏚️",
+  "frase": "They had to abandon the ship."
+ },
+ {
+  "nivel": "B2",
+  "en": "abroad",
+  "es": "en el extranjero",
+  "emoji": "🌐",
+  "frase": "She's studying abroad this year."
+ },
+ {
+  "nivel": "B2",
+  "en": "accurate",
+  "es": "preciso",
+  "emoji": "🎯",
+  "frase": "The report is accurate and clear."
+ },
+ {
+  "nivel": "B2",
+  "en": "acknowledge",
+  "es": "reconocer",
+  "emoji": "🫡",
+  "frase": "He refused to acknowledge his mistake."
+ },
+ {
+  "nivel": "B2",
+  "en": "acquire",
+  "es": "adquirir",
+  "emoji": "🛒",
+  "frase": "It takes time to acquire new skills."
+ },
+ {
+  "nivel": "B2",
+  "en": "adapt",
+  "es": "adaptarse",
+  "emoji": "🦎",
+  "frase": "Children adapt quickly to change."
+ },
+ {
+  "nivel": "B2",
+  "en": "adequate",
+  "es": "adecuado",
+  "emoji": "👌",
+  "frase": "The room was small but adequate."
+ },
+ {
+  "nivel": "B2",
+  "en": "adjust",
+  "es": "ajustar",
+  "emoji": "🎚️",
+  "frase": "You can adjust the height of the chair."
+ },
+ {
+  "nivel": "B2",
+  "en": "advance",
+  "es": "avance",
+  "emoji": "⏩",
+  "frase": "It was a great advance in medicine."
+ },
+ {
+  "nivel": "B2",
+  "en": "affect",
+  "es": "afectar",
+  "emoji": "🌊",
+  "frase": "How will this affect our plans?"
+ },
+ {
+  "nivel": "B2",
+  "en": "ambitious",
+  "es": "ambicioso",
+  "emoji": "🧗",
+  "frase": "It's an ambitious project."
+ },
+ {
+  "nivel": "B2",
+  "en": "anxious",
+  "es": "ansioso",
+  "emoji": "😰",
+  "frase": "I feel anxious before exams."
+ },
+ {
+  "nivel": "B2",
+  "en": "approach",
+  "es": "enfoque / acercarse",
+  "emoji": "🛣️",
+  "frase": "We need a different approach."
+ },
+ {
+  "nivel": "B2",
+  "en": "appropriate",
+  "es": "apropiado",
+  "emoji": "👔",
+  "frase": "Jeans are not appropriate for the interview."
+ },
+ {
+  "nivel": "B2",
+  "en": "approve",
+  "es": "aprobar",
+  "emoji": "✅",
+  "frase": "My parents didn't approve of the plan."
+ },
+ {
+  "nivel": "B2",
+  "en": "assess",
+  "es": "evaluar",
+  "emoji": "📋",
+  "frase": "Teachers assess the students every month."
+ },
+ {
+  "nivel": "B2",
+  "en": "assume",
+  "es": "suponer",
+  "emoji": "💭",
+  "frase": "I assume you've already eaten."
+ },
+ {
+  "nivel": "B2",
+  "en": "attempt",
+  "es": "intento / intentar",
+  "emoji": "🥾",
+  "frase": "It was her third attempt."
+ },
+ {
+  "nivel": "B2",
+  "en": "awkward",
+  "es": "incómodo",
+  "emoji": "😬",
+  "frase": "There was an awkward silence."
+ },
+ {
+  "nivel": "B2",
+  "en": "ban",
+  "es": "prohibir",
+  "emoji": "🚫",
+  "frase": "They want to ban plastic bags."
+ },
+ {
+  "nivel": "B2",
+  "en": "barely",
+  "es": "apenas",
+  "emoji": "🤏",
+  "frase": "I could barely hear him."
+ },
+ {
+  "nivel": "B2",
+  "en": "be used to",
+  "es": "estar acostumbrado a",
+  "emoji": "🐫",
+  "frase": "You'll soon be used to the cold."
+ },
+ {
+  "nivel": "B2",
+  "en": "bear",
+  "es": "soportar",
+  "emoji": "🐻",
+  "frase": "I can't bear the heat."
+ },
+ {
+  "nivel": "B2",
+  "en": "bother",
+  "es": "molestar(se)",
+  "emoji": "🪰",
+  "frase": "Don't bother to wash up."
+ },
+ {
+  "nivel": "B2",
+  "en": "break down",
+  "es": "descomponerse",
+  "emoji": "🚙",
+  "frase": "Old cars often break down."
+ },
+ {
+  "nivel": "B2",
+  "en": "bring up",
+  "es": "criar / mencionar",
+  "emoji": "👪",
+  "frase": "Please don't bring up money at dinner."
+ },
+ {
+  "nivel": "B2",
+  "en": "broad",
+  "es": "amplio",
+  "emoji": "🌅",
+  "frase": "She has a broad knowledge of art."
+ },
+ {
+  "nivel": "B2",
+  "en": "burden",
+  "es": "carga",
+  "emoji": "🎒",
+  "frase": "I don't want to be a burden."
+ },
+ {
+  "nivel": "B2",
+  "en": "capable",
+  "es": "capaz",
+  "emoji": "🦸",
+  "frase": "She's capable of doing it alone."
+ },
+ {
+  "nivel": "B2",
+  "en": "carry out",
+  "es": "llevar a cabo",
+  "emoji": "🧪",
+  "frase": "They will carry out more tests."
+ },
+ {
+  "nivel": "B2",
+  "en": "cautious",
+  "es": "cauteloso",
+  "emoji": "🐢",
+  "frase": "He's a cautious driver."
+ },
+ {
+  "nivel": "B2",
+  "en": "circumstances",
+  "es": "circunstancias",
+  "emoji": "🌀",
+  "frase": "Under the circumstances, he did well."
+ },
+ {
+  "nivel": "B2",
+  "en": "claim",
+  "es": "afirmar",
+  "emoji": "🗣️",
+  "frase": "They claim that it works."
+ },
+ {
+  "nivel": "B2",
+  "en": "collapse",
+  "es": "derrumbarse",
+  "emoji": "🏚️",
+  "frase": "The old bridge could collapse."
+ },
+ {
+  "nivel": "B2",
+  "en": "come across",
+  "es": "encontrarse con",
+  "emoji": "👀",
+  "frase": "Did you come across any old photos?"
+ },
+ {
+  "nivel": "B2",
+  "en": "come up with",
+  "es": "idear",
+  "emoji": "💡",
+  "frase": "We need to come up with a plan."
+ },
+ {
+  "nivel": "B2",
+  "en": "commit",
+  "es": "comprometerse",
+  "emoji": "🖋️",
+  "frase": "I can't commit to a date yet."
+ },
+ {
+  "nivel": "B2",
+  "en": "complex",
+  "es": "complejo",
+  "emoji": "🕸️",
+  "frase": "It's a complex problem."
+ },
+ {
+  "nivel": "B2",
+  "en": "compulsory",
+  "es": "obligatorio",
+  "emoji": "📌",
+  "frase": "English is compulsory in most schools."
+ },
+ {
+  "nivel": "B2",
+  "en": "concern",
+  "es": "preocupación",
+  "emoji": "😟",
+  "frase": "Safety is our main concern."
+ },
+ {
+  "nivel": "B2",
+  "en": "consequence",
+  "es": "consecuencia",
+  "emoji": "🎱",
+  "frase": "Every action has a consequence."
+ },
+ {
+  "nivel": "B2",
+  "en": "considerable",
+  "es": "considerable",
+  "emoji": "🏔️",
+  "frase": "They spent a considerable amount of money."
+ },
+ {
+  "nivel": "B2",
+  "en": "constantly",
+  "es": "constantemente",
+  "emoji": "♾️",
+  "frase": "He's constantly checking his phone."
+ },
+ {
+  "nivel": "B2",
+  "en": "consumer",
+  "es": "consumidor",
+  "emoji": "🛍️",
+  "frase": "The law protects the consumer."
+ },
+ {
+  "nivel": "B2",
+  "en": "contribute",
+  "es": "contribuir",
+  "emoji": "🧱",
+  "frase": "Everyone can contribute something."
+ },
+ {
+  "nivel": "B2",
+  "en": "controversial",
+  "es": "polémico",
+  "emoji": "🌶️",
+  "frase": "It was a controversial decision."
+ },
+ {
+  "nivel": "B2",
+  "en": "convenient",
+  "es": "práctico",
+  "emoji": "🏪",
+  "frase": "The flat is convenient for the station."
+ },
+ {
+  "nivel": "B2",
+  "en": "cope",
+  "es": "sobrellevar",
+  "emoji": "🧯",
+  "frase": "I don't know how you cope with the stress."
+ },
+ {
+  "nivel": "B2",
+  "en": "crucial",
+  "es": "crucial",
+  "emoji": "🔑",
+  "frase": "The next few days are crucial."
+ },
+ {
+  "nivel": "B2",
+  "en": "cut down on",
+  "es": "reducir (consumo)",
+  "emoji": "🍰",
+  "frase": "I need to cut down on sugar."
+ },
+ {
+  "nivel": "B2",
+  "en": "deadline",
+  "es": "fecha límite",
+  "emoji": "⏰",
+  "frase": "The deadline is Friday."
+ },
+ {
+  "nivel": "B2",
+  "en": "debate",
+  "es": "debate",
+  "emoji": "🎙️",
+  "frase": "There was a long debate about the law."
+ },
+ {
+  "nivel": "B2",
+  "en": "decline",
+  "es": "disminución / declinar",
+  "emoji": "📉",
+  "frase": "There has been a decline in sales."
+ },
+ {
+  "nivel": "B2",
+  "en": "dedicated",
+  "es": "dedicado",
+  "emoji": "🥇",
+  "frase": "She's a dedicated teacher."
+ },
+ {
+  "nivel": "B2",
+  "en": "delighted",
+  "es": "encantado",
+  "emoji": "🥰",
+  "frase": "I'd be delighted to help."
+ },
+ {
+  "nivel": "B2",
+  "en": "deny",
+  "es": "negar",
+  "emoji": "🙅",
+  "frase": "He didn't deny that he was there."
+ },
+ {
+  "nivel": "B2",
+  "en": "deserve",
+  "es": "merecer",
+  "emoji": "🏆",
+  "frase": "You deserve a holiday."
+ },
+ {
+  "nivel": "B2",
+  "en": "despite",
+  "es": "a pesar de",
+  "emoji": "🌧️",
+  "frase": "We had fun despite the rain."
+ },
+ {
+  "nivel": "B2",
+  "en": "determined",
+  "es": "decidido",
+  "emoji": "😤",
+  "frase": "She's determined to win."
+ },
+ {
+  "nivel": "B2",
+  "en": "device",
+  "es": "dispositivo",
+  "emoji": "📟",
+  "frase": "You can read it on any device."
+ },
+ {
+  "nivel": "B2",
+  "en": "disadvantage",
+  "es": "desventaja",
+  "emoji": "➖",
+  "frase": "The main disadvantage is the cost."
+ },
+ {
+  "nivel": "B2",
+  "en": "discourage",
+  "es": "desanimar",
+  "emoji": "👎",
+  "frase": "Don't let one mistake discourage you."
+ },
+ {
+  "nivel": "B2",
+  "en": "disturb",
+  "es": "perturbar",
+  "emoji": "🛌",
+  "frase": "Please do not disturb the guests."
+ },
+ {
+  "nivel": "B2",
+  "en": "due to",
+  "es": "debido a",
+  "emoji": "🔗",
+  "frase": "The match was cancelled due to snow."
+ },
+ {
+  "nivel": "B2",
+  "en": "efficient",
+  "es": "eficiente",
+  "emoji": "⚙️",
+  "frase": "The new system is more efficient."
+ },
+ {
+  "nivel": "B2",
+  "en": "eager",
+  "es": "ansioso (con ganas)",
+  "emoji": "🐶",
+  "frase": "He's eager to start work."
+ },
+ {
+  "nivel": "B2",
+  "en": "eliminate",
+  "es": "eliminar",
+  "emoji": "🗑️",
+  "frase": "We can't eliminate every risk."
+ },
+ {
+  "nivel": "B2",
+  "en": "emphasise",
+  "es": "enfatizar",
+  "emoji": "🖍️",
+  "frase": "I'd like to emphasise this point."
+ },
+ {
+  "nivel": "B2",
+  "en": "enable",
+  "es": "permitir",
+  "emoji": "🔓",
+  "frase": "This app will enable you to learn faster."
+ },
+ {
+  "nivel": "B2",
+  "en": "endure",
+  "es": "aguantar",
+  "emoji": "🪨",
+  "frase": "They had to endure a long winter."
+ },
+ {
+  "nivel": "B2",
+  "en": "engage",
+  "es": "involucrar",
+  "emoji": "🧲",
+  "frase": "A good teacher can engage any class."
+ },
+ {
+  "nivel": "B2",
+  "en": "ensure",
+  "es": "asegurar",
+  "emoji": "🔒",
+  "frase": "Please ensure that the door is locked."
+ },
+ {
+  "nivel": "B2",
+  "en": "enthusiastic",
+  "es": "entusiasta",
+  "emoji": "🤩",
+  "frase": "The audience was enthusiastic."
+ },
+ {
+  "nivel": "B2",
+  "en": "essential",
+  "es": "esencial",
+  "emoji": "💧",
+  "frase": "Water is essential for life."
+ },
+ {
+  "nivel": "B2",
+  "en": "establish",
+  "es": "establecer",
+  "emoji": "🏛️",
+  "frase": "They want to establish a new school."
+ },
+ {
+  "nivel": "B2",
+  "en": "estimate",
+  "es": "estimar / estimación",
+  "emoji": "🧮",
+  "frase": "Can you give me an estimate of the cost?"
+ },
+ {
+  "nivel": "B2",
+  "en": "evaluate",
+  "es": "evaluar",
+  "emoji": "📝",
+  "frase": "We need to evaluate the results."
+ },
+ {
+  "nivel": "B2",
+  "en": "exaggerate",
+  "es": "exagerar",
+  "emoji": "🎣",
+  "frase": "Don't exaggerate! It wasn't that bad."
+ },
+ {
+  "nivel": "B2",
+  "en": "exhausted",
+  "es": "agotado",
+  "emoji": "🥵",
+  "frase": "I was exhausted after the race."
+ },
+ {
+  "nivel": "B2",
+  "en": "expand",
+  "es": "expandir",
+  "emoji": "🎈",
+  "frase": "The company plans to expand into Asia."
+ },
+ {
+  "nivel": "B2",
+  "en": "expose",
+  "es": "exponer",
+  "emoji": "📸",
+  "frase": "Don't expose your skin to strong sun."
+ },
+ {
+  "nivel": "B2",
+  "en": "extent",
+  "es": "alcance / grado",
+  "emoji": "📏",
+  "frase": "To some extent, I agree with you."
+ },
+ {
+  "nivel": "B2",
+  "en": "face up to",
+  "es": "afrontar",
+  "emoji": "🪞",
+  "frase": "You have to face up to the truth."
+ },
+ {
+  "nivel": "B2",
+  "en": "fall out",
+  "es": "pelearse",
+  "emoji": "💔",
+  "frase": "I don't want to fall out with my sister."
+ },
+ {
+  "nivel": "B2",
+  "en": "figure out",
+  "es": "entender / resolver",
+  "emoji": "🧩",
+  "frase": "I can't figure out how it works."
+ },
+ {
+  "nivel": "B2",
+  "en": "flexible",
+  "es": "flexible",
+  "emoji": "🤸",
+  "frase": "My working hours are flexible."
+ },
+ {
+  "nivel": "B2",
+  "en": "fulfil",
+  "es": "cumplir",
+  "emoji": "🌟",
+  "frase": "She wants to fulfil her dream."
+ },
+ {
+  "nivel": "B2",
+  "en": "gap",
+  "es": "brecha",
+  "emoji": "🕳️",
+  "frase": "There's a gap between the two walls."
+ },
+ {
+  "nivel": "B2",
+  "en": "get over",
+  "es": "superar",
+  "emoji": "🌤️",
+  "frase": "It took me weeks to get over the flu."
+ },
+ {
+  "nivel": "B2",
+  "en": "get rid of",
+  "es": "deshacerse de",
+  "emoji": "🚮",
+  "frase": "We should get rid of this old sofa."
+ },
+ {
+  "nivel": "B2",
+  "en": "global",
+  "es": "global",
+  "emoji": "🌍",
+  "frase": "It's a global problem."
+ },
+ {
+  "nivel": "B2",
+  "en": "gradually",
+  "es": "gradualmente",
+  "emoji": "🌗",
+  "frase": "The pain gradually disappeared."
+ },
+ {
+  "nivel": "B2",
+  "en": "grateful",
+  "es": "agradecido",
+  "emoji": "🙏",
+  "frase": "I'm really grateful for your help."
+ },
+ {
+  "nivel": "B2",
+  "en": "guarantee",
+  "es": "garantía / garantizar",
+  "emoji": "📜",
+  "frase": "I can't guarantee that it will work."
+ },
+ {
+  "nivel": "B2",
+  "en": "handle",
+  "es": "manejar",
+  "emoji": "🧤",
+  "frase": "She can handle difficult customers."
+ },
+ {
+  "nivel": "B2",
+  "en": "hardly",
+  "es": "apenas / casi no",
+  "emoji": "🤏",
+  "frase": "I hardly know him."
+ },
+ {
+  "nivel": "B2",
+  "en": "hesitate",
+  "es": "dudar",
+  "emoji": "😶",
+  "frase": "Don't hesitate to call me."
+ },
+ {
+  "nivel": "B2",
+  "en": "highlight",
+  "es": "resaltar",
+  "emoji": "🖍️",
+  "frase": "The report will highlight three problems."
+ },
+ {
+  "nivel": "B2",
+  "en": "hire",
+  "es": "contratar",
+  "emoji": "🤝",
+  "frase": "They want to hire more staff."
+ },
+ {
+  "nivel": "B2",
+  "en": "household",
+  "es": "hogar",
+  "emoji": "🏡",
+  "frase": "Every household has a computer."
+ },
+ {
+  "nivel": "B2",
+  "en": "identify",
+  "es": "identificar",
+  "emoji": "🔎",
+  "frase": "Can you identify this plant?"
+ },
+ {
+  "nivel": "B2",
+  "en": "ignore",
+  "es": "ignorar",
+  "emoji": "🙈",
+  "frase": "You can't ignore the problem."
+ },
+ {
+  "nivel": "B2",
+  "en": "impact",
+  "es": "impacto",
+  "emoji": "☄️",
+  "frase": "Tourism has a huge impact on the island."
+ },
+ {
+  "nivel": "B2",
+  "en": "imply",
+  "es": "insinuar",
+  "emoji": "😏",
+  "frase": "I didn't mean to imply that you lied."
+ },
+ {
+  "nivel": "B2",
+  "en": "impressive",
+  "es": "impresionante",
+  "emoji": "🎆",
+  "frase": "The view was impressive."
+ },
+ {
+  "nivel": "B2",
+  "en": "income",
+  "es": "ingresos",
+  "emoji": "💰",
+  "frase": "His income has doubled."
+ },
+ {
+  "nivel": "B2",
+  "en": "inevitable",
+  "es": "inevitable",
+  "emoji": "🌊",
+  "frase": "Some mistakes are inevitable."
+ },
+ {
+  "nivel": "B2",
+  "en": "injury",
+  "es": "lesión",
+  "emoji": "🩼",
+  "frase": "He missed the match because of an injury."
+ },
+ {
+  "nivel": "B2",
+  "en": "innovation",
+  "es": "innovación",
+  "emoji": "🚀",
+  "frase": "The company is known for innovation."
+ },
+ {
+  "nivel": "B2",
+  "en": "insist",
+  "es": "insistir",
+  "emoji": "☝️",
+  "frase": "I insist on paying."
+ },
+ {
+  "nivel": "B2",
+  "en": "inspire",
+  "es": "inspirar",
+  "emoji": "✨",
+  "frase": "Good teachers inspire their students."
+ },
+ {
+  "nivel": "B2",
+  "en": "intend",
+  "es": "tener la intención de",
+  "emoji": "🎯",
+  "frase": "I intend to finish this today."
+ },
+ {
+  "nivel": "B2",
+  "en": "investigate",
+  "es": "investigar",
+  "emoji": "🕵️",
+  "frase": "The police will investigate the case."
+ },
+ {
+  "nivel": "B2",
+  "en": "involve",
+  "es": "implicar",
+  "emoji": "🪢",
+  "frase": "Does the job involve travelling?"
+ },
+ {
+  "nivel": "B2",
+  "en": "issue",
+  "es": "asunto / problema",
+  "emoji": "⚠️",
+  "frase": "Noise is a serious issue here."
+ },
+ {
+  "nivel": "B2",
+  "en": "keen on",
+  "es": "aficionado a",
+  "emoji": "🎾",
+  "frase": "I'm not keen on horror films."
+ },
+ {
+  "nivel": "B2",
+  "en": "keep up with",
+  "es": "mantener el ritmo de",
+  "emoji": "🏃‍♀️",
+  "frase": "I can't keep up with you!"
+ },
+ {
+  "nivel": "B2",
+  "en": "launch",
+  "es": "lanzar / lanzamiento",
+  "emoji": "🚀",
+  "frase": "They will launch the product in May."
+ },
+ {
+  "nivel": "B2",
+  "en": "let down",
+  "es": "decepcionar",
+  "emoji": "😞",
+  "frase": "I promise I won't let down the team."
+ },
+ {
+  "nivel": "B2",
+  "en": "likely",
+  "es": "probable",
+  "emoji": "🌧️",
+  "frase": "It's likely to rain later."
+ },
+ {
+  "nivel": "B2",
+  "en": "look down on",
+  "es": "menospreciar",
+  "emoji": "👇",
+  "frase": "Don't look down on other people."
+ },
+ {
+  "nivel": "B2",
+  "en": "look into",
+  "es": "investigar",
+  "emoji": "🔬",
+  "frase": "We'll look into the problem."
+ },
+ {
+  "nivel": "B2",
+  "en": "maintain",
+  "es": "mantener",
+  "emoji": "🔧",
+  "frase": "It's expensive to maintain an old car."
+ },
+ {
+  "nivel": "B2",
+  "en": "make up for",
+  "es": "compensar",
+  "emoji": "⚖️",
+  "frase": "How can I make up for my mistake?"
+ },
+ {
+  "nivel": "B2",
+  "en": "measure",
+  "es": "medida / medir",
+  "emoji": "📐",
+  "frase": "We need to measure the room."
+ },
+ {
+  "nivel": "B2",
+  "en": "minor",
+  "es": "menor",
+  "emoji": "🐜",
+  "frase": "It was only a minor problem."
+ },
+ {
+  "nivel": "B2",
+  "en": "nevertheless",
+  "es": "no obstante",
+  "emoji": "↪️",
+  "frase": "It was risky. Nevertheless, she tried."
+ },
+ {
+  "nivel": "B2",
+  "en": "nowadays",
+  "es": "hoy en día",
+  "emoji": "📱",
+  "frase": "Nowadays, everyone has a phone."
+ },
+ {
+  "nivel": "B2",
+  "en": "objective",
+  "es": "objetivo",
+  "emoji": "🥅",
+  "frase": "Our main objective is to learn."
+ },
+ {
+  "nivel": "B2",
+  "en": "obstacle",
+  "es": "obstáculo",
+  "emoji": "🚧",
+  "frase": "Money is the biggest obstacle."
+ },
+ {
+  "nivel": "B2",
+  "en": "obtain",
+  "es": "obtener",
+  "emoji": "📄",
+  "frase": "You must obtain a permit first."
+ },
+ {
+  "nivel": "B2",
+  "en": "occur",
+  "es": "ocurrir",
+  "emoji": "💥",
+  "frase": "Accidents often occur at night."
+ },
+ {
+  "nivel": "B2",
+  "en": "otherwise",
+  "es": "de lo contrario",
+  "emoji": "🔀",
+  "frase": "Hurry up, otherwise we'll be late."
+ },
+ {
+  "nivel": "B2",
+  "en": "outcome",
+  "es": "resultado",
+  "emoji": "🏁",
+  "frase": "Nobody knows the outcome yet."
+ },
+ {
+  "nivel": "B2",
+  "en": "overcome",
+  "es": "superar",
+  "emoji": "🧗",
+  "frase": "She managed to overcome her fear."
+ },
+ {
+  "nivel": "B2",
+  "en": "overlook",
+  "es": "pasar por alto",
+  "emoji": "🙈",
+  "frase": "It's easy to overlook small mistakes."
+ },
+ {
+  "nivel": "B2",
+  "en": "owe",
+  "es": "deber (dinero)",
+  "emoji": "💳",
+  "frase": "I owe you ten pounds."
+ },
+ {
+  "nivel": "B2",
+  "en": "particular",
+  "es": "particular",
+  "emoji": "📍",
+  "frase": "Are you looking for anything in particular?"
+ },
+ {
+  "nivel": "B2",
+  "en": "perform",
+  "es": "actuar / desempeñar",
+  "emoji": "🎭",
+  "frase": "The band will perform tonight."
+ },
+ {
+  "nivel": "B2",
+  "en": "permanent",
+  "es": "permanente",
+  "emoji": "🗿",
+  "frase": "She's looking for a permanent job."
+ },
+ {
+  "nivel": "B2",
+  "en": "perspective",
+  "es": "perspectiva",
+  "emoji": "👓",
+  "frase": "Try to see it from my perspective."
+ },
+ {
+  "nivel": "B2",
+  "en": "point out",
+  "es": "señalar",
+  "emoji": "👉",
+  "frase": "I'd like to point out a mistake."
+ },
+ {
+  "nivel": "B2",
+  "en": "policy",
+  "es": "política (norma)",
+  "emoji": "📘",
+  "frase": "What's the company's policy on holidays?"
+ },
+ {
+  "nivel": "B2",
+  "en": "potential",
+  "es": "potencial",
+  "emoji": "🌱",
+  "frase": "He has the potential to be a champion."
+ },
+ {
+  "nivel": "B2",
+  "en": "priority",
+  "es": "prioridad",
+  "emoji": "🥇",
+  "frase": "My family is my priority."
+ },
+ {
+  "nivel": "B2",
+  "en": "privilege",
+  "es": "privilegio",
+  "emoji": "👑",
+  "frase": "It's a privilege to work with you."
+ },
+ {
+  "nivel": "B2",
+  "en": "profit",
+  "es": "ganancia",
+  "emoji": "💹",
+  "frase": "The shop made a small profit."
+ },
+ {
+  "nivel": "B2",
+  "en": "progress",
+  "es": "progreso",
+  "emoji": "📈",
+  "frase": "You're making good progress."
+ },
+ {
+  "nivel": "B2",
+  "en": "promote",
+  "es": "promover / ascender",
+  "emoji": "📣",
+  "frase": "They want to promote healthy eating."
+ },
+ {
+  "nivel": "B2",
+  "en": "proof",
+  "es": "prueba",
+  "emoji": "🧾",
+  "frase": "Do you have any proof?"
+ },
+ {
+  "nivel": "B2",
+  "en": "prospect",
+  "es": "perspectiva",
+  "emoji": "🌄",
+  "frase": "The prospect of moving scares me."
+ },
+ {
+  "nivel": "B2",
+  "en": "pursue",
+  "es": "perseguir (un fin)",
+  "emoji": "🏃",
+  "frase": "She left to pursue a career in music."
+ },
+ {
+  "nivel": "B2",
+  "en": "put up with",
+  "es": "tolerar",
+  "emoji": "😑",
+  "frase": "I can't put up with this noise."
+ },
+ {
+  "nivel": "B2",
+  "en": "raise",
+  "es": "elevar / criar",
+  "emoji": "🙋",
+  "frase": "They want to raise money for charity."
+ },
+ {
+  "nivel": "B2",
+  "en": "range",
+  "es": "gama",
+  "emoji": "🌈",
+  "frase": "We sell a wide range of products."
+ },
+ {
+  "nivel": "B2",
+  "en": "rarely",
+  "es": "rara vez",
+  "emoji": "🦄",
+  "frase": "I rarely eat meat."
+ },
+ {
+  "nivel": "B2",
+  "en": "rather than",
+  "es": "en vez de",
+  "emoji": "🔄",
+  "frase": "I'd walk rather than take the bus."
+ },
+ {
+  "nivel": "B2",
+  "en": "reach",
+  "es": "alcanzar",
+  "emoji": "🧗",
+  "frase": "We hope to reach the top by noon."
+ },
+ {
+  "nivel": "B2",
+  "en": "regardless",
+  "es": "independientemente",
+  "emoji": "☔",
+  "frase": "We'll go regardless of the weather."
+ },
+ {
+  "nivel": "B2",
+  "en": "regret",
+  "es": "arrepentirse",
+  "emoji": "😔",
+  "frase": "You won't regret it."
+ },
+ {
+  "nivel": "B2",
+  "en": "reject",
+  "es": "rechazar",
+  "emoji": "❌",
+  "frase": "Why did they reject your idea?"
+ },
+ {
+  "nivel": "B2",
+  "en": "relevant",
+  "es": "pertinente",
+  "emoji": "📎",
+  "frase": "That's not relevant to the question."
+ },
+ {
+  "nivel": "B2",
+  "en": "relieved",
+  "es": "aliviado",
+  "emoji": "😮‍💨",
+  "frase": "I was relieved to hear the news."
+ },
+ {
+  "nivel": "B2",
+  "en": "reluctant",
+  "es": "reacio",
+  "emoji": "🐴",
+  "frase": "He was reluctant to answer."
+ },
+ {
+  "nivel": "B2",
+  "en": "rely on",
+  "es": "depender de / confiar en",
+  "emoji": "🪢",
+  "frase": "You can rely on me."
+ },
+ {
+  "nivel": "B2",
+  "en": "remarkable",
+  "es": "notable",
+  "emoji": "🌠",
+  "frase": "She has a remarkable memory."
+ },
+ {
+  "nivel": "B2",
+  "en": "require",
+  "es": "requerir",
+  "emoji": "📋",
+  "frase": "These plants require a lot of light."
+ },
+ {
+  "nivel": "B2",
+  "en": "resource",
+  "es": "recurso",
+  "emoji": "⛏️",
+  "frase": "Water is a precious resource."
+ },
+ {
+  "nivel": "B2",
+  "en": "respond",
+  "es": "responder",
+  "emoji": "📨",
+  "frase": "They didn't respond to my email."
+ },
+ {
+  "nivel": "B2",
+  "en": "restrict",
+  "es": "restringir",
+  "emoji": "⛓️",
+  "frase": "They want to restrict traffic in the centre."
+ },
+ {
+  "nivel": "B2",
+  "en": "reveal",
+  "es": "revelar",
+  "emoji": "🎩",
+  "frase": "The test will reveal the truth."
+ },
+ {
+  "nivel": "B2",
+  "en": "rewarding",
+  "es": "gratificante",
+  "emoji": "🎖️",
+  "frase": "Teaching is a rewarding job."
+ },
+ {
+  "nivel": "B2",
+  "en": "run out of",
+  "es": "quedarse sin",
+  "emoji": "⛽",
+  "frase": "We're about to run out of petrol."
+ },
+ {
+  "nivel": "B2",
+  "en": "schedule",
+  "es": "horario",
+  "emoji": "🗓️",
+  "frase": "I have a very busy schedule."
+ },
+ {
+  "nivel": "B2",
+  "en": "seek",
+  "es": "buscar",
+  "emoji": "🔦",
+  "frase": "You should seek professional advice."
+ },
+ {
+  "nivel": "B2",
+  "en": "sensible",
+  "es": "sensato",
+  "emoji": "🦉",
+  "frase": "That was a sensible decision."
+ },
+ {
+  "nivel": "B2",
+  "en": "sensitive",
+  "es": "sensible",
+  "emoji": "🌡️",
+  "frase": "She's very sensitive to criticism."
+ },
+ {
+  "nivel": "B2",
+  "en": "set up",
+  "es": "establecer / montar",
+  "emoji": "🛠️",
+  "frase": "They want to set up a business."
+ },
+ {
+  "nivel": "B2",
+  "en": "settle down",
+  "es": "asentarse",
+  "emoji": "🏡",
+  "frase": "He's ready to settle down."
+ },
+ {
+  "nivel": "B2",
+  "en": "severe",
+  "es": "severo",
+  "emoji": "⛈️",
+  "frase": "The storm caused severe damage."
+ },
+ {
+  "nivel": "B2",
+  "en": "shortage",
+  "es": "escasez",
+  "emoji": "🏜️",
+  "frase": "There is a shortage of nurses."
+ },
+ {
+  "nivel": "B2",
+  "en": "significant",
+  "es": "significativo",
+  "emoji": "📌",
+  "frase": "There's been a significant change."
+ },
+ {
+  "nivel": "B2",
+  "en": "source",
+  "es": "fuente",
+  "emoji": "⛲",
+  "frase": "The sun is a source of energy."
+ },
+ {
+  "nivel": "B2",
+  "en": "spare",
+  "es": "de repuesto / libre",
+  "emoji": "🛞",
+  "frase": "What do you do in your spare time?"
+ },
+ {
+  "nivel": "B2",
+  "en": "stand out",
+  "es": "destacar",
+  "emoji": "🌻",
+  "frase": "Her work will stand out from the rest."
+ },
+ {
+  "nivel": "B2",
+  "en": "strategy",
+  "es": "estrategia",
+  "emoji": "♟️",
+  "frase": "We need a new strategy to win."
+ },
+ {
+  "nivel": "B2",
+  "en": "stubborn",
+  "es": "terco",
+  "emoji": "🫏",
+  "frase": "He's too stubborn to say sorry."
+ },
+ {
+  "nivel": "B2",
+  "en": "struggle",
+  "es": "batallar / lucha",
+  "emoji": "🥵",
+  "frase": "Many students struggle with grammar."
+ },
+ {
+  "nivel": "B2",
+  "en": "substitute",
+  "es": "sustituto",
+  "emoji": "🔁",
+  "frase": "You can use honey as a substitute for sugar."
+ },
+ {
+  "nivel": "B2",
+  "en": "sufficient",
+  "es": "suficiente",
+  "emoji": "🆗",
+  "frase": "We have sufficient food for a week."
+ },
+ {
+  "nivel": "B2",
+  "en": "suitable",
+  "es": "adecuado",
+  "emoji": "👔",
+  "frase": "This film isn't suitable for children."
+ },
+ {
+  "nivel": "B2",
+  "en": "surround",
+  "es": "rodear",
+  "emoji": "⭕",
+  "frase": "Tall trees surround the house."
+ },
+ {
+  "nivel": "B2",
+  "en": "suspect",
+  "es": "sospechar / sospechoso",
+  "emoji": "🕵️",
+  "frase": "I suspect that he's hiding something."
+ },
+ {
+  "nivel": "B2",
+  "en": "sustainable",
+  "es": "sostenible",
+  "emoji": "♻️",
+  "frase": "We need a more sustainable way of living."
+ },
+ {
+  "nivel": "B2",
+  "en": "take after",
+  "es": "parecerse a (familiar)",
+  "emoji": "👨‍👦",
+  "frase": "You really take after your father."
+ },
+ {
+  "nivel": "B2",
+  "en": "take for granted",
+  "es": "dar por sentado",
+  "emoji": "🎁",
+  "frase": "We often take for granted the things we have."
+ },
+ {
+  "nivel": "B2",
+  "en": "take over",
+  "es": "tomar el control",
+  "emoji": "🎮",
+  "frase": "She will take over the company next year."
+ },
+ {
+  "nivel": "B2",
+  "en": "take up",
+  "es": "empezar (un pasatiempo)",
+  "emoji": "🎸",
+  "frase": "I'd like to take up painting."
+ },
+ {
+  "nivel": "B2",
+  "en": "tend",
+  "es": "soler",
+  "emoji": "📊",
+  "frase": "People tend to eat more in winter."
+ },
+ {
+  "nivel": "B2",
+  "en": "thorough",
+  "es": "minucioso",
+  "emoji": "🔍",
+  "frase": "The doctor did a thorough examination."
+ },
+ {
+  "nivel": "B2",
+  "en": "threat",
+  "es": "amenaza",
+  "emoji": "🦈",
+  "frase": "Pollution is a threat to the oceans."
+ },
+ {
+  "nivel": "B2",
+  "en": "trend",
+  "es": "tendencia",
+  "emoji": "📈",
+  "frase": "There's a new trend in fashion."
+ },
+ {
+  "nivel": "B2",
+  "en": "trustworthy",
+  "es": "digno de confianza",
+  "emoji": "🤝",
+  "frase": "She's honest and completely trustworthy."
+ },
+ {
+  "nivel": "B2",
+  "en": "turn out",
+  "es": "resultar",
+  "emoji": "🎲",
+  "frase": "Don't worry, things will turn out fine."
+ },
+ {
+  "nivel": "B2",
+  "en": "undergo",
+  "es": "someterse a",
+  "emoji": "🏥",
+  "frase": "He had to undergo an operation."
+ },
+ {
+  "nivel": "B2",
+  "en": "unique",
+  "es": "único",
+  "emoji": "🦄",
+  "frase": "Every fingerprint is unique."
+ },
+ {
+  "nivel": "B2",
+  "en": "upset",
+  "es": "disgustado",
+  "emoji": "😢",
+  "frase": "She was upset about the news."
+ },
+ {
+  "nivel": "B2",
+  "en": "urge",
+  "es": "instar / impulso",
+  "emoji": "📣",
+  "frase": "I urge you to think again."
+ },
+ {
+  "nivel": "B2",
+  "en": "urgent",
+  "es": "urgente",
+  "emoji": "🚨",
+  "frase": "I have an urgent message for you."
+ },
+ {
+  "nivel": "B2",
+  "en": "valuable",
+  "es": "valioso",
+  "emoji": "💎",
+  "frase": "Thank you for your valuable advice."
+ },
+ {
+  "nivel": "B2",
+  "en": "vast",
+  "es": "vasto",
+  "emoji": "🏜️",
+  "frase": "A vast desert covers the region."
+ },
+ {
+  "nivel": "B2",
+  "en": "wealthy",
+  "es": "adinerado",
+  "emoji": "🤑",
+  "frase": "He comes from a wealthy family."
+ },
+ {
+  "nivel": "B2",
+  "en": "widespread",
+  "es": "generalizado",
+  "emoji": "🌐",
+  "frase": "There is widespread support for the idea."
+ },
+ {
+  "nivel": "B2",
+  "en": "willing",
+  "es": "dispuesto",
+  "emoji": "🙋",
+  "frase": "Are you willing to work at weekends?"
+ },
+ {
+  "nivel": "B2",
+  "en": "witness",
+  "es": "testigo",
+  "emoji": "👁️",
+  "frase": "The police spoke to every witness."
+ },
+ {
+  "nivel": "B2",
+  "en": "work out",
+  "es": "hacer ejercicio / resolver",
+  "emoji": "🏋️",
+  "frase": "I work out at the gym twice a week."
+ },
+ {
+  "nivel": "B2",
+  "en": "worthwhile",
+  "es": "que vale la pena",
+  "emoji": "🏅",
+  "frase": "All that effort was worthwhile."
+ },
+ {
+  "nivel": "C1",
+  "en": "abolish",
+  "es": "abolir",
+  "emoji": "⛓️",
+  "frase": "They voted to abolish the old law."
+ },
+ {
+  "nivel": "C1",
+  "en": "abundant",
+  "es": "abundante",
+  "emoji": "🌾",
+  "frase": "The region has abundant natural resources."
+ },
+ {
+  "nivel": "C1",
+  "en": "accomplish",
+  "es": "llevar a cabo",
+  "emoji": "🏆",
+  "frase": "We accomplish more when we work together."
+ },
+ {
+  "nivel": "C1",
+  "en": "accountable",
+  "es": "responsable (que rinde cuentas)",
+  "emoji": "🧾",
+  "frase": "Politicians must be accountable to the public."
+ },
+ {
+  "nivel": "C1",
+  "en": "acute",
+  "es": "agudo",
+  "emoji": "📐",
+  "frase": "There is an acute shortage of doctors."
+ },
+ {
+  "nivel": "C1",
+  "en": "adamant",
+  "es": "inflexible / firme",
+  "emoji": "🪨",
+  "frase": "She was adamant that she had locked the door."
+ },
+ {
+  "nivel": "C1",
+  "en": "adhere to",
+  "es": "cumplir con",
+  "emoji": "📏",
+  "frase": "All members must adhere to the rules."
+ },
+ {
+  "nivel": "C1",
+  "en": "adverse",
+  "es": "adverso",
+  "emoji": "⛈️",
+  "frase": "The flight was cancelled due to adverse weather."
+ },
+ {
+  "nivel": "C1",
+  "en": "advocate",
+  "es": "defensor / defender",
+  "emoji": "📣",
+  "frase": "She is an advocate of free education."
+ },
+ {
+  "nivel": "C1",
+  "en": "aftermath",
+  "es": "secuelas",
+  "emoji": "🏚️",
+  "frase": "Volunteers helped in the aftermath of the storm."
+ },
+ {
+  "nivel": "C1",
+  "en": "albeit",
+  "es": "aunque",
+  "emoji": "🌦️",
+  "frase": "It was a useful, albeit short, meeting."
+ },
+ {
+  "nivel": "C1",
+  "en": "alleged",
+  "es": "presunto",
+  "emoji": "🚔",
+  "frase": "The alleged thief denied everything."
+ },
+ {
+  "nivel": "C1",
+  "en": "alleviate",
+  "es": "aliviar",
+  "emoji": "💊",
+  "frase": "This medicine will alleviate the pain."
+ },
+ {
+  "nivel": "C1",
+  "en": "allocate",
+  "es": "asignar",
+  "emoji": "🗂️",
+  "frase": "We need to allocate more money to schools."
+ },
+ {
+  "nivel": "C1",
+  "en": "ambiguous",
+  "es": "ambiguo",
+  "emoji": "🔀",
+  "frase": "His answer was deliberately ambiguous."
+ },
+ {
+  "nivel": "C1",
+  "en": "amend",
+  "es": "enmendar",
+  "emoji": "✏️",
+  "frase": "They decided to amend the contract."
+ },
+ {
+  "nivel": "C1",
+  "en": "ample",
+  "es": "de sobra",
+  "emoji": "🧺",
+  "frase": "There is ample parking near the stadium."
+ },
+ {
+  "nivel": "C1",
+  "en": "apprehensive",
+  "es": "aprensivo",
+  "emoji": "😰",
+  "frase": "I was apprehensive about the operation."
+ },
+ {
+  "nivel": "C1",
+  "en": "arbitrary",
+  "es": "arbitrario",
+  "emoji": "🎲",
+  "frase": "The choice of names seemed arbitrary."
+ },
+ {
+  "nivel": "C1",
+  "en": "arduous",
+  "es": "arduo",
+  "emoji": "🥾",
+  "frase": "It was an arduous climb to the top."
+ },
+ {
+  "nivel": "C1",
+  "en": "articulate",
+  "es": "elocuente",
+  "emoji": "🎙️",
+  "frase": "She is an articulate and confident speaker."
+ },
+ {
+  "nivel": "C1",
+  "en": "ascertain",
+  "es": "averiguar",
+  "emoji": "🔎",
+  "frase": "Police are trying to ascertain what happened."
+ },
+ {
+  "nivel": "C1",
+  "en": "assertive",
+  "es": "asertivo",
+  "emoji": "🦁",
+  "frase": "You should be more assertive in meetings."
+ },
+ {
+  "nivel": "C1",
+  "en": "astonishing",
+  "es": "asombroso",
+  "emoji": "😲",
+  "frase": "The results were absolutely astonishing."
+ },
+ {
+  "nivel": "C1",
+  "en": "astute",
+  "es": "astuto",
+  "emoji": "🦊",
+  "frase": "He is an astute businessman."
+ },
+ {
+  "nivel": "C1",
+  "en": "at stake",
+  "es": "en juego",
+  "emoji": "🎰",
+  "frase": "Thousands of jobs are at stake."
+ },
+ {
+  "nivel": "C1",
+  "en": "attain",
+  "es": "alcanzar (una meta)",
+  "emoji": "🏔️",
+  "frase": "Few athletes attain this level of success."
+ },
+ {
+  "nivel": "C1",
+  "en": "backlash",
+  "es": "reacción negativa",
+  "emoji": "🪃",
+  "frase": "The new tax caused a public backlash."
+ },
+ {
+  "nivel": "C1",
+  "en": "barren",
+  "es": "árido",
+  "emoji": "🏜️",
+  "frase": "Nothing grows on this barren land."
+ },
+ {
+  "nivel": "C1",
+  "en": "bewildered",
+  "es": "desconcertado",
+  "emoji": "😵‍💫",
+  "frase": "He looked bewildered by all the questions."
+ },
+ {
+  "nivel": "C1",
+  "en": "biased",
+  "es": "parcial / tendencioso",
+  "emoji": "⚖️",
+  "frase": "The article was clearly biased."
+ },
+ {
+  "nivel": "C1",
+  "en": "bleak",
+  "es": "sombrío",
+  "emoji": "🌫️",
+  "frase": "The future looks bleak for small shops."
+ },
+ {
+  "nivel": "C1",
+  "en": "blunt",
+  "es": "directo (sin tacto)",
+  "emoji": "🔨",
+  "frase": "To be blunt, your plan won't work."
+ },
+ {
+  "nivel": "C1",
+  "en": "blur",
+  "es": "borrón / difuminar",
+  "emoji": "💨",
+  "frase": "Without my glasses, everything is a blur."
+ },
+ {
+  "nivel": "C1",
+  "en": "bolster",
+  "es": "reforzar",
+  "emoji": "🧱",
+  "frase": "The win will bolster the team's confidence."
+ },
+ {
+  "nivel": "C1",
+  "en": "breach",
+  "es": "incumplimiento",
+  "emoji": "💔",
+  "frase": "This is a serious breach of contract."
+ },
+ {
+  "nivel": "C1",
+  "en": "breakthrough",
+  "es": "gran avance",
+  "emoji": "🔬",
+  "frase": "Scientists have made a major breakthrough."
+ },
+ {
+  "nivel": "C1",
+  "en": "brink",
+  "es": "borde",
+  "emoji": "🪂",
+  "frase": "The company is on the brink of collapse."
+ },
+ {
+  "nivel": "C1",
+  "en": "brisk",
+  "es": "enérgico",
+  "emoji": "🚶‍♀️",
+  "frase": "We went for a brisk walk after lunch."
+ },
+ {
+  "nivel": "C1",
+  "en": "bustling",
+  "es": "bullicioso",
+  "emoji": "🏙️",
+  "frase": "We explored the city's bustling markets."
+ },
+ {
+  "nivel": "C1",
+  "en": "candid",
+  "es": "franco",
+  "emoji": "💬",
+  "frase": "He was candid about his mistakes."
+ },
+ {
+  "nivel": "C1",
+  "en": "clarify",
+  "es": "aclarar",
+  "emoji": "💡",
+  "frase": "Could you clarify that last point?"
+ },
+ {
+  "nivel": "C1",
+  "en": "coerce",
+  "es": "coaccionar",
+  "emoji": "✊",
+  "frase": "Nobody can coerce you into signing."
+ },
+ {
+  "nivel": "C1",
+  "en": "coherent",
+  "es": "coherente",
+  "emoji": "🧵",
+  "frase": "Your essay needs a more coherent structure."
+ },
+ {
+  "nivel": "C1",
+  "en": "coincide",
+  "es": "coincidir",
+  "emoji": "📅",
+  "frase": "My holidays coincide with the festival."
+ },
+ {
+  "nivel": "C1",
+  "en": "commence",
+  "es": "dar inicio",
+  "emoji": "🎬",
+  "frase": "The ceremony will commence at noon."
+ },
+ {
+  "nivel": "C1",
+  "en": "compelling",
+  "es": "convincente",
+  "emoji": "🧲",
+  "frase": "She made a compelling argument."
+ },
+ {
+  "nivel": "C1",
+  "en": "complacent",
+  "es": "autocomplaciente",
+  "emoji": "😌",
+  "frase": "We're winning, but we can't become complacent."
+ },
+ {
+  "nivel": "C1",
+  "en": "comply",
+  "es": "acatar",
+  "emoji": "📋",
+  "frase": "Drivers must comply with the new rules."
+ },
+ {
+  "nivel": "C1",
+  "en": "comprehensive",
+  "es": "exhaustivo",
+  "emoji": "📚",
+  "frase": "This is a comprehensive guide to the city."
+ },
+ {
+  "nivel": "C1",
+  "en": "compromise",
+  "es": "llegar a un acuerdo / concesión",
+  "emoji": "🤝",
+  "frase": "Both sides had to accept a compromise."
+ },
+ {
+  "nivel": "C1",
+  "en": "conceal",
+  "es": "ocultar",
+  "emoji": "🎭",
+  "frase": "He couldn't conceal his disappointment."
+ },
+ {
+  "nivel": "C1",
+  "en": "concede",
+  "es": "admitir (a disgusto)",
+  "emoji": "🏳️",
+  "frase": "I must concede that you were right."
+ },
+ {
+  "nivel": "C1",
+  "en": "concise",
+  "es": "conciso",
+  "emoji": "✂️",
+  "frase": "Keep your answers clear and concise."
+ },
+ {
+  "nivel": "C1",
+  "en": "conducive",
+  "es": "propicio",
+  "emoji": "🌱",
+  "frase": "A quiet room is conducive to study."
+ },
+ {
+  "nivel": "C1",
+  "en": "confine",
+  "es": "limitar",
+  "emoji": "📦",
+  "frase": "Please confine your comments to the topic."
+ },
+ {
+  "nivel": "C1",
+  "en": "conscientious",
+  "es": "aplicado",
+  "emoji": "🐝",
+  "frase": "She is a conscientious student."
+ },
+ {
+  "nivel": "C1",
+  "en": "consensus",
+  "es": "consenso",
+  "emoji": "🗳️",
+  "frase": "We finally reached a consensus."
+ },
+ {
+  "nivel": "C1",
+  "en": "conspicuous",
+  "es": "llamativo",
+  "emoji": "🦩",
+  "frase": "He felt conspicuous in his bright red suit."
+ },
+ {
+  "nivel": "C1",
+  "en": "constraint",
+  "es": "limitación",
+  "emoji": "🔗",
+  "frase": "Time is our main constraint."
+ },
+ {
+  "nivel": "C1",
+  "en": "contemplate",
+  "es": "contemplar",
+  "emoji": "🌅",
+  "frase": "I often contemplate changing careers."
+ },
+ {
+  "nivel": "C1",
+  "en": "contempt",
+  "es": "desprecio",
+  "emoji": "😒",
+  "frase": "She looked at him with contempt."
+ },
+ {
+  "nivel": "C1",
+  "en": "contend",
+  "es": "sostener (afirmar)",
+  "emoji": "🗣️",
+  "frase": "Critics contend that the plan is too expensive."
+ },
+ {
+  "nivel": "C1",
+  "en": "contradict",
+  "es": "contradecir",
+  "emoji": "🙅",
+  "frase": "The two reports contradict each other."
+ },
+ {
+  "nivel": "C1",
+  "en": "conventional",
+  "es": "convencional",
+  "emoji": "👔",
+  "frase": "He prefers conventional methods."
+ },
+ {
+  "nivel": "C1",
+  "en": "convey",
+  "es": "transmitir",
+  "emoji": "📨",
+  "frase": "It's hard to convey how I feel."
+ },
+ {
+  "nivel": "C1",
+  "en": "convoluted",
+  "es": "enrevesado",
+  "emoji": "🌀",
+  "frase": "The plot was long and convoluted."
+ },
+ {
+  "nivel": "C1",
+  "en": "countless",
+  "es": "innumerable",
+  "emoji": "🌌",
+  "frase": "I've told you countless times."
+ },
+ {
+  "nivel": "C1",
+  "en": "credible",
+  "es": "creíble",
+  "emoji": "✅",
+  "frase": "There is no credible evidence for that."
+ },
+ {
+  "nivel": "C1",
+  "en": "cumbersome",
+  "es": "engorroso",
+  "emoji": "🐘",
+  "frase": "The old system was slow and cumbersome."
+ },
+ {
+  "nivel": "C1",
+  "en": "curb",
+  "es": "frenar",
+  "emoji": "🛑",
+  "frase": "The city wants to curb pollution."
+ },
+ {
+  "nivel": "C1",
+  "en": "daunting",
+  "es": "abrumador",
+  "emoji": "🧗",
+  "frase": "Speaking in public can be daunting."
+ },
+ {
+  "nivel": "C1",
+  "en": "dearth",
+  "es": "carencia",
+  "emoji": "🈳",
+  "frase": "There is a dearth of affordable housing."
+ },
+ {
+  "nivel": "C1",
+  "en": "deceive",
+  "es": "engañar",
+  "emoji": "🃏",
+  "frase": "He tried to deceive his own family."
+ },
+ {
+  "nivel": "C1",
+  "en": "deem",
+  "es": "considerar",
+  "emoji": "🧑‍⚖️",
+  "frase": "The judges will deem it unfair."
+ },
+ {
+  "nivel": "C1",
+  "en": "deliberate",
+  "es": "deliberado",
+  "emoji": "🎯",
+  "frase": "It was a deliberate attempt to confuse us."
+ },
+ {
+  "nivel": "C1",
+  "en": "demise",
+  "es": "fin / desaparición",
+  "emoji": "🥀",
+  "frase": "The internet led to the demise of many magazines."
+ },
+ {
+  "nivel": "C1",
+  "en": "depict",
+  "es": "representar",
+  "emoji": "🖼️",
+  "frase": "The paintings depict life on a farm."
+ },
+ {
+  "nivel": "C1",
+  "en": "deplete",
+  "es": "agotar (recursos)",
+  "emoji": "🪫",
+  "frase": "If we overfish, we will deplete the oceans."
+ },
+ {
+  "nivel": "C1",
+  "en": "detrimental",
+  "es": "perjudicial",
+  "emoji": "☠️",
+  "frase": "Lack of sleep is detrimental to your health."
+ },
+ {
+  "nivel": "C1",
+  "en": "deter",
+  "es": "disuadir",
+  "emoji": "🚧",
+  "frase": "High prices deter many visitors."
+ },
+ {
+  "nivel": "C1",
+  "en": "deteriorate",
+  "es": "deteriorarse",
+  "emoji": "📉",
+  "frase": "His health began to deteriorate."
+ },
+ {
+  "nivel": "C1",
+  "en": "devastating",
+  "es": "devastador",
+  "emoji": "🌪️",
+  "frase": "The fire had a devastating effect."
+ },
+ {
+  "nivel": "C1",
+  "en": "devoid of",
+  "es": "carente de",
+  "emoji": "🕳️",
+  "frase": "The room was devoid of furniture."
+ },
+ {
+  "nivel": "C1",
+  "en": "diligent",
+  "es": "diligente",
+  "emoji": "🐜",
+  "frase": "She is a diligent worker."
+ },
+ {
+  "nivel": "C1",
+  "en": "diminish",
+  "es": "disminuir",
+  "emoji": "🔻",
+  "frase": "The pain will diminish with time."
+ },
+ {
+  "nivel": "C1",
+  "en": "discard",
+  "es": "desechar",
+  "emoji": "🗑️",
+  "frase": "Discard any broken eggs."
+ },
+ {
+  "nivel": "C1",
+  "en": "discern",
+  "es": "distinguir",
+  "emoji": "👓",
+  "frase": "I could barely discern a shape in the fog."
+ },
+ {
+  "nivel": "C1",
+  "en": "disclose",
+  "es": "divulgar",
+  "emoji": "📂",
+  "frase": "The bank cannot disclose that information."
+ },
+ {
+  "nivel": "C1",
+  "en": "discrepancy",
+  "es": "discrepancia",
+  "emoji": "🔢",
+  "frase": "There's a discrepancy between the two figures."
+ },
+ {
+  "nivel": "C1",
+  "en": "dismal",
+  "es": "pésimo",
+  "emoji": "🌧️",
+  "frase": "The team had a dismal season."
+ },
+ {
+  "nivel": "C1",
+  "en": "dismiss",
+  "es": "descartar / despedir",
+  "emoji": "👋",
+  "frase": "Don't dismiss the idea so quickly."
+ },
+ {
+  "nivel": "C1",
+  "en": "disparity",
+  "es": "disparidad",
+  "emoji": "↕️",
+  "frase": "There is a huge disparity in wages."
+ },
+ {
+  "nivel": "C1",
+  "en": "disrupt",
+  "es": "interrumpir / alterar",
+  "emoji": "🚦",
+  "frase": "The strike will disrupt train services."
+ },
+ {
+  "nivel": "C1",
+  "en": "distort",
+  "es": "distorsionar",
+  "emoji": "🪞",
+  "frase": "Newspapers sometimes distort the facts."
+ },
+ {
+  "nivel": "C1",
+  "en": "diverse",
+  "es": "diverso",
+  "emoji": "🌈",
+  "frase": "London is a very diverse city."
+ },
+ {
+  "nivel": "C1",
+  "en": "drawback",
+  "es": "inconveniente",
+  "emoji": "➖",
+  "frase": "The only drawback is the price."
+ },
+ {
+  "nivel": "C1",
+  "en": "dreadful",
+  "es": "espantoso",
+  "emoji": "😱",
+  "frase": "The food at that hotel was dreadful."
+ },
+ {
+  "nivel": "C1",
+  "en": "dubious",
+  "es": "dudoso",
+  "emoji": "🤨",
+  "frase": "I'm dubious about his promises."
+ },
+ {
+  "nivel": "C1",
+  "en": "dwindle",
+  "es": "menguar",
+  "emoji": "🕯️",
+  "frase": "Our savings began to dwindle."
+ },
+ {
+  "nivel": "C1",
+  "en": "elaborate",
+  "es": "elaborado",
+  "emoji": "🏰",
+  "frase": "They made elaborate plans for the wedding."
+ },
+ {
+  "nivel": "C1",
+  "en": "elicit",
+  "es": "provocar (una respuesta)",
+  "emoji": "🎣",
+  "frase": "The joke failed to elicit a smile."
+ },
+ {
+  "nivel": "C1",
+  "en": "eligible",
+  "es": "que cumple los requisitos",
+  "emoji": "🎟️",
+  "frase": "Are you eligible for a scholarship?"
+ },
+ {
+  "nivel": "C1",
+  "en": "eloquent",
+  "es": "elocuente",
+  "emoji": "🎤",
+  "frase": "He gave an eloquent speech."
+ },
+ {
+  "nivel": "C1",
+  "en": "elusive",
+  "es": "escurridizo",
+  "emoji": "🐆",
+  "frase": "The snow leopard is an elusive animal."
+ },
+ {
+  "nivel": "C1",
+  "en": "embrace",
+  "es": "adoptar / abrazar",
+  "emoji": "🤗",
+  "frase": "We should embrace new technology."
+ },
+ {
+  "nivel": "C1",
+  "en": "encompass",
+  "es": "abarcar",
+  "emoji": "🌍",
+  "frase": "The course will encompass many topics."
+ },
+ {
+  "nivel": "C1",
+  "en": "endeavour",
+  "es": "empeño",
+  "emoji": "🚀",
+  "frase": "Good luck in your new endeavour."
+ },
+ {
+  "nivel": "C1",
+  "en": "endorse",
+  "es": "respaldar",
+  "emoji": "👍",
+  "frase": "Many athletes endorse sports brands."
+ },
+ {
+  "nivel": "C1",
+  "en": "enhance",
+  "es": "realzar",
+  "emoji": "✨",
+  "frase": "A little salt will enhance the flavour."
+ },
+ {
+  "nivel": "C1",
+  "en": "entail",
+  "es": "conllevar",
+  "emoji": "🧳",
+  "frase": "What does the job entail?"
+ },
+ {
+  "nivel": "C1",
+  "en": "entrepreneur",
+  "es": "emprendedor",
+  "emoji": "💼",
+  "frase": "She's a young entrepreneur with big ideas."
+ },
+ {
+  "nivel": "C1",
+  "en": "envisage",
+  "es": "prever",
+  "emoji": "🔮",
+  "frase": "I don't envisage any problems."
+ },
+ {
+  "nivel": "C1",
+  "en": "eradicate",
+  "es": "erradicar",
+  "emoji": "🧹",
+  "frase": "The vaccine helped to eradicate the disease."
+ },
+ {
+  "nivel": "C1",
+  "en": "erratic",
+  "es": "irregular / impredecible",
+  "emoji": "🎢",
+  "frase": "His driving was erratic."
+ },
+ {
+  "nivel": "C1",
+  "en": "exacerbate",
+  "es": "exacerbar",
+  "emoji": "🔥",
+  "frase": "Shouting will only exacerbate the situation."
+ },
+ {
+  "nivel": "C1",
+  "en": "excel",
+  "es": "sobresalir",
+  "emoji": "🥇",
+  "frase": "She continues to excel at maths."
+ },
+ {
+  "nivel": "C1",
+  "en": "exempt",
+  "es": "exento",
+  "emoji": "🆓",
+  "frase": "Children are exempt from the charge."
+ },
+ {
+  "nivel": "C1",
+  "en": "explicit",
+  "es": "explícito",
+  "emoji": "🔊",
+  "frase": "The instructions were very explicit."
+ },
+ {
+  "nivel": "C1",
+  "en": "exploit",
+  "es": "explotar / aprovechar",
+  "emoji": "⛏️",
+  "frase": "Some companies exploit their workers."
+ },
+ {
+  "nivel": "C1",
+  "en": "extravagant",
+  "es": "derrochador",
+  "emoji": "💸",
+  "frase": "It was an extravagant birthday present."
+ },
+ {
+  "nivel": "C1",
+  "en": "far-fetched",
+  "es": "inverosímil",
+  "emoji": "🛸",
+  "frase": "His story sounds a bit far-fetched."
+ },
+ {
+  "nivel": "C1",
+  "en": "feasible",
+  "es": "factible",
+  "emoji": "🛠️",
+  "frase": "The plan is simple and feasible."
+ },
+ {
+  "nivel": "C1",
+  "en": "fierce",
+  "es": "feroz",
+  "emoji": "🐅",
+  "frase": "There is fierce competition for jobs."
+ },
+ {
+  "nivel": "C1",
+  "en": "flaw",
+  "es": "defecto",
+  "emoji": "🩹",
+  "frase": "There is a serious flaw in your argument."
+ },
+ {
+  "nivel": "C1",
+  "en": "flourish",
+  "es": "florecer / prosperar",
+  "emoji": "🌺",
+  "frase": "Small businesses flourish in this town."
+ },
+ {
+  "nivel": "C1",
+  "en": "fluctuate",
+  "es": "fluctuar",
+  "emoji": "〰️",
+  "frase": "Prices fluctuate from week to week."
+ },
+ {
+  "nivel": "C1",
+  "en": "foresee",
+  "es": "prever",
+  "emoji": "🔭",
+  "frase": "Nobody could foresee the crisis."
+ },
+ {
+  "nivel": "C1",
+  "en": "foster",
+  "es": "fomentar",
+  "emoji": "🌻",
+  "frase": "Teachers should foster creativity."
+ },
+ {
+  "nivel": "C1",
+  "en": "frugal",
+  "es": "austero",
+  "emoji": "🐖",
+  "frase": "My grandparents had a frugal life."
+ },
+ {
+  "nivel": "C1",
+  "en": "fruitful",
+  "es": "fructífero",
+  "emoji": "🍇",
+  "frase": "We had a long and fruitful discussion."
+ },
+ {
+  "nivel": "C1",
+  "en": "futile",
+  "es": "inútil (en vano)",
+  "emoji": "🪣",
+  "frase": "It was futile to argue with him."
+ },
+ {
+  "nivel": "C1",
+  "en": "genuine",
+  "es": "genuino",
+  "emoji": "💍",
+  "frase": "She showed genuine interest in my work."
+ },
+ {
+  "nivel": "C1",
+  "en": "grasp",
+  "es": "comprender / agarrar",
+  "emoji": "✊",
+  "frase": "I couldn't grasp the main idea."
+ },
+ {
+  "nivel": "C1",
+  "en": "grim",
+  "es": "lúgubre",
+  "emoji": "🪦",
+  "frase": "The news from the hospital was grim."
+ },
+ {
+  "nivel": "C1",
+  "en": "gruelling",
+  "es": "agotador",
+  "emoji": "🚵",
+  "frase": "It was a gruelling ten-hour journey."
+ },
+ {
+  "nivel": "C1",
+  "en": "gullible",
+  "es": "crédulo",
+  "emoji": "🐑",
+  "frase": "He's so gullible that he believes everything."
+ },
+ {
+  "nivel": "C1",
+  "en": "halt",
+  "es": "alto / detener",
+  "emoji": "✋",
+  "frase": "The project came to a sudden halt."
+ },
+ {
+  "nivel": "C1",
+  "en": "hamper",
+  "es": "entorpecer",
+  "emoji": "🪤",
+  "frase": "Bad weather may hamper the rescue."
+ },
+ {
+  "nivel": "C1",
+  "en": "harsh",
+  "es": "duro / severo",
+  "emoji": "❄️",
+  "frase": "They survived a harsh winter."
+ },
+ {
+  "nivel": "C1",
+  "en": "hasty",
+  "es": "precipitado",
+  "emoji": "🏃",
+  "frase": "Don't make a hasty decision."
+ },
+ {
+  "nivel": "C1",
+  "en": "hinder",
+  "es": "obstaculizar",
+  "emoji": "🧱",
+  "frase": "Too many rules hinder progress."
+ },
+ {
+  "nivel": "C1",
+  "en": "hindsight",
+  "es": "retrospectiva",
+  "emoji": "🔙",
+  "frase": "In hindsight, I should have waited."
+ },
+ {
+  "nivel": "C1",
+  "en": "hostile",
+  "es": "hostil",
+  "emoji": "🐺",
+  "frase": "The crowd was hostile to the speaker."
+ },
+ {
+  "nivel": "C1",
+  "en": "imminent",
+  "es": "inminente",
+  "emoji": "⏰",
+  "frase": "A storm is imminent."
+ },
+ {
+  "nivel": "C1",
+  "en": "impair",
+  "es": "perjudicar (una capacidad)",
+  "emoji": "🍷",
+  "frase": "Alcohol can impair your judgement."
+ },
+ {
+  "nivel": "C1",
+  "en": "impartial",
+  "es": "imparcial",
+  "emoji": "🧑‍⚖️",
+  "frase": "A judge must be impartial."
+ },
+ {
+  "nivel": "C1",
+  "en": "impede",
+  "es": "impedir",
+  "emoji": "⛔",
+  "frase": "Fallen trees may impede traffic."
+ },
+ {
+  "nivel": "C1",
+  "en": "implement",
+  "es": "poner en práctica",
+  "emoji": "⚙️",
+  "frase": "They will implement the changes in June."
+ },
+ {
+  "nivel": "C1",
+  "en": "incentive",
+  "es": "incentivo",
+  "emoji": "🥕",
+  "frase": "A bonus is a good incentive."
+ },
+ {
+  "nivel": "C1",
+  "en": "incessant",
+  "es": "incesante",
+  "emoji": "♾️",
+  "frase": "The incessant noise kept me awake."
+ },
+ {
+  "nivel": "C1",
+  "en": "indifferent",
+  "es": "indiferente",
+  "emoji": "😐",
+  "frase": "He seemed indifferent to the result."
+ },
+ {
+  "nivel": "C1",
+  "en": "indispensable",
+  "es": "indispensable",
+  "emoji": "🔑",
+  "frase": "My phone is indispensable for work."
+ },
+ {
+  "nivel": "C1",
+  "en": "inept",
+  "es": "inepto",
+  "emoji": "🤦",
+  "frase": "The inept waiter spilled our drinks."
+ },
+ {
+  "nivel": "C1",
+  "en": "inherent",
+  "es": "inherente",
+  "emoji": "🧬",
+  "frase": "There are risks inherent in every sport."
+ },
+ {
+  "nivel": "C1",
+  "en": "inquisitive",
+  "es": "curioso / preguntón",
+  "emoji": "🐱",
+  "frase": "Children are naturally inquisitive."
+ },
+ {
+  "nivel": "C1",
+  "en": "insight",
+  "es": "perspicacia / nueva perspectiva",
+  "emoji": "🧠",
+  "frase": "The book gives us an insight into village life."
+ },
+ {
+  "nivel": "C1",
+  "en": "intricate",
+  "es": "intrincado",
+  "emoji": "🕸️",
+  "frase": "The carpet has an intricate pattern."
+ },
+ {
+  "nivel": "C1",
+  "en": "intrigued",
+  "es": "intrigado",
+  "emoji": "🧐",
+  "frase": "I was intrigued by her question."
+ },
+ {
+  "nivel": "C1",
+  "en": "invaluable",
+  "es": "inestimable",
+  "emoji": "💎",
+  "frase": "Your help has been invaluable."
+ },
+ {
+  "nivel": "C1",
+  "en": "jeopardise",
+  "es": "poner en peligro",
+  "emoji": "🧨",
+  "frase": "Don't jeopardise your future."
+ },
+ {
+  "nivel": "C1",
+  "en": "keep at bay",
+  "es": "mantener a raya",
+  "emoji": "🛡️",
+  "frase": "Regular exercise helps keep at bay many diseases."
+ },
+ {
+  "nivel": "C1",
+  "en": "lenient",
+  "es": "indulgente",
+  "emoji": "🪶",
+  "frase": "The teacher was lenient with new students."
+ },
+ {
+  "nivel": "C1",
+  "en": "linger",
+  "es": "perdurar / quedarse",
+  "emoji": "👃",
+  "frase": "The smell of smoke can linger for days."
+ },
+ {
+  "nivel": "C1",
+  "en": "longevity",
+  "es": "longevidad",
+  "emoji": "🐢",
+  "frase": "Diet is one of the secrets of longevity."
+ },
+ {
+  "nivel": "C1",
+  "en": "lucrative",
+  "es": "lucrativo",
+  "emoji": "💰",
+  "frase": "He signed a lucrative contract."
+ },
+ {
+  "nivel": "C1",
+  "en": "mandatory",
+  "es": "obligatorio",
+  "emoji": "📌",
+  "frase": "Helmets are mandatory for all riders."
+ },
+ {
+  "nivel": "C1",
+  "en": "meagre",
+  "es": "escaso",
+  "emoji": "🍚",
+  "frase": "They lived on a meagre income."
+ },
+ {
+  "nivel": "C1",
+  "en": "meticulous",
+  "es": "meticuloso",
+  "emoji": "🪡",
+  "frase": "She keeps meticulous records."
+ },
+ {
+  "nivel": "C1",
+  "en": "mitigate",
+  "es": "mitigar",
+  "emoji": "🌳",
+  "frase": "Trees help to mitigate the effects of heat."
+ },
+ {
+  "nivel": "C1",
+  "en": "mundane",
+  "es": "rutinario",
+  "emoji": "🧦",
+  "frase": "I'm tired of these mundane tasks."
+ },
+ {
+  "nivel": "C1",
+  "en": "negligible",
+  "es": "insignificante",
+  "emoji": "🤏",
+  "frase": "The difference in price is negligible."
+ },
+ {
+  "nivel": "C1",
+  "en": "notorious",
+  "es": "tristemente célebre",
+  "emoji": "🏴‍☠️",
+  "frase": "The area is notorious for its traffic."
+ },
+ {
+  "nivel": "C1",
+  "en": "novel",
+  "es": "novedoso",
+  "emoji": "🆕",
+  "frase": "That's a novel way to solve the problem."
+ },
+ {
+  "nivel": "C1",
+  "en": "nuance",
+  "es": "matiz",
+  "emoji": "🎨",
+  "frase": "I missed the nuance in her reply."
+ },
+ {
+  "nivel": "C1",
+  "en": "oblivious",
+  "es": "ajeno / sin darse cuenta",
+  "emoji": "🎧",
+  "frase": "He was oblivious to the danger."
+ },
+ {
+  "nivel": "C1",
+  "en": "obsolete",
+  "es": "obsoleto",
+  "emoji": "📼",
+  "frase": "Video tapes are now obsolete."
+ },
+ {
+  "nivel": "C1",
+  "en": "omit",
+  "es": "omitir",
+  "emoji": "⬜",
+  "frase": "Don't omit any important details."
+ },
+ {
+  "nivel": "C1",
+  "en": "ongoing",
+  "es": "en curso",
+  "emoji": "🔄",
+  "frase": "There is an ongoing investigation."
+ },
+ {
+  "nivel": "C1",
+  "en": "outweigh",
+  "es": "pesar más que",
+  "emoji": "⚖️",
+  "frase": "The benefits outweigh the risks."
+ },
+ {
+  "nivel": "C1",
+  "en": "overwhelming",
+  "es": "abrumador",
+  "emoji": "🌊",
+  "frase": "The support we received was overwhelming."
+ },
+ {
+  "nivel": "C1",
+  "en": "paramount",
+  "es": "primordial",
+  "emoji": "👑",
+  "frase": "Safety is of paramount importance."
+ },
+ {
+  "nivel": "C1",
+  "en": "perceive",
+  "es": "percibir",
+  "emoji": "👁️",
+  "frase": "How do you perceive the situation?"
+ },
+ {
+  "nivel": "C1",
+  "en": "perpetual",
+  "es": "perpetuo",
+  "emoji": "🔁",
+  "frase": "They live in perpetual fear."
+ },
+ {
+  "nivel": "C1",
+  "en": "persistent",
+  "es": "persistente",
+  "emoji": "🚪",
+  "frase": "He was persistent and finally got the job."
+ },
+ {
+  "nivel": "C1",
+  "en": "pinpoint",
+  "es": "identificar con precisión",
+  "emoji": "📍",
+  "frase": "It's hard to pinpoint the cause."
+ },
+ {
+  "nivel": "C1",
+  "en": "pivotal",
+  "es": "decisivo",
+  "emoji": "🗝️",
+  "frase": "She played a pivotal role in the project."
+ },
+ {
+  "nivel": "C1",
+  "en": "plausible",
+  "es": "verosímil",
+  "emoji": "🤔",
+  "frase": "That sounds like a plausible explanation."
+ },
+ {
+  "nivel": "C1",
+  "en": "plummet",
+  "es": "desplomarse",
+  "emoji": "🪂",
+  "frase": "House prices could plummet next year."
+ },
+ {
+  "nivel": "C1",
+  "en": "poignant",
+  "es": "conmovedor",
+  "emoji": "🎻",
+  "frase": "The film ends with a poignant scene."
+ },
+ {
+  "nivel": "C1",
+  "en": "pragmatic",
+  "es": "pragmático",
+  "emoji": "🔧",
+  "frase": "We need a pragmatic solution."
+ },
+ {
+  "nivel": "C1",
+  "en": "precarious",
+  "es": "precario",
+  "emoji": "🃏",
+  "frase": "The ladder was in a precarious position."
+ },
+ {
+  "nivel": "C1",
+  "en": "prevalent",
+  "es": "frecuente / extendido",
+  "emoji": "🦠",
+  "frase": "The disease is prevalent in hot countries."
+ },
+ {
+  "nivel": "C1",
+  "en": "profound",
+  "es": "profundo",
+  "emoji": "🤿",
+  "frase": "The book had a profound effect on me."
+ },
+ {
+  "nivel": "C1",
+  "en": "prone to",
+  "es": "propenso a",
+  "emoji": "🍌",
+  "frase": "I'm prone to headaches."
+ },
+ {
+  "nivel": "C1",
+  "en": "proficient",
+  "es": "competente (muy hábil)",
+  "emoji": "🎹",
+  "frase": "She is proficient in three languages."
+ },
+ {
+  "nivel": "C1",
+  "en": "reckless",
+  "es": "imprudente",
+  "emoji": "🏍️",
+  "frase": "He was fined for reckless driving."
+ },
+ {
+  "nivel": "C1",
+  "en": "reconcile",
+  "es": "reconciliar",
+  "emoji": "🕊️",
+  "frase": "They managed to reconcile their differences."
+ },
+ {
+  "nivel": "C1",
+  "en": "refrain",
+  "es": "abstenerse",
+  "emoji": "🚭",
+  "frase": "Please refrain from smoking."
+ },
+ {
+  "nivel": "C1",
+  "en": "relentless",
+  "es": "implacable",
+  "emoji": "☔",
+  "frase": "We walked in the relentless rain."
+ },
+ {
+  "nivel": "C1",
+  "en": "resilient",
+  "es": "resiliente",
+  "emoji": "🌵",
+  "frase": "Children are often remarkably resilient."
+ },
+ {
+  "nivel": "C1",
+  "en": "rigorous",
+  "es": "riguroso",
+  "emoji": "🧪",
+  "frase": "All our toys go through rigorous tests."
+ },
+ {
+  "nivel": "C1",
+  "en": "scarce",
+  "es": "escaso",
+  "emoji": "🚱",
+  "frase": "Water is scarce in this region."
+ },
+ {
+  "nivel": "C1",
+  "en": "scrutiny",
+  "es": "escrutinio",
+  "emoji": "🔬",
+  "frase": "The plan is under close scrutiny."
+ },
+ {
+  "nivel": "C1",
+  "en": "seamless",
+  "es": "fluido (sin interrupciones)",
+  "emoji": "🧵",
+  "frase": "It was a seamless change from one system to another."
+ },
+ {
+  "nivel": "C1",
+  "en": "setback",
+  "es": "contratiempo",
+  "emoji": "🧯",
+  "frase": "The injury was a setback for the team."
+ },
+ {
+  "nivel": "C1",
+  "en": "shrewd",
+  "es": "sagaz",
+  "emoji": "🦉",
+  "frase": "She made a shrewd investment."
+ },
+ {
+  "nivel": "C1",
+  "en": "soar",
+  "es": "elevarse / dispararse",
+  "emoji": "🦅",
+  "frase": "Temperatures will soar this weekend."
+ },
+ {
+  "nivel": "C1",
+  "en": "sparse",
+  "es": "escaso / disperso",
+  "emoji": "🌾",
+  "frase": "Information about the accident is sparse."
+ },
+ {
+  "nivel": "C1",
+  "en": "unprecedented",
+  "es": "sin precedentes",
+  "emoji": "🌋",
+  "frase": "The storm caused unprecedented damage."
+ }
+]
