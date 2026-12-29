@@ -1,0 +1,60 @@
+// Animaciones de respuesta. Solo transform y opacity; ninguna bloquea la escritura.
+// Con «reducir movimiento» todas se cambian por aparecer.
+
+const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+const PASO_ONDA = 28;
+
+const animar = (el, cuadros, opciones) =>
+  reducido.matches
+    ? el.animate({ opacity: [0.25, 1] }, { duration: 140, easing: 'ease-out' })
+    : el.animate(cuadros, opciones);
+
+/** La letra cae en su casilla con un rebote mínimo. */
+export const caer = (letra) =>
+  animar(letra, [
+    { transform: 'translateY(-55%)', opacity: 0.2, easing: 'cubic-bezier(.4,0,.9,.6)' },
+    { transform: 'translateY(6%)', opacity: 1, offset: 0.6, easing: 'ease-out' },
+    { transform: 'none' },
+  ], { duration: 150 });
+
+/** Una onda recorre las casillas de izquierda a derecha y las va pintando. */
+export function onda(casillas) {
+  casillas.forEach((el, n) => {
+    el.style.setProperty('--espera', reducido.matches ? '0ms' : `${n * PASO_ONDA + 60}ms`);
+    if (reducido.matches) return animar(el);
+    el.animate([{ transform: 'none' }, { transform: 'translateY(-24%)', offset: 0.45 }, { transform: 'none' }],
+      { duration: 230, delay: n * PASO_ONDA, easing: 'ease-in-out' });
+  });
+}
+
+/** Sacudida suave, una sola vez. */
+export const sacudir = (el) =>
+  animar(el, { transform: ['none', 'translateX(-4px)', 'translateX(4px)', 'translateX(-2px)', 'none'] }, { duration: 240, easing: 'ease-in-out' });
+
+/** La casilla se voltea como una ficha: primero el reverso, luego la letra. */
+export function voltear(el) {
+  if (reducido.matches) return animar(el);
+  el.animate([{ transform: 'perspective(260px) rotateX(-180deg)' }, { transform: 'perspective(260px) rotateX(0)' }],
+    { duration: 250, easing: 'cubic-bezier(.3,.6,.3,1)' });
+  el.firstElementChild?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1, offset: 0.36 }, { opacity: 1 }], { duration: 250 });
+}
+
+/** La frase anterior sale y la nueva entra. sentido 1 = el video avanza. */
+export function cambiarFrase(vieja, nueva, sentido = 1) {
+  if (vieja) {
+    vieja.classList.add('sale');
+    const a = reducido.matches
+      ? vieja.animate({ opacity: [1, 0] }, { duration: 140 })
+      : vieja.animate({ transform: ['none', `translateX(${-105 * sentido}%)`], opacity: [1, 0.3] }, { duration: 320, easing: 'cubic-bezier(.5,0,.3,1)' });
+    a.onfinish = a.oncancel = () => vieja.remove();
+  }
+  animar(nueva, { transform: [`translateX(${105 * sentido}%)`, 'none'], opacity: [0.3, 1] }, { duration: 340, easing: 'cubic-bezier(.3,0,.1,1)' });
+}
+
+/** Cambio de colores con fundido donde se puede. */
+export function fundido(cambio) {
+  if (document.startViewTransition) document.startViewTransition(cambio);
+  else cambio();
+}
+
+export const desplazamiento = () => (reducido.matches ? 'auto' : 'smooth');

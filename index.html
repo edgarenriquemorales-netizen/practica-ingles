@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Dictado</title>
+<meta name="theme-color" content="#FF8FA3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%232F4BE0'/%3E%3Cpath d='M12 9h8M16 9v14M12 23h8' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+  // Antes de pintar, para que no parpadee
+  try { document.documentElement.dataset.modo = localStorage.getItem('modo') || ''; } catch {}
+  if (!document.documentElement.dataset.modo) document.documentElement.dataset.modo = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+</script>
+</head>
+<body>
+<div class="app" data-tema="sitcoms">
+  <header class="barra">
+    <h1 class="rotulo" aria-label="Dictado"></h1>
+    <button class="boton-banda" id="modo" type="button"></button>
+  </header>
+
+  <section class="escenario" aria-label="Video">
+    <div class="video"><p>Aquí va el video. En esta muestra, la voz de tu navegador lee la frase.</p></div>
+    <div class="ficha">
+      <h2>Tres frases inventadas</h2>
+      <p id="cuenta"></p>
+      <fieldset class="opciones">
+        <legend>Qué escribes</legend>
+        <label><input type="radio" name="tapar" value="todas" checked><span>Frase completa</span></label>
+        <label><input type="radio" name="tapar" value="algunas"><span>Palabras tapadas</span></label>
+      </fieldset>
+    </div>
+    <div class="avance" aria-hidden="true"></div>
+  </section>
+
+  <main class="hoja">
+    <input id="campo" class="campo" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="estado">
+    <div class="zona" id="zona"></div>
+    <p class="estado" id="estado" role="status"></p>
+    <div class="acciones">
+      <button type="button" class="boton" id="repetir" aria-label="Repetir la frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg><span>Repetir</span><kbd>↑</kbd></button>
+      <button type="button" class="boton" id="lento" aria-label="Oír más lento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15a6.5 6.5 0 0 1 13 0zM17.5 13.5c.4-2 1-3 2.3-3s1.7 1.2 1.2 2.5S19 15 17.5 15M7 15v3M15 15v3"/></svg><span>Más lento</span><kbd>↓</kbd></button>
+      <button type="button" class="boton principal" id="comprobar"><span>Comprobar</span><kbd>Enter</kbd></button>
+    </div>
+  </main>
+
+  <aside class="muestra" aria-label="Controles de la muestra">
+    <p>Solo en esta muestra</p>
+    <div class="temas" role="group" aria-label="Color del tema">
+      <button type="button" data-tema="industria">Industria 4.0</button>
+      <button type="button" data-tema="viajes">Viajes</button>
+      <button type="button" data-tema="peliculas">Películas</button>
+      <button type="button" data-tema="sitcoms">Sitcoms</button>
+    </div>
+    <div class="pruebas">
+      <button type="button" class="boton" data-ver="acierto">Ver acierto</button>
+      <button type="button" class="boton" data-ver="error">Ver error</button>
+      <button type="button" class="boton" data-ver="revelada">Revelar letra</button>
+      <button type="button" class="boton" data-ver="frase">Leer la frase</button>
+    </div>
+  </aside>
+</div>
+<script type="module" src="js/muestra.js"></script>
+</body>
+</html>
