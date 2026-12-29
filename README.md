@@ -6,4 +6,4 @@ Página personal para practicar inglés (Oxford Test of English). Sin framework 
 - Pruebas: `npm test` (Node 20 o más nuevo)
 - Las transcripciones nunca van al repositorio: se quedan en el navegador o en `transcripciones/`, que Git ignora.
 
-Fuentes: Martian Mono y Atkinson Hyperlegible Next, licencia SIL OFL (en `fuentes/`).
+Fuentes: Caprasimo y Atkinson Hyperlegible Next, licencia SIL OFL (en `fuentes/`).

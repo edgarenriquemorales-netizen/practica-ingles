@@ -4,7 +4,7 @@ import { Dictado } from './dictado.js';
 import { VistaFrase, crearCasilla, crearSigno } from './casillas.js';
 import { conectarEntrada } from './entrada.js';
 import { seguirPantalla } from './pantalla.js';
-import { caer, onda, sacudir, voltear, cambiarFrase, fundido, desplazamiento } from './movimiento.js';
+import { caer, onda, sacudir, voltear, cambiarFrase, fundido, caenHojas, desplazamiento } from './movimiento.js';
 import { decir } from './voz.js';
 
 const FRASES = [
@@ -12,7 +12,7 @@ const FRASES = [
   { texto: 'The U.S. team paid $3,000 for a well-known chair.', tapadas: [1, 4, 7] },
   { texto: "It's only Monday, and somebody already broke it.", tapadas: [2, 4, 6] },
 ];
-const TINTA = { industria: '#4CC9C0', viajes: '#FFB547', peliculas: '#A995FF', sitcoms: '#FF8FA3' };
+const TINTA = { industria: '#778F77', viajes: '#DA7B4F', peliculas: '#D1B1A4', sitcoms: '#F4A103' };
 const ICONOS = {
   acierto: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>',
   error: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -99,7 +99,7 @@ function abrir(i, { sonar = true, sentido = 1 } = {}) {
 
 function sonarFrase(lento = false) {
   if (terminado) return;
-  if (!decir(FRASES[n].texto, lento)) avisar('Este navegador no tiene voz en inglés. Pulsa «Leer la frase».');
+  if (!decir(FRASES[n].texto, lento)) avisar('Este navegador no tiene voz en inglés. Pulsa «Frase».');
 }
 
 function terminar() {
@@ -117,6 +117,7 @@ function terminar() {
   zona.scrollTop = 0;
   cambiarFrase(vieja, el);
   casillas.forEach(voltear);
+  caenHojas();
   textoBoton();
   pintarAvance();
   avisar('');
@@ -226,6 +227,7 @@ const ver = {
     if (i >= 0) mostrarRevision({ tipo: d.completa ? 'completa' : 'revelada', nuevas, malas: [], faltan: 0, revelada: i });
     if (i >= 0 && !d.completa) avisar('Letra revelada');
   },
+  hojas: () => caenHojas(),
   frase() { if (!terminado) avisar(FRASES[n].texto); },
 };
 for (const b of document.querySelectorAll('[data-ver]')) b.addEventListener('click', () => ver[b.dataset.ver]());

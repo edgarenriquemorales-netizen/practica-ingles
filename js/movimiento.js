@@ -51,6 +51,27 @@ export function cambiarFrase(vieja, nueva, sentido = 1) {
   animar(nueva, { transform: [`translateX(${105 * sentido}%)`, 'none'], opacity: [0.3, 1] }, { duration: 340, easing: 'cubic-bezier(.3,0,.1,1)' });
 }
 
+/** Celebración breve al terminar: caen unas hojas, una sola vez. */
+export function caenHojas(cuantas = 16) {
+  if (reducido.matches) return;
+  const formas = ['ginkgo', 'haya', 'roble'];
+  const colores = ['#9F4717', '#DF5D23', '#F4A103', '#78272D', '#927730', '#DA7B4F'];
+  for (let n = 0; n < cuantas; n++) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.setAttribute('class', 'hoja-cae');
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<use href="#${formas[n % 3]}"/>`;
+    el.style.left = `${((n + Math.random()) / cuantas) * 94}%`;
+    el.style.fill = el.style.stroke = colores[n % colores.length];
+    document.body.append(el);
+    const lado = n % 2 ? 1 : -1, giro = Math.random() * 360, alto = window.innerHeight + 120;
+    const cuadro = (y, x, g) => ({ transform: `translate(${x * lado}px, ${alto * y}px) rotate(${giro + g * lado}deg)` });
+    const a = el.animate([cuadro(0, 0, 0), cuadro(0.33, 46, 70), cuadro(0.66, -20, 20), cuadro(1, 40, 120)],
+      { duration: 1300 + Math.random() * 500, delay: Math.random() * 250, easing: 'linear', fill: 'backwards' });
+    a.onfinish = a.oncancel = () => el.remove();
+  }
+}
+
 /** Cambio de colores con fundido donde se puede. */
 export function fundido(cambio) {
   if (document.startViewTransition) document.startViewTransition(cambio);
