@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dictado</title>
 <meta name="theme-color" content="#F4A103">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%239F4717'/%3E%3Cpath d='M12 9h8M16 9v14M12 23h8' stroke='%23FFF6E6' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
@@ -20,61 +21,8 @@
   <symbol id="haya" viewBox="0 0 40 40"><path d="M20 1c14 9 13 25 0 32C7 26 6 10 20 1z"/><path d="M20 30v9" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="roble" viewBox="0 0 40 40"><path d="M20 2c5 2 5 6 3.5 8 5.5-2 8.5 2 4.5 6 6 0 7 6 0 7 2 6-4 8-8 8s-10-2-8-8c-7-1-6-7 0-7-4-4-1-8 4.5-6C15 8 15 4 20 2z"/><path d="M20 28v11" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
-<div class="app" data-tema="sitcoms">
-  <header class="barra">
-    <h1 class="rotulo" aria-label="Dictado"></h1>
-    <button class="boton-banda" id="modo" type="button"></button>
-  </header>
-
-  <section class="escenario" aria-label="Video">
-    <div class="franjas"></div>
-    <svg class="sol" viewBox="0 0 240 240" aria-hidden="true">
-      <circle cx="240" cy="240" r="240" fill="#54001A"/><circle cx="240" cy="240" r="202" fill="#9F4717"/><circle cx="240" cy="240" r="164" fill="#DF5D23"/><circle cx="240" cy="240" r="126" fill="#F68F32"/><circle cx="240" cy="240" r="88" fill="#F3D9B4"/>
-    </svg>
-    <div class="video"><p>Aquí va el video. En esta muestra, la voz de tu navegador lee la frase.</p></div>
-    <div class="ficha">
-      <h2>Tres frases inventadas</h2>
-      <p id="cuenta"></p>
-      <fieldset class="opciones">
-        <legend>Qué escribes</legend>
-        <label><input type="radio" name="tapar" value="todas" checked><span>Frase completa</span></label>
-        <label><input type="radio" name="tapar" value="algunas"><span>Palabras tapadas</span></label>
-      </fieldset>
-    </div>
-    <div class="avance" aria-hidden="true"></div>
-  </section>
-
-  <main class="hoja">
-    <svg class="hojas" viewBox="0 0 200 130" aria-hidden="true">
-      <use href="#ginkgo" x="100" y="20" width="86" height="86" transform="rotate(24 143 63)"/><use href="#haya" x="58" y="58" width="58" height="58" transform="rotate(-38 87 87)"/><use href="#roble" x="10" y="78" width="46" height="46" transform="rotate(62 33 101)"/>
-    </svg>
-    <input id="campo" class="campo" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="estado">
-    <div class="zona" id="zona"></div>
-    <p class="estado" id="estado" role="status"></p>
-    <div class="acciones">
-      <button type="button" class="boton" id="repetir" aria-label="Repetir la frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg><span>Repetir</span><kbd>↑</kbd></button>
-      <button type="button" class="boton" id="lento" aria-label="Oír más lento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15a6.5 6.5 0 0 1 13 0zM17.5 13.5c.4-2 1-3 2.3-3s1.7 1.2 1.2 2.5S19 15 17.5 15M7 15v3M15 15v3"/></svg><span>Más lento</span><kbd>↓</kbd></button>
-      <button type="button" class="boton principal" id="comprobar"><span>Comprobar</span><kbd>Enter</kbd></button>
-    </div>
-  </main>
-
-  <aside class="muestra" aria-label="Controles de la muestra">
-    <p>Solo en la muestra: colores y animaciones</p>
-    <div class="temas" role="group" aria-label="Color del tema">
-      <button type="button" data-tema="industria">Industria 4.0</button>
-      <button type="button" data-tema="viajes">Viajes</button>
-      <button type="button" data-tema="peliculas">Películas</button>
-      <button type="button" data-tema="sitcoms">Sitcoms</button>
-    </div>
-    <div class="pruebas">
-      <button type="button" class="boton" data-ver="acierto">Acierto</button>
-      <button type="button" class="boton" data-ver="error">Error</button>
-      <button type="button" class="boton" data-ver="revelada">Letra</button>
-      <button type="button" class="boton" data-ver="hojas">Hojas</button>
-      <button type="button" class="boton" data-ver="frase">Frase</button>
-    </div>
-  </aside>
-</div>
-<script type="module" src="js/muestra.js"></script>
+<div id="app"><p class="cargando">Cargando…</p></div>
+<noscript><p class="cargando">Esta página necesita JavaScript. Actívalo en tu navegador y vuelve a cargar.</p></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

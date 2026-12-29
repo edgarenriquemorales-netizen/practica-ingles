@@ -72,10 +72,42 @@ export function caenHojas(cuantas = 16) {
   }
 }
 
-/** Cambio de colores con fundido donde se puede. */
-export function fundido(cambio) {
-  if (document.startViewTransition) document.startViewTransition(cambio);
-  else cambio();
+let transicion = null;
+/** Cambia la pantalla. La miniatura y el reproductor comparten nombre, así que una se convierte en el otro. */
+export async function cambiarVista(cambio, clase = '') {
+  const raiz = document.documentElement;
+  if (!document.startViewTransition) {
+    await cambio();
+    document.querySelector('#app').animate({ opacity: [0, 1] }, { duration: 250 });
+    return;
+  }
+  raiz.dataset.paso = clase;
+  const t = (transicion = document.startViewTransition(cambio));
+  t.finished.finally(() => { if (transicion === t) { transicion = null; delete raiz.dataset.paso; } });
+  t.ready.catch(() => {});
+  await t.updateCallbackDone;
+}
+// Ninguna transición hace esperar: al teclear o tocar, se termina de golpe
+for (const e of ['keydown', 'pointerdown']) window.addEventListener(e, () => transicion?.skipTransition(), true);
+
+/** El animal corre hasta su marca mientras sube el porcentaje. */
+export function carrera(corredor, distancia, alContar) {
+  if (reducido.matches) {
+    corredor.style.transform = `translateX(${distancia}px)`;
+    corredor.animate({ opacity: [0, 1] }, { duration: 140 });
+    return alContar(1);
+  }
+  const dura = 1100;
+  corredor.animate({ transform: ['translateX(0)', `translateX(${distancia}px)`] }, { duration: dura, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  const pasos = Math.max(3, Math.round(distancia / 40));
+  corredor.firstElementChild.animate({ transform: ['translateY(0) rotate(0)', 'translateY(-14%) rotate(4deg)', 'translateY(0) rotate(0)'] }, { duration: dura / pasos, iterations: pasos });
+  const salida = performance.now();
+  const cuadro = (ahora) => {
+    const k = Math.min(1, Math.max(0, (ahora - salida) / dura));
+    alContar(1 - (1 - k) ** 3);
+    if (k < 1 && corredor.isConnected) requestAnimationFrame(cuadro);
+  };
+  requestAnimationFrame(cuadro);
 }
 
 export const desplazamiento = () => (reducido.matches ? 'auto' : 'smooth');
