@@ -48,6 +48,32 @@ export class Dictado {
     this.cursor = Math.max(0, this.casillas.findIndex((c) => !c.fija));
     this.alFinal = false;
     this.ultima = null; // casilla recién escrita: Borrar vuelve a ella
+    this.tapadas = tapadas;
+    this.frase = frase;
+  }
+
+  /** Lo necesario para seguir después donde se quedó. */
+  exportar() {
+    return {
+      frase: this.frase, tapadas: this.tapadas, fallos: this.fallos, cursor: this.cursor, alFinal: this.alFinal,
+      casillas: this.casillas.map((c) => [c.escrita, c.fija ? 1 : 0, c.revelada ? 1 : 0, c.marca]),
+      palabras: this.palabras.map((p) => [p.lista ? 1 : 0, p.fallos, p.reveladas]),
+    };
+  }
+
+  /** Devuelve null si la frase cambió desde que se guardó. */
+  static restaurar(dato, frase) {
+    if (!dato || dato.frase !== frase) return null;
+    const d = new Dictado(frase, { tapadas: dato.tapadas });
+    if (d.casillas.length !== dato.casillas.length) return null;
+    dato.casillas.forEach(([escrita, fija, revelada, marca], i) => Object.assign(d.casillas[i], { escrita, fija: !!fija, revelada: !!revelada, marca }));
+    dato.palabras.forEach(([lista, fallos, reveladas], i) => Object.assign(d.palabras[i], { lista: !!lista, fallos, reveladas }));
+    return Object.assign(d, { fallos: dato.fallos, cursor: dato.cursor, alFinal: dato.alFinal });
+  }
+
+  /** Palabras en las que hubo fallos o letras reveladas. */
+  get falladas() {
+    return this.palabras.filter((p) => p.fallos || p.reveladas).map((p) => ({ palabra: p.texto, veces: p.fallos + p.reveladas }));
   }
 
   get completa() {
@@ -171,4 +197,14 @@ export class Dictado {
     const mias = this.palabras.filter((p) => !p.dada && p.casillas.length);
     return { bien: mias.filter((p) => p.lista && !p.fallos && !p.reveladas).length, total: mias.length };
   }
+}
+
+/** Elige qué palabras tapar: cerca del 40 %, de preferencia largas y sin tapar dos seguidas. */
+export function elegirTapadas(frase, azar = Math.random) {
+  const palabras = separar(frase).map((p, i) => ({ i, letras: p.piezas.filter((x) => x.tipo === 'casilla').length })).filter((p) => p.letras);
+  const cuantas = Math.max(1, Math.round(palabras.length * 0.4));
+  const orden = palabras.map((p) => ({ ...p, peso: Math.min(p.letras, 6) + azar() * 4 })).sort((a, b) => b.peso - a.peso);
+  const elegidas = [];
+  for (const p of orden) if (elegidas.length < cuantas && !elegidas.some((i) => Math.abs(i - p.i) === 1)) elegidas.push(p.i);
+  return elegidas.sort((a, b) => a - b);
 }
