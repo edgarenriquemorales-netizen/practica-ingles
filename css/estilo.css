@@ -122,7 +122,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; c
 .avance i { display: block; height: 100%; background: var(--principal); transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(.2, .8, .3, 1); }
 
 /* Hoja de escritura */
-.hoja { position: relative; min-height: 0; overflow: hidden auto; }
+.hoja { container-type: inline-size; position: relative; min-height: 0; overflow: hidden auto; }
 .dictado { position: relative; height: 100%; display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); }
 .zona { position: relative; overflow: hidden auto; overscroll-behavior: contain; padding: 14px var(--margen) 10px; cursor: text; }
 .campo { position: absolute; left: 0; top: 0; border: 0; padding: 0; opacity: 0; font-size: 16px; caret-color: transparent; pointer-events: none; outline: none; }
@@ -145,24 +145,6 @@ kbd { display: none; font: 600 13px/1 var(--letra-texto); opacity: .75; }
   .boton.principal:hover { background: color-mix(in srgb, var(--principal) 88%, var(--texto)); }
 }
 
-/* Con el teclado abierto queda poco alto: solo video, frase y botones */
-@media (max-width: 899px) {
-  .compacto .barra, .compacto .franjas, .compacto .ficha { display: none; }
-  .compacto .app { grid-template-rows: auto minmax(0, 1fr); }
-  .compacto .app[data-estado="pegar"] .escenario { display: none; }
-  .compacto .app[data-estado="pegar"] { grid-template-rows: minmax(0, 1fr); }
-  .compacto .video { height: 200px; aspect-ratio: auto; }
-  .compacto .zona { padding-block: 10px 6px; }
-  .compacto .frase.sale { top: 10px; }
-  .compacto .estado { min-height: 24px; padding-bottom: 4px; font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #lento span, #repetir span { font-size: 16px; }
-  .acciones .boton { padding: 0 11px; gap: 6px; }
-}
-
-@media (max-width: 385px) {
-  #repetir span, #lento span { display: none; }
-  #repetir, #lento { min-width: 52px; }
-}
 
 @media (min-width: 900px) {
   :root { --margen: max(40px, calc((100vw - 1120px) / 2)); }
@@ -304,6 +286,39 @@ dialog .estado { padding: 0; min-height: 0; }
   .panel { padding-block: 28px 40px; }
   .panel h2 { font-size: 30px; }
   .resultado .hojas { top: 24px; }
+}
+
+/* Con el teclado abierto queda poco alto, también en tabletas: solo video, frase y botones.
+   La clase «compacto» la pone js/pantalla.js según el espacio que de verdad se ve. */
+.compacto { --margen: 16px; }
+.compacto .app {
+  position: fixed; inset: 0 0 auto; height: var(--alto); min-height: 0; transform: translateY(var(--arriba, 0)); overflow: hidden;
+  display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+.compacto :is(.barra, .franjas, .ficha, .escenario .sol) { display: none; }
+.compacto .escenario { display: block; padding: 0; }
+.compacto .video { width: 100%; height: max(200px, min(56.25vw, var(--alto) - 290px)); aspect-ratio: auto; border-radius: 0; }
+.compacto .avance { margin: 0; height: 6px; }
+.compacto .hoja { overflow: hidden auto; }
+.compacto .dictado { min-height: 0; }
+.compacto .zona { padding-block: 10px 6px; overflow: hidden auto; }
+.compacto .frase.sale { top: 10px; }
+.compacto .dictado .estado { min-height: 24px; padding-bottom: 4px; font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.compacto .acciones { gap: 8px; padding-bottom: 8px; }
+.compacto .app[data-estado="pegar"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.compacto .app[data-estado="pegar"] .escenario { display: none; }
+/* Más ancho que alto: el video va a un lado */
+.compacto.de-lado .app:not([data-estado="pegar"]) { grid-template: minmax(0, 1fr) / minmax(200px, 38%) minmax(0, 1fr); }
+.compacto.de-lado .escenario { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--tinta); }
+.compacto.de-lado .video { height: 100%; max-height: none; align-self: stretch; }
+
+@media (max-width: 899px), (pointer: coarse) {
+  .acciones .boton { padding: 0 11px; gap: 6px; }
+}
+/* Si no caben los textos, quedan los iconos */
+@container (max-width: 385px) {
+  .acciones .boton:not(.principal) span { display: none; }
+  .acciones .boton:not(.principal) { min-width: 52px; }
 }
 
 /* Entre pantallas: la miniatura crece hasta ser el reproductor y lo demás indica hacia dónde voy */

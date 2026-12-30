@@ -72,7 +72,7 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
     if (!zona.clientWidth) return;
     const e = getComputedStyle(zona);
     const compacto = document.documentElement.classList.contains('compacto');
-    vista.ajustar(zona.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight), innerWidth >= 900 ? 46 : compacto ? 27 : 30);
+    vista.ajustar(zona.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight), compacto ? (innerWidth < 600 ? 27 : 32) : innerWidth >= 900 ? 46 : 30);
     colocarCampo();
   }
 
