@@ -24,7 +24,7 @@ function palabras(lista, video, frases) {
   const boton = h('button.boton', { type: 'button', onclick: async () => {
     try {
       const ya = new Map((await todos('pendientes')).map((p) => [p.palabra, p]));
-      for (const x of lista) await guardar('pendientes', { palabra: x.palabra, frase: frases[x.frase]?.texto ?? '', video: video.id, veces: x.veces + (ya.get(x.palabra)?.veces ?? 0), fecha: Date.now() });
+      for (const x of lista) await guardar('pendientes', { ...ya.get(x.palabra), palabra: x.palabra, frase: frases[x.frase]?.texto ?? '', video: video.id, veces: x.veces + (ya.get(x.palabra)?.veces ?? 0), fecha: Date.now() });
       boton.remove();
       avisar(estado, `${plural(lista.length, 'palabra guardada', 'palabras guardadas')} para tus tarjetas`, 'acierto');
     } catch { avisar(estado, 'No se pudieron guardar. Revisa que tu navegador tenga espacio libre.', 'error'); }

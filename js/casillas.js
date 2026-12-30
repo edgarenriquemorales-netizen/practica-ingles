@@ -19,10 +19,10 @@ export class VistaFrase {
     this.casillas = [];
     this.el = document.createElement('div');
     this.el.className = 'frase';
-    this.el.setAttribute('aria-hidden', 'true'); // el campo de texto describe la posición
     this.palabras = dictado.palabras.map((p) => {
       const el = document.createElement('span');
       el.className = 'palabra';
+      el.setAttribute('aria-hidden', 'true'); // el campo de texto describe la posición
       if (p.dada) {
         el.classList.add('dada');
         el.textContent = p.texto;
@@ -64,6 +64,15 @@ export class VistaFrase {
       el.classList.toggle('activa', i === this.d.cursor && !this.d.completa);
     });
     this.d.palabras.forEach((p, n) => {
+      // Una palabra ya escrita se puede tocar para ver qué significa
+      const el = this.palabras[n];
+      if (p.lista && /\p{L}/u.test(p.texto) && !el.dataset.palabra) {
+        el.dataset.palabra = n;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `Qué significa ${p.texto}`);
+        el.removeAttribute('aria-hidden');
+      }
       if (p.lista && !p.dada && p.casillas.length && !this.palabras[n].querySelector('.paloma')) {
         this.palabras[n].append(Object.assign(document.createElement('span'), { className: 'paloma', innerHTML: PALOMA }));
       }

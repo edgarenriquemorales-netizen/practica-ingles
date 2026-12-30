@@ -2,15 +2,17 @@ import { Dictado, elegirTapadas } from './dictado.js';
 import { VistaFrase } from './casillas.js';
 import { conectarEntrada } from './entrada.js';
 import { caer, onda, sacudir, voltear, cambiarFrase, desplazamiento } from './movimiento.js';
+import { crearSignificado } from './significado.js';
 import { h, avisar, plural } from './dom.js';
 
+const COMPLETA = 'Frase completa. Toca una palabra para traducirla.';
 const OCIO = 20000; // más de 20 s sin hacer nada no cuentan como tiempo de la frase
 
 /**
  * avance: { n, actual, fichas, segundos }. Se modifica aquí y se entrega a alCambiar para guardarlo.
  * tocar(frase, velocidad) hace sonar el video. alTerminar() al completar la última.
  */
-export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar, alTerminar }) {
+export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, alPasar, alTerminar }) {
   const tactil = matchMedia('(pointer: coarse)').matches;
   const fin = new AbortController();
   const { signal } = fin;
@@ -18,12 +20,15 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
 
   const campo = h('input.campo', { type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: false, enterKeyHint: 'go' });
   const zona = h('div.zona');
+  const significado = crearSignificado({ video });
+  const saltarBoton = h('button.boton', { type: 'button', icono: 'saltar', 'aria-label': 'Saltar esta palabra', onclick: () => saltar() }, h('span', {}, 'Saltar'));
   const estado = h('p.estado', { role: 'status' });
   const textoBoton = h('span', {}, 'Comprobar');
   const el = h('div.dictado', {}, campo, zona, estado,
-    h('div.acciones', {},
+    h('div.acciones', {}, significado.el,
       h('button.boton', { type: 'button', icono: 'repetir', 'aria-label': 'Repetir la frase', onclick: () => sonar() }, h('span', {}, 'Repetir'), h('kbd', {}, '↑')),
-      h('button.boton', { type: 'button', icono: 'lento', 'aria-label': 'Oír más lento', onclick: () => sonarLento() }, h('span', {}, 'Más lento'), h('kbd', {}, '↓')),
+      h('button.boton', { type: 'button', icono: 'lento', 'aria-label': 'Oír más lento', onclick: () => sonarLento() }, h('span', {}, h('i', {}, 'Más '), 'lento'), h('kbd', {}, '↓')),
+      saltarBoton,
       h('button.boton.principal', { type: 'button', onclick: () => comprobar() }, textoBoton, h('kbd', {}, 'Enter'))));
   // Los botones no le quitan el foco a la escritura: así el teclado del celular no se cierra
   for (const e of ['pointerdown', 'mousedown']) el.querySelector('.acciones').addEventListener(e, (x) => { if (document.activeElement === campo) x.preventDefault(); });
@@ -82,6 +87,7 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
   }
 
   function abrir({ sonido = true } = {}) {
+    significado.cerrar();
     const vieja = zona.querySelector('.frase:not(.sale)');
     const texto = frases[avance.n].texto;
     d = Dictado.restaurar(avance.actual, texto);
@@ -97,13 +103,32 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
     if (vieja) cambiarFrase(vieja, vista.el);
     rotularBoton();
     alPasar(d.completa ? avance.n + 1 : avance.n);
-    avisar(estado, d.completa ? 'Frase completa' : seguia && d.casillas.some((c) => !c.fija && c.escrita) ? 'Aquí te quedaste.' : tapar ? 'Escribe las palabras que faltan.' : 'Escribe lo que oyes.', d.completa ? 'acierto' : '');
+    avisar(estado, d.completa ? COMPLETA : seguia && d.casillas.some((c) => !c.fija && c.escrita) ? 'Aquí te quedaste.' : tapar ? 'Escribe las palabras que faltan.' : 'Escribe lo que oyes.', d.completa ? 'acierto' : '');
     if (sonido) sonar();
+  }
+
+  function cerrarFrase() {
+    avisar(estado, COMPLETA, 'acierto');
+    rotularBoton();
+    alPasar(avance.n + 1);
+  }
+
+  function saltar() {
+    significado.cerrar();
+    const r = d.saltar();
+    if (!r) return;
+    latido();
+    pintar();
+    r.puestas.forEach((i) => voltear(vista.casillas[i]));
+    if (d.completa) cerrarFrase();
+    else avisar(estado, 'Te la escribí. Tócala para ver qué significa.');
+    guardar();
   }
 
   const ultima = () => avance.n + 1 >= frases.length;
   function rotularBoton() {
     textoBoton.textContent = d.completa ? (ultima() ? 'Ver resultado' : 'Siguiente') : 'Comprobar';
+    saltarBoton.hidden = d.completa;
   }
 
   function comprobar() {
@@ -119,6 +144,7 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
       return guardar();
     }
     latido();
+    significado.cerrar();
     const r = d.comprobar();
     // La onda va antes de pintar para que el color avance con ella, dentro de cada palabra
     for (const p of r.nuevas) onda(d.palabras[p].casillas.map((i) => vista.casillas[i]));
@@ -127,9 +153,7 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
     if (r.revelada >= 0) voltear(vista.casillas[r.revelada]);
     if (r.tipo === 'vacia') avisar(estado, 'Escribe al menos una letra antes de comprobar.');
     else if (r.tipo === 'completa') {
-      avisar(estado, 'Frase completa', 'acierto');
-      rotularBoton();
-      alPasar(avance.n + 1);
+      cerrarFrase();
     } else {
       const partes = [];
       if (r.malas.length) partes.push(`${plural(r.malas.length, 'letra', 'letras')} por corregir`);
@@ -141,6 +165,7 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
 
   const entrada = conectarEntrada(campo, {
     escribir(c) {
+      significado.cerrar();
       const i = d.escribir(c);
       if (i < 0) return;
       latido();
@@ -155,13 +180,25 @@ export function vistaDictado({ frases, tapar, avance, tocar, alCambiar, alPasar,
       else if (k === 'ArrowUp') sonar();
       else if (k === 'ArrowDown') sonarLento();
       else if (k === 'ArrowLeft' || k === 'ArrowRight') { d.mover(k === 'ArrowLeft' ? -1 : 1); pintar(); }
+      else if (k === 'Escape') significado.cerrar();
       else return false;
       return true;
     },
   });
 
   const enfocar = () => campo.focus({ preventScroll: true });
+  // Tocar una palabra ya escrita muestra su significado, sin mover el foco ni cerrar el teclado
+  const mostrar = (el) => { const p = d.palabras[el.dataset.palabra]; significado.abrir(p.texto, frases[avance.n].texto); };
+  zona.addEventListener('mousedown', (e) => { if (e.target.closest('[data-palabra]')) e.preventDefault(); });
+  zona.addEventListener('keydown', (e) => {
+    const el = e.target.closest('[data-palabra]');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mostrar(el); }
+  });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') significado.cerrar(); });
   zona.addEventListener('click', (e) => {
+    const palabra = e.target.closest('[data-palabra]');
+    if (palabra) return mostrar(palabra);
+    significado.cerrar();
     if (d.completa) return;
     // El primer toque solo abre el teclado; ya con letras, elige la casilla que toqué
     const empezando = document.activeElement !== campo && !d.casillas.some((c) => !c.fija && c.escrita);

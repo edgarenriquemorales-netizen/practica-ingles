@@ -315,11 +315,37 @@ dialog .estado { padding: 0; min-height: 0; }
 @media (max-width: 899px), (pointer: coarse) {
   .acciones .boton { padding: 0 11px; gap: 6px; }
 }
-/* Si no caben los textos, quedan los iconos */
-@container (max-width: 385px) {
-  .acciones .boton:not(.principal) span { display: none; }
-  .acciones .boton:not(.principal) { min-width: 52px; }
+/* En angosto, el texto va debajo del icono para que quepan los cuatro botones */
+@container (max-width: 560px) {
+  .acciones .boton:not(.principal) { flex-direction: column; gap: 1px; padding: 0 4px; min-width: 56px; min-height: 48px; font-size: 13px; line-height: 1.1; }
+  .acciones .boton:not(.principal) svg { width: 20px; height: 20px; }
+  .acciones .boton span { display: inline-block; }
+  .acciones .boton span::first-letter { text-transform: uppercase; }
+  .acciones .boton i { display: none; }
 }
+@container (max-width: 345px) {
+  .acciones { gap: 5px; }
+  .acciones .boton:not(.principal) { min-width: 49px; font-size: 12px; }
+  .acciones .boton.principal { padding: 0 9px; }
+}
+
+/* Qué significa una palabra */
+.palabra[data-palabra] { cursor: pointer; border-radius: 6px; }
+.palabra[data-palabra]::before { content: ""; position: absolute; inset: -5px -3px; }
+.palabra.dada[data-palabra] { text-decoration: underline dotted 2px; text-underline-offset: .2em; text-decoration-color: var(--borde); }
+.acciones { position: relative; }
+.acciones i { font-style: normal; }
+.significado { position: absolute; z-index: 2; left: var(--margen); bottom: calc(100% + 2px); width: min(520px, 100% - 2 * var(--margen)); display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; background: var(--superficie); border: 2px solid var(--texto); border-radius: 12px; }
+.significado p { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.significado b { font: 400 18px/1.2 var(--letra-casilla); margin-right: 4px; }
+.significado :is(button, a) { min-width: 44px; min-height: 44px; padding: 0 10px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--principal); font-weight: 600; }
+.significado button:disabled { color: var(--acierto); cursor: default; }
+@container (max-width: 345px) {
+  .significado { gap: 2px; padding-left: 10px; }
+  .significado p { font-size: 15px; }
+  .significado :is(button, a) { padding: 0 5px; font-size: 15px; }
+}
+.significado svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 
 /* Entre pantallas: la miniatura crece hasta ser el reproductor y lo demás indica hacia dónde voy */
 ::view-transition-group(video) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }

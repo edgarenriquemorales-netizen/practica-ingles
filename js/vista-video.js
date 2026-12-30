@@ -136,7 +136,7 @@ export async function vistaVideo(id) {
       avance.fecha = Date.now();
       guardar('avances', avance).catch(() => hija?.decir?.('No se pudo guardar tu avance. Revisa que tu navegador tenga espacio libre.', 'error'));
     };
-    const v = vistaDictado({ frases, tapar: modo === 'algunas', avance, tocar, alPasar, alCambiar: guardarAvance, alTerminar: () => {
+    const v = vistaDictado({ video: video.id, frases, tapar: modo === 'algunas', avance, tocar, alPasar, alCambiar: guardarAvance, alTerminar: () => {
       avance.terminado = true;
       avance.mejor = Math.max(avance.mejor, porcentaje(avance.fichas.filter(Boolean)));
       v.soltar();

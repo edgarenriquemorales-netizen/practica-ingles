@@ -103,3 +103,23 @@ test('diferencia entre dos valores del campo', () => {
   assert.deepEqual(diferencia('••', '••a'), { borradas: 0, texto: 'a' });
   assert.deepEqual(diferencia('••ab', '••a'), { borradas: 1, texto: '' });
 });
+
+test('saltar escribe la palabra, sigue con la próxima y la cuenta como fallada', () => {
+  const d = new Dictado('we are here');
+  teclear(d, 'we ax');
+  const r = d.saltar();
+  assert.equal(r.palabra, 1);
+  assert.deepEqual(r.puestas, [3, 4]);
+  assert.equal(d.cursor, 5);
+  d.irA(0);
+  teclear(d, 'we');
+  const otra = Dictado.restaurar(JSON.parse(JSON.stringify(d.exportar())), 'we are here');
+  otra.irA(5);
+  otra.saltar();
+  assert.equal(otra.completa, false); // «we» está escrita pero falta comprobarla
+  assert.equal(otra.cursor, 0);
+  assert.equal(otra.comprobar().tipo, 'completa');
+  assert.deepEqual(otra.aLaPrimera, { bien: 1, total: 3 });
+  assert.deepEqual(otra.falladas.map((f) => f.palabra), ['are', 'here']);
+  assert.equal(otra.saltar(), null);
+});

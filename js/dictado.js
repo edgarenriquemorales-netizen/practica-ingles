@@ -192,6 +192,24 @@ export class Dictado {
     return i;
   }
 
+  /** Escribe la palabra donde está el cursor y pasa a la siguiente. Cuenta como fallada. */
+  saltar() {
+    const n = this.casillas[this.cursor]?.palabra;
+    const p = this.palabras[n];
+    if (this.completa || !p || p.lista) return null;
+    const puestas = p.casillas.filter((i) => !this.casillas[i].fija && !coincide(this.casillas[i].escrita || ' ', this.casillas[i].esperada));
+    for (const i of p.casillas) Object.assign(this.casillas[i], { escrita: this.casillas[i].esperada, fija: true, marca: '' });
+    for (const i of puestas) this.casillas[i].revelada = true;
+    p.fallos++;
+    p.lista = true;
+    const sigue = (i) => this.#pendiente(i) && !this.casillas[i].escrita;
+    let i = this.#buscar(this.cursor, 1, sigue);
+    if (i < 0) i = this.casillas.findIndex((_, j) => sigue(j));
+    if (i >= 0) this.irA(i);
+    else this.#alPrimero();
+    return { palabra: n, puestas };
+  }
+
   /** Palabras que salieron bien a la primera, sin letras reveladas. */
   get aLaPrimera() {
     const mias = this.palabras.filter((p) => !p.dada && p.casillas.length);
