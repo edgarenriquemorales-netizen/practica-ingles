@@ -3,6 +3,7 @@ import { VistaFrase } from './casillas.js';
 import { conectarEntrada } from './entrada.js';
 import { caer, onda, sacudir, voltear, cambiarFrase, desplazamiento } from './movimiento.js';
 import { crearSignificado } from './significado.js';
+import { leer, guardar as guardarDato } from './guardado.js';
 import { h, avisar, plural } from './dom.js';
 
 const COMPLETA = 'Frase completa. Toca una palabra para traducirla.';
@@ -20,7 +21,10 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
 
   const campo = h('input.campo', { type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: false, enterKeyHint: 'go' });
   const zona = h('div.zona');
-  const significado = crearSignificado({ video });
+  const significado = crearSignificado({
+    ya: (p) => leer('pendientes', p),
+    guardarla: (x) => guardarDato('pendientes', { ...x, video, veces: 1, fecha: Date.now() }),
+  });
   const saltarBoton = h('button.boton', { type: 'button', icono: 'saltar', 'aria-label': 'Saltar esta palabra', onclick: () => saltar() }, h('span', {}, 'Saltar'));
   const traducirBoton = h('button.boton', { type: 'button', icono: 'traducir', 'aria-label': 'Traducir la frase', onclick: () => significado.abrirFrase(frases[avance.n].texto) }, h('span', {}, 'Traducir'));
   const estado = h('p.estado', { role: 'status' });

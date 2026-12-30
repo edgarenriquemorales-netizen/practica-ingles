@@ -29,3 +29,7 @@ test('la frase de cada palabra', () => {
   assert.equal(trocear(t).map((x) => x.texto).join(''), t);
   assert.deepEqual(trocear(t).filter((x) => x.palabra).map((x) => x.texto), ['I', "don't", 'know', 'well-known']);
 });
+
+test('quita el número de página aunque el PDF lo escriba primero', () => {
+  assert.deepEqual(parrafos([r('7', 200, 20, 8), r('Chapter 1', 50, 500, 80, 18), r('It was cold.', 50, 470)]).map((p) => p.texto), ['Chapter 1', 'It was cold.']);
+});

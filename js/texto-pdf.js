@@ -28,8 +28,10 @@ export function parrafos(items) {
   let rs = renglones(items);
   // El número de página, solo y en una orilla
   const numero = (r) => /^[-–—\s]*(\d{1,4}|[ivxlc]{1,7})[-–—\s]*$/i.test(r.texto);
-  if (rs.length > 1 && numero(rs.at(-1))) rs = rs.slice(0, -1);
-  if (rs.length > 1 && numero(rs[0]) && rs[0].y > rs[1].y) rs = rs.slice(1);
+  if (rs.length > 1) {
+    const ys = rs.map((r) => r.y), alta = Math.max(...ys), baja = Math.min(...ys);
+    rs = rs.filter((r) => !(numero(r) && (r.y === alta || r.y === baja)));
+  }
   if (!rs.length) return [];
   const letras = rs.flatMap((r) => Array(Math.ceil(r.texto.length / 10)).fill(r.alto));
   const alto = mediana(letras);

@@ -1,9 +1,9 @@
 // La tarjetita que dice qué significa una palabra. Aparece sobre los botones y no cierra el teclado.
 import { h } from './dom.js';
 import { traducir, traducirFrase, limpiar, diccionario } from './traduccion.js';
-import { guardar, leer } from './guardado.js';
 
-export function crearSignificado({ video }) {
+/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conFrase agrega el botón para traducir la frase. */
+export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false }) {
   const texto = h('p', { role: 'status' });
   const extra = h('span.significado-extra');
   const el = h('div.significado', { hidden: true }, texto, extra,
@@ -38,22 +38,18 @@ export function crearSignificado({ video }) {
     texto.replaceChildren(titulo, ' Buscando…');
     extra.replaceChildren();
     aparecer();
-    const [es, ya] = await Promise.all([traducir(p), leer('pendientes', p).catch(() => null)]);
+    const [es, ya] = await Promise.all([traducir(p), Promise.resolve(estaGuardada(p)).catch(() => null)]);
     if (mio !== turno) return;
-    if (!es) {
-      texto.replaceChildren(titulo, ' Sin traducción.');
-      return extra.replaceChildren(h('a', { href: diccionario(p), target: '_blank', rel: 'noopener' }, 'Diccionario'));
-    }
-    texto.replaceChildren(titulo, es === p ? ' Se escribe igual en español, o es un nombre.' : ` ${es}`);
+    texto.replaceChildren(titulo, !es ? ' Sin traducción.' : es === p ? ' Se escribe igual en español, o es un nombre.' : ` ${es}`);
     const boton = h('button', { type: 'button', onclick: async () => {
       boton.disabled = true;
       try {
-        await guardar('pendientes', { palabra: p, frase, video, veces: 1, fecha: Date.now(), es });
+        await guardarla({ palabra: p, frase, es: es ?? '' }); // sin significado, se traduce al practicarla
         boton.textContent = 'Guardada';
       } catch { boton.disabled = false; boton.textContent = 'Reintentar'; }
     } }, ya ? 'Guardada' : 'Guardar');
     boton.disabled = !!ya;
-    extra.replaceChildren(boton);
+    extra.replaceChildren(...(!es ? [h('a', { href: diccionario(p), target: '_blank', rel: 'noopener' }, 'Diccionario')] : conFrase ? [h('button', { type: 'button', 'aria-label': 'Traducir la frase', onclick: () => abrirFrase(frase) }, 'Frase')] : []), boton);
   }
   return { el, abrir, abrirFrase, cerrar };
 }
