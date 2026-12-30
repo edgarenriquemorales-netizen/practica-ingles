@@ -14,3 +14,8 @@ test('solo se acepta una traducción de verdad', () => {
   assert.equal(r('x', 429), null);
   assert.equal(leerRespuesta({}), null);
 });
+
+test('una frase conserva mayúsculas y punto final', () => {
+  const r = { responseData: { translatedText: '¿Está ocupado, Jim? No.' }, responseStatus: 200 };
+  assert.equal(leerRespuesta(r, { frase: true }), '¿Está ocupado, Jim? No.');
+});

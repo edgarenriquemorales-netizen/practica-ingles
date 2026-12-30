@@ -22,13 +22,14 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
   const zona = h('div.zona');
   const significado = crearSignificado({ video });
   const saltarBoton = h('button.boton', { type: 'button', icono: 'saltar', 'aria-label': 'Saltar esta palabra', onclick: () => saltar() }, h('span', {}, 'Saltar'));
+  const traducirBoton = h('button.boton', { type: 'button', icono: 'traducir', 'aria-label': 'Traducir la frase', onclick: () => significado.abrirFrase(frases[avance.n].texto) }, h('span', {}, 'Traducir'));
   const estado = h('p.estado', { role: 'status' });
   const textoBoton = h('span', {}, 'Comprobar');
   const el = h('div.dictado', {}, campo, zona, estado,
     h('div.acciones', {}, significado.el,
       h('button.boton', { type: 'button', icono: 'repetir', 'aria-label': 'Repetir la frase', onclick: () => sonar() }, h('span', {}, 'Repetir'), h('kbd', {}, '↑')),
       h('button.boton', { type: 'button', icono: 'lento', 'aria-label': 'Oír más lento', onclick: () => sonarLento() }, h('span', {}, h('i', {}, 'Más '), 'lento'), h('kbd', {}, '↓')),
-      saltarBoton,
+      saltarBoton, traducirBoton,
       h('button.boton.principal', { type: 'button', onclick: () => comprobar() }, textoBoton, h('kbd', {}, 'Enter'))));
   // Los botones no le quitan el foco a la escritura: así el teclado del celular no se cierra
   for (const e of ['pointerdown', 'mousedown']) el.querySelector('.acciones').addEventListener(e, (x) => { if (document.activeElement === campo) x.preventDefault(); });
@@ -129,6 +130,7 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
   function rotularBoton() {
     textoBoton.textContent = d.completa ? (ultima() ? 'Ver resultado' : 'Siguiente') : 'Comprobar';
     saltarBoton.hidden = d.completa;
+    traducirBoton.hidden = !d.completa; // antes daría la respuesta
   }
 
   function comprobar() {

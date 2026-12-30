@@ -336,7 +336,7 @@ dialog .estado { padding: 0; min-height: 0; }
 .acciones { position: relative; }
 .acciones i { font-style: normal; }
 .significado { position: absolute; z-index: 2; left: var(--margen); bottom: calc(100% + 2px); width: min(520px, 100% - 2 * var(--margen)); display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; background: var(--superficie); border: 2px solid var(--texto); border-radius: 12px; }
-.significado p { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.significado p { flex: 1; min-width: 0; overflow: hidden auto; line-height: 1.25; overflow-wrap: anywhere; }
 .significado b { font: 400 18px/1.2 var(--letra-casilla); margin-right: 4px; }
 .significado :is(button, a) { min-width: 44px; min-height: 44px; padding: 0 10px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--principal); font-weight: 600; }
 .significado button:disabled { color: var(--acierto); cursor: default; }

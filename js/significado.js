@@ -1,6 +1,6 @@
 // La tarjetita que dice qué significa una palabra. Aparece sobre los botones y no cierra el teclado.
 import { h } from './dom.js';
-import { traducir, limpiar, diccionario } from './traduccion.js';
+import { traducir, traducirFrase, limpiar, diccionario } from './traduccion.js';
 import { guardar, leer } from './guardado.js';
 
 export function crearSignificado({ video }) {
@@ -10,6 +10,25 @@ export function crearSignificado({ video }) {
     h('button', { type: 'button', icono: 'error', 'aria-label': 'Cerrar el significado', onclick: () => cerrar() }));
   let turno = 0;
 
+  function aparecer() {
+    if (!el.hidden) return;
+    el.hidden = false;
+    // Una frase larga se desplaza dentro de la tarjeta en vez de salirse de la hoja
+    texto.style.maxHeight = `${Math.max(44, el.parentElement.offsetTop - 14)}px`;
+    el.animate({ opacity: [0, 1] }, { duration: 140 });
+  }
+
+  async function abrirFrase(frase) {
+    const mio = ++turno;
+    texto.replaceChildren('Traduciendo…');
+    extra.replaceChildren();
+    aparecer();
+    const es = await traducirFrase(frase);
+    if (mio !== turno) return;
+    texto.replaceChildren(es ?? 'No pude traducir la frase. Revisa tu conexión o inténtalo mañana: el traductor tiene un límite diario.');
+    texto.scrollTop = 0;
+  }
+
   function cerrar() { turno++; el.hidden = true; }
 
   async function abrir(palabra, frase) {
@@ -18,7 +37,7 @@ export function crearSignificado({ video }) {
     const titulo = h('b', { lang: 'en' }, p);
     texto.replaceChildren(titulo, ' Buscando…');
     extra.replaceChildren();
-    if (el.hidden) { el.hidden = false; el.animate({ opacity: [0, 1] }, { duration: 140 }); }
+    aparecer();
     const [es, ya] = await Promise.all([traducir(p), leer('pendientes', p).catch(() => null)]);
     if (mio !== turno) return;
     if (!es) {
@@ -36,5 +55,5 @@ export function crearSignificado({ video }) {
     boton.disabled = !!ya;
     extra.replaceChildren(boton);
   }
-  return { el, abrir, cerrar };
+  return { el, abrir, abrirFrase, cerrar };
 }

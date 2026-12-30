@@ -10,6 +10,7 @@ export const ICONOS = {
   mas: svg('<path d="M12 5v14M5 12h14"/>'),
   repetir: svg('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>'),
   lento: svg('<path d="M4.5 15a6.5 6.5 0 0 1 13 0zM17.5 13.5c.4-2 1-3 2.3-3s1.7 1.2 1.2 2.5S19 15 17.5 15M7 15v3M15 15v3"/>'),
+  traducir: svg('<path d="M3 6h10M8 3.5V6M11 6c-.8 4-3.6 7-7.5 8.5M5.5 9c1.2 2.5 3.5 4.5 6 5.5M12 20.5l4.5-10.5L21 20.5M13.5 17h6"/>'),
   saltar: svg('<path d="M5 5l9 7-9 7zM19 5v14"/>'),
   oir: svg('<path d="M8 5l11 7-11 7z"/>'),
 };
