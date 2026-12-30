@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { limpiar, leerRespuesta } from '../js/traduccion.js';
+import { direccion, limpiar, leerRespuesta } from '../js/traduccion.js';
 
 test('la palabra se limpia antes de buscarla', () => {
   assert.equal(limpiar('“Don’t,”'), "don't");
@@ -18,4 +18,10 @@ test('solo se acepta una traducción de verdad', () => {
 test('una frase conserva mayúsculas y punto final', () => {
   const r = { responseData: { translatedText: '¿Está ocupado, Jim? No.' }, responseStatus: 200 };
   assert.equal(leerRespuesta(r, { frase: true }), '¿Está ocupado, Jim? No.');
+});
+
+test('el correo solo se manda si lo puse', () => {
+  assert.equal(new URL(direccion('a & b')).searchParams.get('de'), null);
+  const p = new URL(direccion('a & b', 'yo+x@ejemplo.com')).searchParams;
+  assert.deepEqual([p.get('q'), p.get('langpair'), p.get('de')], ['a & b', 'en|es', 'yo+x@ejemplo.com']);
 });

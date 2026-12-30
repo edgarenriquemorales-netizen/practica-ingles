@@ -8,6 +8,7 @@ import { vistaDictado } from './vista-dictado.js';
 import { vistaResultados } from './vista-resultados.js';
 import { porcentaje } from './resultados.js';
 import { pedirVideo } from './dialogo-video.js';
+import { pedirCorreo } from './dialogo-correo.js';
 import { cambiarVista } from './movimiento.js';
 
 export async function vistaVideo(id) {
@@ -46,6 +47,7 @@ export async function vistaVideo(id) {
       estado === 'dictado' && accion('Ajustar frases', () => ajustar()),
       (estado === 'dictado' || estado === 'resultado') && accion('Empezar de nuevo', () => { cerrarHija(); avances[modo] = nuevoAvance(modo); practicar({ sonido: true }); }),
       frases && estado !== 'pegar' && accion('Pegar otra transcripción', () => pegar()),
+      accion('Límite del traductor', pedirCorreo),
       accion('Cambiar video', cambiar),
       video.mio && accion(video.reemplaza ? 'Volver al video original' : 'Quitar video', quitarlo),
     ].filter(Boolean));

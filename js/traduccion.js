@@ -14,6 +14,15 @@ export function leerRespuesta(r, { frase = false } = {}) {
   return frase ? limpio : limpio.replace(/[.,;]+$/, '').toLowerCase();
 }
 
+const CORREO = 'correo-traductor';
+export const correo = () => { try { return localStorage.getItem(CORREO) ?? ''; } catch { return ''; } };
+export function guardarCorreo(valor) {
+  try { valor ? localStorage.setItem(CORREO, valor) : localStorage.removeItem(CORREO); return true; } catch { return false; }
+}
+
+/** Con correo («de»), MyMemory da un límite diario mayor. */
+export const direccion = (texto, de = '') => `https://api.mymemory.translated.net/get?${new URLSearchParams({ q: texto, langpair: 'en|es', ...(de && { de }) })}`;
+
 const guardadas = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) ?? {}; } catch { return {}; } };
 
 let lista;
@@ -25,8 +34,10 @@ async function pedir(texto, clave, opciones) {
   const antes = guardadas()[clave];
   if (antes) return antes;
   try {
-    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=${encodeURIComponent('en|es')}`, { signal: AbortSignal.timeout(8000) });
-    const es = leerRespuesta(await r.json(), opciones);
+    const consultar = async (de) => (await fetch(direccion(texto, de), { signal: AbortSignal.timeout(8000) })).json();
+    let r = await consultar(correo());
+    if (correo() && Number(r?.responseStatus) === 403) r = await consultar(''); // no aceptó el correo
+    const es = leerRespuesta(r, opciones);
     if (es) try { localStorage.setItem(CLAVE, JSON.stringify({ ...guardadas(), [clave]: es })); } catch { /* sin espacio: se vuelve a pedir */ }
     return es;
   } catch { return null; }
