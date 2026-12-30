@@ -111,3 +111,29 @@ export function carrera(corredor, distancia, alContar) {
 }
 
 export const desplazamiento = () => (reducido.matches ? 'auto' : 'smooth');
+
+/** La tarjeta sale hacia un lado con la velocidad (px/ms) con que la solté. */
+export function lanzar(el, { dx = 0, dy = 0, vx = 0, lado }) {
+  const lejos = (window.innerWidth / 2 + el.offsetWidth) * lado, falta = Math.abs(lejos - dx);
+  const dura = Math.min(250, Math.max(130, falta / Math.max(Math.abs(vx), 1.6)));
+  const a = reducido.matches
+    ? el.animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' })
+    : el.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)` }, { transform: `translate(${lejos}px, ${dy * 1.4}px) rotate(${lado * 24}deg)` }], { duration: dura, easing: 'cubic-bezier(.3,.3,.7,1)', fill: 'forwards' });
+  a.onfinish = a.oncancel = () => el.remove();
+}
+
+export const regresar = (el, { dx, dy }) =>
+  reducido.matches ? null : el.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)` }, { transform: `translate(${-dx * 0.05}px, 0) rotate(${-dx / 300}deg)`, offset: 0.75 }, { transform: 'none' }], { duration: 230, easing: 'cubic-bezier(.2,.7,.3,1)' });
+
+export const aparecer = (el) => animar(el, { transform: ['translateY(14px)', 'none'], opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
+
+/** Mide, cambia y anima cada elemento desde donde estaba hasta donde quedó. */
+export function acomodar(elementos, cambio, desde = new Map()) {
+  const antes = new Map(elementos.map((el) => [el, desde.get(el) ?? el.getBoundingClientRect()]));
+  cambio();
+  if (reducido.matches) return;
+  for (const [el, a] of antes) {
+    const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (Math.abs(dx) + Math.abs(dy) > 1) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+}

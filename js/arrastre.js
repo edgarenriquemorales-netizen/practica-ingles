@@ -1,0 +1,43 @@
+// Arrastrar con el dedo o el ratón. Un toque corto sigue siendo un clic.
+
+/** alMover({ dx, dy }), alSoltar({ dx, dy, vx, x, y }), alCancelar(). Devuelve la función que lo apaga. */
+export function arrastrar(el, { puede = () => true, sujetar = false, alEmpezar, alMover, alSoltar, alCancelar }) {
+  const fin = new AbortController(), { signal } = fin;
+  let g = null;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button || g || !puede()) return;
+    // Si el elemento se está acomodando, el toque sigue siendo suyo aunque se mueva bajo el dedo
+    if (sujetar) el.setPointerCapture(e.pointerId);
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, movio: false, rastro: [[e.timeStamp, e.clientX]] };
+  }, { signal });
+  // Se escucha en la ventana: soltar fuera del elemento también termina el gesto
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== g?.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.movio) {
+      if (Math.hypot(dx, dy) < 7) return;
+      g.movio = true;
+      el.setPointerCapture(e.pointerId);
+      alEmpezar?.();
+    }
+    g.rastro.push([e.timeStamp, e.clientX]);
+    while (g.rastro.length > 2 && e.timeStamp - g.rastro[0][0] > 90) g.rastro.shift();
+    alMover({ dx, dy });
+  }, { signal });
+  const soltar = (e, cancelado) => {
+    if (e.pointerId !== g?.id) return;
+    const { movio, x, y, rastro } = g;
+    g = null;
+    if (!movio) return;
+    // El clic que sigue a un arrastre no cuenta
+    const tragar = (c) => { c.stopPropagation(); c.preventDefault(); };
+    el.addEventListener('click', tragar, { capture: true, once: true });
+    setTimeout(() => el.removeEventListener('click', tragar, true), 60);
+    if (cancelado) return alCancelar();
+    const [t0, x0] = rastro[0], dt = e.timeStamp - t0;
+    alSoltar({ dx: e.clientX - x, dy: e.clientY - y, vx: dt > 0 && dt < 250 ? (e.clientX - x0) / dt : 0, x: e.clientX, y: e.clientY });
+  };
+  window.addEventListener('pointerup', (e) => soltar(e, false), { signal });
+  window.addEventListener('pointercancel', (e) => soltar(e, true), { signal });
+  return () => fin.abort();
+}
