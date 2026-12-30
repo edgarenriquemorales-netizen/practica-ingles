@@ -1,32 +1,39 @@
 import { vistaBiblioteca } from './vista-biblioteca.js';
-import { vistaVideo } from './vista-video.js';
 import { cambiarVista } from './movimiento.js';
 import { seguirPantalla } from './pantalla.js';
 import { h } from './dom.js';
 
+// [ruta, profundidad, lugar en el menú, cómo abrirla]. Lo que no se usa siempre se baja al entrar.
+const RUTAS = [
+  [/^#\/video\/([\w-]{11})$/, 1, 0, async (id) => (await import('./vista-video.js')).vistaVideo(id)],
+  [/^#\/tarjetas$/, 0, 1, async () => (await import('./vista-tarjetas.js')).vistaTarjetas()],
+  [/^#\/tarjetas\/(\w+)$/, 1, 1, async (s) => (await import('./vista-grupo.js')).vistaGrupo(s)],
+  [/^#\/libro$/, 0, 2, async () => (await import('./vista-libros.js')).vistaLibros()],
+  [/^#\/libro\/([\w-]+)$/, 1, 2, async (id) => (await import('./vista-lector.js')).vistaLector(id)],
+  [/^/, 0, 0, () => vistaBiblioteca()],
+];
+
 const app = document.querySelector('#app');
-let vista = null, turno = 0, desplazado = 0;
+const desplazados = {};
+let vista = null, turno = 0;
+
+const buscar = (hash) => { for (const [re, hondo, lugar, abrir] of RUTAS) { const m = hash.match(re); if (m) return { hondo, lugar, abrir: () => abrir(m[1]), video: lugar === 0 && hondo ? m[1] : undefined }; } };
 
 async function preparar(ruta) {
-  try {
-    const m = ruta.match(/^#\/video\/([\w-]{11})$/);
-    return m ? await vistaVideo(m[1]) : await vistaBiblioteca();
-  } catch (e) {
+  try { return await ruta.abrir(); } catch (e) {
     console.error(e);
     return { el: h('div.vacia', {}, h('h1', {}, 'No se pudo cargar la página'), h('p', {}, 'Revisa tu conexión y vuelve a intentarlo.'), h('button.boton.principal', { onclick: () => location.reload() }, 'Reintentar')), destruir() {} };
   }
 }
 
 async function ir() {
-  const mio = ++turno;
-  const previa = vista;
-  const idAntes = previa?.id, id = location.hash.match(/^#\/video\/(.+)$/)?.[1];
-  const gesto = !!previa;
-  if (previa) previa.destruir(); // guarda el avance antes de leerlo para la pantalla siguiente
-  if (previa && !idAntes) desplazado = scrollY;
-  const nueva = await preparar(location.hash);
+  const mio = ++turno, hash = location.hash;
+  const previa = vista, ruta = buscar(hash), antes = previa?.ruta;
+  // guarda el avance antes de leerlo para la pantalla siguiente
+  if (previa) { if (!antes.hondo) desplazados[previa.hash] = scrollY; await previa.destruir(); }
+  const nueva = await preparar(ruta);
   if (mio !== turno) return nueva.destruir();
-  nueva.id = id;
+  Object.assign(nueva, { ruta, hash });
 
   const nombrar = (clave) => {
     const img = clave && app.querySelector(`.tarjeta[data-id="${CSS.escape(clave)}"] .miniatura`);
@@ -36,18 +43,18 @@ async function ir() {
   const cambio = () => {
     vista = nueva;
     app.replaceChildren(nueva.el);
-    document.documentElement.classList.toggle('en-video', !!id);
-    scrollTo(0, id ? 0 : desplazado);
-    if (!id) {
-      const img = nombrar(idAntes);
+    document.documentElement.classList.toggle('en-video', !!ruta.video);
+    scrollTo(0, ruta.hondo ? 0 : desplazados[hash] ?? 0);
+    if (antes?.video && !ruta.video) {
+      const img = nombrar(antes.video);
       img?.closest('.fila').scrollTo({ left: img.offsetLeft - 60 });
-      if (idAntes && matchMedia('(hover: hover)').matches) img?.closest('a').focus({ preventScroll: true });
+      if (matchMedia('(hover: hover)').matches) img?.closest('a').focus({ preventScroll: true });
     }
-    nueva.alMostrar?.({ gesto });
+    nueva.alMostrar?.({ gesto: !!previa });
   };
   if (!previa) return cambio();
-  if (id) nombrar(id);
-  await cambiarVista(cambio, id ? 'entra' : 'sale');
+  if (ruta.video) nombrar(ruta.video);
+  await cambiarVista(cambio, ruta.hondo > antes.hondo ? 'entra' : ruta.hondo < antes.hondo ? 'sale' : ruta.lugar >= antes.lugar ? 'derecha' : 'izquierda');
 }
 
 window.addEventListener('hashchange', ir);

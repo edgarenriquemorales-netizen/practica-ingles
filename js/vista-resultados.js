@@ -27,6 +27,7 @@ function palabras(lista, video, frases) {
       for (const x of lista) await guardar('pendientes', { ...ya.get(x.palabra), palabra: x.palabra, frase: frases[x.frase]?.texto ?? '', video: video.id, veces: x.veces + (ya.get(x.palabra)?.veces ?? 0), fecha: Date.now() });
       boton.remove();
       avisar(estado, `${plural(lista.length, 'palabra guardada', 'palabras guardadas')} para tus tarjetas`, 'acierto');
+      estado.after(h('a.boton', { href: '#/tarjetas' }, 'Ver mis tarjetas'));
     } catch { avisar(estado, 'No se pudieron guardar. Revisa que tu navegador tenga espacio libre.', 'error'); }
   } }, 'Mandar a las tarjetas');
   return h('section', {}, h('h3', {}, 'Palabras más falladas'),

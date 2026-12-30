@@ -1,6 +1,6 @@
 import { h } from './dom.js';
 import { cargarVideos, estadoDe, miniatura, duracion } from './datos.js';
-import { botonModo, rotulo, colorDeBarra, dibujo } from './apariencia.js';
+import { botonModo, rotulo, secciones, colorDeBarra, dibujo } from './apariencia.js';
 import { pedirVideo } from './dialogo-video.js';
 import { guardaDeVerdad } from './guardado.js';
 
@@ -34,6 +34,7 @@ export async function vistaBiblioteca() {
   const el = h('div.biblioteca', {},
     h('header.portada', {},
       h('div.portada-arriba', {}, rotulo('Dictado', 'h1'), botonModo()),
+      secciones('#/'),
       h('p', {}, ultimo ? 'Sigue donde te quedaste.' : 'Elige un video y escribe lo que oyes.'),
       h('div.portada-botones', {},
         ultimo && h('a.boton.principal', { href: `#/video/${ultimo.id}` }, `Seguir con ${ultimo.titulo || 'tu video'}`),

@@ -32,6 +32,12 @@ export function rotulo(texto, etiqueta = 'span') {
   return el;
 }
 
+/** Para ir de una sección a otra. */
+export function secciones(actual) {
+  return h('nav.secciones', { 'aria-label': 'Secciones' }, [['#/', 'Videos'], ['#/tarjetas', 'Tarjetas'], ['#/libro', 'Libro']]
+    .map(([href, texto]) => h('a', { href, 'aria-current': href === actual ? 'page' : null }, texto)));
+}
+
 export function colorDeBarra(elemento) {
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(elemento).backgroundColor;
 }
