@@ -1,5 +1,8 @@
 // Envuelve la IFrame Player API de YouTube: toca un tramo del video y se detiene.
 
+// Empieza un poco antes para no cortar la primera palabra: los tiempos de YouTube son aproximados
+const ANTES = 0.8;
+
 let api;
 function cargarApi() {
   return (api ??= new Promise((listo, mal) => {
@@ -59,7 +62,7 @@ export class Reproductor {
   }
 
   tocar(inicio, fin, velocidad = 1) {
-    this.tramo = { inicio, fin, velocidad };
+    this.tramo = { inicio: Math.max(0, inicio - ANTES), fin, velocidad };
     this.activo = true;
     if (this.listo) this.#arrancar();
   }
