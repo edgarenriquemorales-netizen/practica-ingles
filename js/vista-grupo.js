@@ -64,7 +64,7 @@ export async function vistaGrupo(seccion) {
     h('main.sesion-cuerpo', {}, h('div.sesion-titulo', {}, titulo, cuenta), cuerpo, estado));
 
   let juego = null, vivo = true, escribiendo = Promise.resolve();
-  const guardarGrupo = () => { const copia = structuredClone(grupo); return (escribiendo = escribiendo.then(() => guardar('grupos', copia)).catch(() => avisar(estado, 'No se pudo guardar tu avance. Revisa que tu navegador tenga espacio libre.', 'error'))); };
+  const guardarGrupo = () => { grupo.fecha = Date.now(); const copia = structuredClone(grupo); return (escribiendo = escribiendo.then(() => guardar('grupos', copia)).catch(() => avisar(estado, 'No se pudo guardar tu avance. Revisa que tu navegador tenga espacio libre.', 'error'))); };
   const quedan = () => grupo.palabras.filter((p) => !grupo.dominadas.includes(p.en));
   const colaPara = (fase) => revolver(quedan().filter((p) => fase !== 'completar' || (quedan().length > 1 && hueco(p.frase, p.en))).map((p) => p.en));
 

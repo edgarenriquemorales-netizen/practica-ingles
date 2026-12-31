@@ -1,4 +1,4 @@
-# Dictado
+# Práctica de inglés
 
 Página personal para practicar inglés (Oxford Test of English). Sin framework ni compilación.
 
@@ -7,6 +7,8 @@ Página personal para practicar inglés (Oxford Test of English). Sin framework 
 - Al tocar una palabra ya escrita se busca su significado en `palabras.json` y, si no está, en MyMemory (se le manda solo esa palabra). «Traducir» manda la frase completa.
 - Libro: el PDF se abre con pdf.js (en `vendor/pdfjs`, licencia Apache 2.0) y se queda en el navegador.
 - Tarjetas: cinco escalones por palabra, uno por día como máximo; la lógica está en `js/tarjetas.js`. Las palabras sin emoji buscan una foto libre en Wikimedia Commons y, si no hay, en Openverse; se les manda solo la palabra.
+- Hoy: la rutina de 15, 30 o 60 minutos, la racha y el examen de práctica; la lógica está en `js/rutina.js`. El tiempo se cuenta solo mientras practico.
+- Respaldo: `respaldo-ingles-FECHA.json` pasa todo de un navegador a otro. Trae transcripciones, así que Git lo ignora.
 - Pruebas: `npm test` (Node 20 o más nuevo)
 - Las transcripciones nunca van al repositorio: se quedan en el navegador o en `transcripciones/`, que Git ignora.
 

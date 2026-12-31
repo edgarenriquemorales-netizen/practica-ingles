@@ -1,23 +1,28 @@
-import { vistaBiblioteca } from './vista-biblioteca.js';
+import { vistaHoy } from './vista-hoy.js';
 import { cambiarVista } from './movimiento.js';
 import { seguirPantalla } from './pantalla.js';
 import { h } from './dom.js';
+import { empezar, parar, seguirTiempo } from './crono.js';
+import { avisoFlotante } from './flotante.js';
 
 // [ruta, profundidad, lugar en el menú, cómo abrirla]. Lo que no se usa siempre se baja al entrar.
 const RUTAS = [
-  [/^#\/video\/([\w-]{11})$/, 1, 0, async (id) => (await import('./vista-video.js')).vistaVideo(id)],
-  [/^#\/tarjetas$/, 0, 1, async () => (await import('./vista-tarjetas.js')).vistaTarjetas()],
-  [/^#\/tarjetas\/(\w+)$/, 1, 1, async (s) => (await import('./vista-grupo.js')).vistaGrupo(s)],
-  [/^#\/libro$/, 0, 2, async () => (await import('./vista-libros.js')).vistaLibros()],
-  [/^#\/libro\/([\w-]+)$/, 1, 2, async (id) => (await import('./vista-lector.js')).vistaLector(id)],
-  [/^/, 0, 0, () => vistaBiblioteca()],
+  [/^#\/video\/([\w-]{11})$/, 1, 1, async (id) => (await import('./vista-video.js')).vistaVideo(id)],
+  [/^#\/videos$/, 0, 1, async () => (await import('./vista-biblioteca.js')).vistaBiblioteca()],
+  [/^#\/tarjetas$/, 0, 2, async () => (await import('./vista-tarjetas.js')).vistaTarjetas()],
+  [/^#\/tarjetas\/(\w+)$/, 1, 2, async (s) => (await import('./vista-grupo.js')).vistaGrupo(s)],
+  [/^#\/libro$/, 0, 3, async () => (await import('./vista-libros.js')).vistaLibros()],
+  [/^#\/libro\/([\w-]+)$/, 1, 3, async (id) => (await import('./vista-lector.js')).vistaLector(id)],
+  [/^/, 0, 0, () => vistaHoy()],
 ];
+
+const PARTE = [null, 'video', 'tarjetas', 'lectura'];
 
 const app = document.querySelector('#app');
 const desplazados = {};
 let vista = null, turno = 0;
 
-const buscar = (hash) => { for (const [re, hondo, lugar, abrir] of RUTAS) { const m = hash.match(re); if (m) return { hondo, lugar, abrir: () => abrir(m[1]), video: lugar === 0 && hondo ? m[1] : undefined }; } };
+const buscar = (hash) => { for (const [re, hondo, lugar, abrir] of RUTAS) { const m = hash.match(re); if (m) return { hondo, lugar, abrir: () => abrir(m[1]), video: lugar === 1 && hondo ? m[1] : undefined, parte: hondo ? PARTE[lugar] : null }; } };
 
 async function preparar(ruta) {
   try { return await ruta.abrir(); } catch (e) {
@@ -30,7 +35,7 @@ async function ir() {
   const mio = ++turno, hash = location.hash;
   const previa = vista, ruta = buscar(hash), antes = previa?.ruta;
   // guarda el avance antes de leerlo para la pantalla siguiente
-  if (previa) { if (!antes.hondo) desplazados[previa.hash] = scrollY; await previa.destruir(); }
+  if (previa) { if (!antes.hondo) desplazados[previa.hash] = scrollY; await previa.destruir(); await parar(); }
   const nueva = await preparar(ruta);
   if (mio !== turno) return nueva.destruir();
   Object.assign(nueva, { ruta, hash });
@@ -42,6 +47,7 @@ async function ir() {
   };
   const cambio = () => {
     vista = nueva;
+    empezar(ruta.parte);
     app.replaceChildren(nueva.el);
     document.documentElement.classList.toggle('en-video', !!ruta.video);
     scrollTo(0, ruta.hondo ? 0 : desplazados[hash] ?? 0);
@@ -59,4 +65,6 @@ async function ir() {
 
 window.addEventListener('hashchange', ir);
 seguirPantalla();
+const LISTO = { tarjetas: 'Cumpliste tus minutos de tarjetas.', video: 'Cumpliste tus minutos de video.', lectura: 'Cumpliste tus minutos de lectura.' };
+seguirTiempo(({ dia, parte }) => avisoFlotante(dia ? 'Completaste tu día. Puedes seguir o parar aquí.' : LISTO[parte]));
 ir();

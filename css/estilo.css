@@ -293,6 +293,57 @@ dialog .estado { padding: 0; min-height: 0; }
 .secciones a { min-height: 44px; padding: 0 14px; display: grid; place-items: center; font-weight: 650; text-decoration: none; border-radius: 9px; }
 .secciones a[aria-current] { background: var(--texto); color: var(--fondo); }
 
+/* Hoy: racha, rutina, pendientes y respaldo */
+.racha-fila { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; margin-top: 18px; }
+.racha { display: flex; align-items: center; gap: 12px; line-height: 1.25; }
+.portada .racha .rotulo { --c: 54px; gap: 5px; }
+.racha > span > b { display: block; font-size: 20px; font-weight: 650; }
+.racha small { font-size: 16px; color: var(--texto-2); }
+.semana { --c: 34px; list-style: none; padding: 0; display: flex; gap: 6px; }
+.semana li { position: relative; }
+.semana .es-hoy .casilla:not(.bien) { --c-borde: var(--texto); }
+.semana .es-hoy { padding-bottom: 5px; border-bottom: 3px solid var(--texto); }
+.rutina-cabeza { display: grid; gap: 10px; }
+.modos { grid-column: auto; position: relative; width: 100%; max-width: 420px; grid-template-columns: repeat(3, 1fr); }
+.modos span { border-color: var(--texto); }
+.modos label:not(:last-of-type) span { border-right: 0; }
+.modos input:checked + span { background: var(--texto); color: var(--fondo); }
+.modos input:focus-visible + span { outline-color: var(--principal); }
+.cuenta-dia { font-weight: 600; }
+.hoy .estado { padding: 0; min-height: 0; }
+.hoy .estado:empty { display: none; }
+.partes { list-style: none; padding: 0; display: grid; gap: 12px; }
+/* Sobre los colores de tema los botones son iguales en los dos modos */
+.parte { --principal: #54001A; --sobre-principal: var(--crema); --superficie: var(--crema); --texto: #3D393A; position: relative; background: var(--tema); color: var(--tinta); border-radius: 16px; padding: 16px; display: grid; gap: 8px; grid-template-rows: auto auto 1fr auto; }
+.parte .barrita { width: 100%; margin: 0; }
+.parte-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.parte h3 { font: 400 22px/1.2 var(--letra-casilla); }
+.parte-minutos { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; }
+.parte p { line-height: 1.35; overflow-wrap: anywhere; }
+.parte .boton:not(.principal) { color: var(--texto); }
+.parte :focus-visible { outline-color: var(--tinta); }
+.parte-botones { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.atrasado { list-style: none; padding: 0; display: grid; }
+.atrasado li { border-top: 1.5px solid color-mix(in srgb, var(--texto-2) 30%, var(--fondo)); }
+.atrasado a { min-height: 52px; padding: 8px 0; display: flex; justify-content: space-between; align-items: center; gap: 14px; text-decoration: none; line-height: 1.3; }
+.atrasado a > span { min-width: 0; overflow-wrap: anywhere; }
+.atrasado b { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 4px; color: var(--principal); font-weight: 650; }
+.examen, .respaldo { display: grid; gap: 10px; }
+.examen.toca { border: 2.5px solid var(--texto); border-bottom-width: 7px; border-radius: 18px; background: var(--superficie); padding: 16px 18px 18px; }
+.examen.toca h2 { margin: 0; }
+.casillero { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.casillero input { width: 22px; height: 22px; accent-color: var(--principal); }
+.acciones-dialogo { flex-wrap: wrap; }
+dialog .estado.aviso { padding: 10px 14px; }
+.flotante { position: fixed; z-index: 9; top: calc(var(--arriba, 0px) + max(10px, env(safe-area-inset-top))); left: 50%; translate: -50%; width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; background: var(--acierto); color: var(--sobre-acierto); font-weight: 650; line-height: 1.25; pointer-events: none; }
+@media (max-width: 359px) { .secciones a { padding: 0 9px; } }
+@media (min-width: 760px) {
+  .partes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .rutina-cabeza { grid-template-columns: 1fr minmax(0, 420px); align-items: end; }
+  .portada .racha .rotulo { --c: 64px; }
+  .semana { --c: 40px; gap: 8px; }
+}
+
 /* Tarjetas: mis palabras y niveles */
 .mazos { padding: 4px var(--margen) 40px; display: grid; gap: 14px; }
 .mazos h2 { font: 400 26px/1.2 var(--letra-casilla); margin-top: 14px; }
@@ -301,6 +352,7 @@ dialog .estado { padding: 0; min-height: 0; }
 .mazo h3 { font: 400 22px/1.2 var(--letra-casilla); }
 .mazo .barrita, .nivel .barrita { width: 100%; margin: 0; }
 .mazo .boton:not(.principal) { color: var(--texto); }
+.mazo > .boton.principal { background: #54001A; border-color: #54001A; color: var(--crema); }
 .mis-palabras { width: 100%; }
 .mis-palabras summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
 .mis-palabras summary::-webkit-details-marker { display: none; }
@@ -375,7 +427,7 @@ dialog .estado { padding: 0; min-height: 0; }
 .botones-tarjeta .boton { padding: 0 6px; min-height: 50px; }
 @media (max-width: 899px) { .botones-tarjeta kbd { display: none; } }
 @media (max-width: 359px) { .botones-tarjeta .boton { gap: 4px; padding: 0 2px; font-size: 16px; } }
-@media (min-width: 600px) and (min-height: 521px) { .deslizar { grid-template-rows: minmax(0, 460px) auto auto; align-content: start; } }
+@media (min-width: 600px) and (min-height: 521px) { .deslizar { grid-template-rows: minmax(0, min(460px, calc(100dvh - 416px))) auto auto; align-content: start; } }
 /* Celular acostado: la tarjeta y sus botones, lado a lado */
 @media (max-height: 520px) and (min-width: 560px) {
   .sesion .barra { min-height: 48px; }
@@ -428,7 +480,7 @@ dialog .estado { padding: 0; min-height: 0; }
 .cambios .puntos { grid-area: puntos; justify-self: end; } .cambios .cambio { grid-area: cambio; justify-self: end; font-size: 15px; font-weight: 600; }
 
 /* Libro */
-.archivo { position: absolute; width: 1px; height: 1px; min-height: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
+.archivo { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-height: 0 !important; padding: 0 !important; opacity: 0; pointer-events: none; }
 .libros { list-style: none; padding: 0; display: grid; gap: 10px; }
 .libro { display: flex; align-items: center; gap: 6px; background: var(--superficie); border: 1.5px solid var(--borde); border-radius: 14px; padding-right: 8px; }
 .libro a { flex: 1; min-width: 0; padding: 14px 16px; display: grid; gap: 4px; text-decoration: none; }

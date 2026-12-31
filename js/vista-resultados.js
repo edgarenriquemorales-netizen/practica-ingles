@@ -62,7 +62,7 @@ export function vistaResultados({ video, frases, avance, repetir }) {
     h('section', {}, h('h3', {}, `Vas a paso de ${v.animal.nombre.toLowerCase()}`), h('p', {}, `${plural(Math.round(v.porFrase), 'segundo', 'segundos')} por frase, contando las repeticiones`), pista),
     palabras(masFalladas(fichas), video, frases),
     preguntas(video.preguntas),
-    h('div.acciones-panel', {}, h('button.boton.principal', { type: 'button', onclick: repetir }, 'Hacerlo otra vez'), h('a.boton', { href: '#/' }, 'Volver a los videos')));
+    h('div.acciones-panel', {}, h('button.boton.principal', { type: 'button', onclick: repetir }, 'Hacerlo otra vez'), h('a.boton', { href: '#/videos' }, 'Volver a los videos')));
   return { el, empezar({ celebrar }) {
     carrera(corredor, Math.max(0, pista.clientWidth * v.avance - corredor.offsetWidth), (k) => poner(Math.round(pct * k)));
     if (celebrar) caenHojas();

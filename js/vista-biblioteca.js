@@ -33,8 +33,8 @@ export async function vistaBiblioteca() {
 
   const el = h('div.biblioteca', {},
     h('header.portada', {},
-      h('div.portada-arriba', {}, rotulo('Dictado', 'h1'), botonModo()),
-      secciones('#/'),
+      h('div.portada-arriba', {}, rotulo('Videos', 'h1'), botonModo()),
+      secciones('#/videos'),
       h('p', {}, ultimo ? 'Sigue donde te quedaste.' : 'Elige un video y escribe lo que oyes.'),
       h('div.portada-botones', {},
         ultimo && h('a.boton.principal', { href: `#/video/${ultimo.id}` }, `Seguir con ${ultimo.titulo || 'tu video'}`),

@@ -34,7 +34,7 @@ export function rotulo(texto, etiqueta = 'span') {
 
 /** Para ir de una sección a otra. */
 export function secciones(actual) {
-  return h('nav.secciones', { 'aria-label': 'Secciones' }, [['#/', 'Videos'], ['#/tarjetas', 'Tarjetas'], ['#/libro', 'Libro']]
+  return h('nav.secciones', { 'aria-label': 'Secciones' }, [['#/', 'Hoy'], ['#/videos', 'Videos'], ['#/tarjetas', 'Tarjetas'], ['#/libro', 'Libro']]
     .map(([href, texto]) => h('a', { href, 'aria-current': href === actual ? 'page' : null }, texto)));
 }
 

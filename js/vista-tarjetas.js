@@ -7,7 +7,7 @@ import { guardar, leer, quitar, todos } from './guardado.js';
 
 const VACIAS = {
   libro: ['Aún no guardas palabras de un libro.', '#/libro', 'Abrir mi libro'],
-  videos: ['Aún no mandas palabras desde los videos.', '#/', 'Ver los videos'],
+  videos: ['Aún no mandas palabras desde los videos.', '#/videos', 'Ver los videos'],
 };
 
 const barra = (listas, total) => h('span.barrita', { 'aria-hidden': 'true' }, h('i', { style: `transform:scaleX(${total ? listas / total : 0})` }));

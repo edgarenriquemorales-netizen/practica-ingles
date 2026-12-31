@@ -14,7 +14,7 @@ import { cambiarVista } from './movimiento.js';
 export async function vistaVideo(id) {
   const { temas, videos } = await cargarVideos();
   const video = videos.find((v) => v.id === id);
-  if (!video) return { el: h('div.vacia', {}, h('h1', {}, 'No encontré ese video'), h('p', {}, 'Quizá lo cambiaste o lo quitaste.'), h('a.boton.principal', { href: '#/' }, 'Ver mis videos')), destruir() {} };
+  if (!video) return { el: h('div.vacia', {}, h('h1', {}, 'No encontré ese video'), h('p', {}, 'Quizá lo cambiaste o lo quitaste.'), h('a.boton.principal', { href: '#/videos' }, 'Ver mis videos')), destruir() {} };
 
   let frases = (await leer('frases', id))?.frases ?? null;
   const avances = { todas: await leer('avances', claveAvance(id, 'todas')), algunas: await leer('avances', claveAvance(id, 'algunas')) };
@@ -36,7 +36,7 @@ export async function vistaVideo(id) {
   const menu = h('details.menu', {}, h('summary.boton-banda', {}, 'Opciones'), lista);
   const hoja = h('main.hoja');
   const el = h('div.app', { 'data-tema': video.tema },
-    h('header.barra', {}, h('a.boton-banda', { href: '#/', icono: 'atras' }, 'Videos'), h('div.barra-derecha', {}, menu, botonModo())),
+    h('header.barra', {}, h('a.boton-banda', { href: '#/videos', icono: 'atras' }, 'Videos'), h('div.barra-derecha', {}, menu, botonModo())),
     h('section.escenario', { 'aria-label': 'Video' }, h('div.franjas'), dibujo('sol'), marco,
       h('div.ficha', {}, titulo, cuenta, modos), h('div.avance', { 'aria-hidden': 'true' }, barra)),
     hoja);
@@ -68,7 +68,7 @@ export async function vistaVideo(id) {
     if (!confirm(pregunta)) return;
     hija = null;
     await borrarVideo(id);
-    location.hash = '#/';
+    location.hash = '#/videos';
   }
 
   function cerrarHija() {
