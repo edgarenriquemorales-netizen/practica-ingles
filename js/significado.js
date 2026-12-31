@@ -1,5 +1,6 @@
 // La tarjetita que dice qué significa una palabra. Aparece sobre los botones y no cierra el teclado.
 import { h } from './dom.js';
+import { masTraducciones } from './contexto.js';
 import { traducir, traducirFrase, otrasTraducciones, limpiar, diccionario } from './traduccion.js';
 
 /** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conContexto(palabra, frase, lugar) da el significado dentro de la frase. alCambiar(alto) avisa cuando aparece, cambia de tamaño o se cierra. conFrase (el libro) agrega otras traducciones y el botón para traducir la frase. */
@@ -60,8 +61,10 @@ export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false
     boton.disabled = !!ya;
     extra.replaceChildren(...(!es ? [h('a', { href: diccionario(p), target: '_blank', rel: 'noopener' }, 'Diccionario')] : conFrase ? [h('button', { type: 'button', 'aria-label': 'Traducir la frase', onclick: () => abrirFrase(frase) }, 'Frase')] : []), boton);
     if (conContexto && es) {
-      const nota = !enFrase ? 'Es su significado general; no pude ver el de esta frase.' : general && !general.split(' / ').includes(es) ? `En general: ${general}` : '';
-      if (nota) texto.append(h('small.otras', {}, nota));
+      if (!enFrase) texto.append(h('small.otras', {}, 'Es su significado literal; no pude ver el de esta frase.'));
+      const { literal, otra } = await masTraducciones(p, { es, general, enFrase });
+      if (mio !== turno) return;
+      if (literal || otra) texto.append(h('small.otras.varias', {}, literal && h('span', {}, `Literal: ${literal}`), otra && h('span', {}, `Otra: ${otra}`)));
     }
     if (!conFrase || !es) return;
     const otras = await otrasTraducciones(p, es);

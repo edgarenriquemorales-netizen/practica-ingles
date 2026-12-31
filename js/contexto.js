@@ -1,6 +1,6 @@
 // Qué significa una palabra dentro de su frase, y la traducción de todas las frases de un video.
 import { separar } from './dictado.js';
-import { limpiar, traducir, traducirFrase, conocida, pedirMarcada } from './traduccion.js';
+import { limpiar, traducir, traducirFrase, conocida, pedirMarcada, otrasTraducciones } from './traduccion.js';
 
 const simple = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const enPalabras = (t) => t.match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu) ?? [];
@@ -47,6 +47,26 @@ export async function enContexto(palabra, frase, i) {
   const es = buscarEnFrase(general, fraseEs) ?? (marcada && await pedirMarcada(marcada));
   if (es) return { es, general, enFrase: true };
   return { es: general ?? await traducir(p), general, enFrase: false };
+}
+
+/** «lleva» y «llevar», o «frío» y «fría», no cuentan como dos traducciones. */
+function casiIgual(a, b) {
+  const [x, y] = [simple(a), simple(b)].sort((m, n) => m.length - n.length);
+  if (x === y) return true;
+  return x.length > 3 && y.length - x.length <= 3 && y.startsWith(x.slice(0, Math.max(3, x.length - 2)));
+}
+/** La primera opción distinta de las que ya se ven, o null. */
+export function elegirOtra(es, opciones) {
+  const vistas = es.split(' / ');
+  return opciones.find((o) => o && !vistas.some((v) => casiIgual(v, o))) ?? null;
+}
+/** { literal, otra }: lo que significa la palabra sola y una alternativa distinta de las dos anteriores. */
+export async function masTraducciones(p, { es, general, enFrase }) {
+  const sabidas = (general ?? await traducir(p))?.split(' / ') ?? [];
+  const literal = enFrase ? sabidas[0] ?? null : null; // sin contexto, la literal ya es la que se ve
+  const vistas = [es, literal].filter(Boolean).join(' / ');
+  const otra = elegirOtra(vistas, sabidas) ?? (!enFrase && es.includes(' / ') ? null : elegirOtra(vistas, await otrasTraducciones(p, sabidas[0] ?? es)));
+  return { literal, otra };
 }
 
 /** Traduce las frases que falten, de una en una. Se detiene si el traductor deja de responder. */

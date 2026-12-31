@@ -25,7 +25,7 @@ export function leerOtras(r, palabra, principal = '') {
     // Solo lo que traduce exactamente esa palabra; lo demás son frases parecidas
     .filter((m) => limpiar(m.segment ?? '') === palabra && Number(m.match) >= 0.98)
     .sort((a, b) => Number(b.quality) - Number(a.quality))
-    .map((m) => comoPalabra(m.translation ?? ''))
+    .map((m) => comoPalabra((m.translation ?? '').replace(/\s*\([^)]*\)/g, ''))) // «reloj (de pulsera)»
     .filter((t) => /^[\p{L}' -]+$/u.test(t) && t.split(' ').length <= 4 && !vistas.has(t) && vistas.add(t))
     .slice(0, MAX_OTRAS);
 }

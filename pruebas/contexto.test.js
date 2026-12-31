@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarEnFrase, marcar } from '../js/contexto.js';
+import { buscarEnFrase, marcar, elegirOtra } from '../js/contexto.js';
 import { leerMarcada } from '../js/traduccion.js';
 
 test('encuentra en la frase traducida el significado que ya conozco', () => {
@@ -25,4 +25,11 @@ test('lee la palabra marcada de la respuesta', () => {
   assert.equal(r('Se fue pronto.'), null);
   assert.equal(r('<b>Se fue de la oficina pronto</b>'), null);
   assert.equal(r('x', 429), null);
+});
+test('la segunda traducción es otra palabra, no la misma con otra terminación', () => {
+  assert.equal(elegirOtra('fue de', ['izquierda']), 'izquierda');
+  assert.equal(elegirOtra('lleva', ['llevar', 'tomar']), 'tomar');
+  assert.equal(elegirOtra('frío', ['fría', 'resfriado']), 'resfriado');
+  assert.equal(elegirOtra('soporto', ['soportar', 'pararse']), 'pararse');
+  assert.equal(elegirOtra('oficina', ['oficina']), null);
 });

@@ -30,7 +30,7 @@ test('otras traducciones: solo de la misma palabra, sin repetir ni basura', () =
   const m = (segment, translation, quality = 74, match = 1) => ({ segment, translation, quality, match });
   const r = { responseStatus: 200, responseData: { translatedText: 'Luz' }, matches: [
     m('light', 'Luz.'), m('light', 'Ligero', 70), m('Light', 'claro', 80), m('light', 'ligero'), m('light bulb', 'foco', 90, 0.8),
-    m('light', '<b>luz</b>'), m('light', 'una luz que se ve de lejos'), m('light', 'light'), m('light', 'encender', 60), m('light', 'leve', 50)] };
+    m('light', '<b>luz</b>'), m('light', 'una luz que se ve de lejos'), m('light', 'light'), m('light', 'encender (algo)', 60), m('light', 'leve', 50)] };
   assert.deepEqual(leerOtras(r, 'light', 'luz'), ['claro', 'ligero', 'encender']);
   assert.deepEqual(leerOtras({ responseStatus: 429 }, 'light', 'luz'), []);
   assert.deepEqual(leerOtras({ responseStatus: 200 }, 'light', 'luz'), []);
