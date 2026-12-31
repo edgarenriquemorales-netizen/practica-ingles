@@ -7,9 +7,11 @@
 //   progreso:   { palabra, escalon, subio, visto, fallos, ultimaMal }, igual para todas las secciones
 //   grupos:     el grupo de tarjetas que dejé a medias en cada sección
 //   imagenes:   { palabra, url, autor, licencia, enlace, sitio }: fotos libres ya buscadas
+//   dias:       { dia, tarjetas, video, lectura (segundos), marcadas, hecho }
+//   ajustes:    { clave, valor }: modo de la rutina, último examen y último respaldo
 //   libros:     { id, nombre, archivo, paginas, pagina, parrafo, fecha }
 
-const TIENDAS = { frases: 'video', avances: 'clave', videos: 'id', pendientes: 'palabra', vocablos: 'palabra', progreso: 'palabra', grupos: 'seccion', imagenes: 'palabra', libros: 'id' };
+export const TIENDAS = { frases: 'video', avances: 'clave', videos: 'id', pendientes: 'palabra', vocablos: 'palabra', progreso: 'palabra', grupos: 'seccion', imagenes: 'palabra', libros: 'id', dias: 'dia', ajustes: 'clave' };
 let base;
 const memoria = Object.fromEntries(Object.keys(TIENDAS).map((t) => [t, new Map()]));
 export let guardaDeVerdad = true;
@@ -65,4 +67,24 @@ export async function quitar(tienda, clave) {
   await abrir();
   if (guardaDeVerdad) await pedir(tienda, 'readwrite', (s) => s.delete(clave));
   else memoria[tienda].delete(clave);
+}
+/** Mete un respaldo de una sola vez: o entra todo, o no cambia nada. */
+export async function restaurar(datos, vaciar) {
+  const db = await abrir();
+  if (!db) {
+    for (const [t, clave] of Object.entries(TIENDAS)) { if (vaciar) memoria[t].clear(); for (const x of datos[t] ?? []) memoria[t].set(x[clave], x); }
+    return;
+  }
+  await new Promise((listo, mal) => {
+    const tx = db.transaction(Object.keys(TIENDAS), 'readwrite');
+    tx.oncomplete = listo;
+    tx.onerror = tx.onabort = () => mal(tx.error);
+    try {
+      for (const t of Object.keys(TIENDAS)) {
+        const s = tx.objectStore(t);
+        if (vaciar) s.clear();
+        for (const x of datos[t] ?? []) s.put(x);
+      }
+    } catch (e) { tx.abort(); mal(e); }
+  });
 }
