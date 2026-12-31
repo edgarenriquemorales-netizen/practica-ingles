@@ -3,6 +3,7 @@ import { VistaFrase } from './casillas.js';
 import { conectarEntrada } from './entrada.js';
 import { caer, onda, sacudir, voltear, cambiarFrase, desplazamiento } from './movimiento.js';
 import { crearSignificado } from './significado.js';
+import { enContexto } from './contexto.js';
 import { leer, guardar as guardarDato } from './guardado.js';
 import { h, avisar, plural } from './dom.js';
 
@@ -24,6 +25,7 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
   const significado = crearSignificado({
     // Si la tarjeta tapa la frase, queda espacio para deslizarla y verla completa
     alCambiar: (alto) => { zona.style.paddingBottom = alto ? `${Math.max(10, zona.getBoundingClientRect().bottom - significado.el.getBoundingClientRect().top + 8)}px` : ''; },
+    conContexto: enContexto,
     ya: (p) => leer('pendientes', p),
     guardarla: (x) => guardarDato('pendientes', { ...x, video, veces: 1, fecha: Date.now() }),
   });
@@ -204,7 +206,7 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
 
   const enfocar = () => campo.focus({ preventScroll: true });
   // Tocar una palabra ya escrita muestra su significado, sin mover el foco ni cerrar el teclado
-  const mostrar = (el) => { const p = d.palabras[el.dataset.palabra]; significado.abrir(p.texto, frases[avance.n].texto); };
+  const mostrar = (el) => { const i = Number(el.dataset.palabra); significado.abrir(d.palabras[i].texto, frases[avance.n].texto, i); };
   zona.addEventListener('mousedown', (e) => { if (e.target.closest('[data-palabra]')) e.preventDefault(); });
   zona.addEventListener('keydown', (e) => {
     const el = e.target.closest('[data-palabra]');

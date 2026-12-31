@@ -9,6 +9,9 @@ import { vistaResultados } from './vista-resultados.js';
 import { porcentaje } from './resultados.js';
 import { pedirVideo } from './dialogo-video.js';
 import { pedirCorreo } from './dialogo-correo.js';
+import { traducirVideo } from './contexto.js';
+import { correo } from './traduccion.js';
+import { avisoFlotante } from './flotante.js';
 import { cambiarVista } from './movimiento.js';
 
 export async function vistaVideo(id) {
@@ -86,6 +89,16 @@ export async function vistaVideo(id) {
   }
   const tocar = (f, velocidad = 1) => { usado = true; reproductor?.tocar(f.inicio, f.fin, velocidad); };
 
+  /** Traduce todas las frases mientras practico. Si se acaba el límite, sigue la próxima vez que abra el video. */
+  let ronda = 0;
+  async function traducirTodo({ avisar: cuenta = false } = {}) {
+    const mia = ++ronda;
+    const { hechas, total } = await traducirVideo(frases, () => mia === ronda);
+    if (!cuenta || mia !== ronda) return;
+    if (hechas === total) avisoFlotante(`Traduje las ${total} frases del video.`);
+    else avisoFlotante(`Traduje ${hechas} de ${total} frases. Sigo otro día${correo() ? '' : ', o pon tu correo en Opciones > Límite del traductor'}.`, 'aviso');
+  }
+
   function pegar() {
     cerrarHija();
     mostrar('pegar', vistaPegar(video, { duracion: () => duracionReal || video.duracion, cancelar: frases && (() => continuar()), alLeer: (f, avisos) => revisar(f, avisos) }));
@@ -95,6 +108,7 @@ export async function vistaVideo(id) {
       if (!(await guardarFrases(f))) return;
       for (const m of ['todas', 'algunas']) { avances[m] = null; await quitar('avances', claveAvance(id, m)); }
       practicar({ sonido: true });
+      traducirTodo({ avisar: true });
     } }));
   }
   function ajustar() {
@@ -192,6 +206,7 @@ export async function vistaVideo(id) {
   }
 
   continuar();
+  if (frases) traducirTodo();
   return {
     el,
     alMostrar({ gesto }) {
@@ -202,6 +217,7 @@ export async function vistaVideo(id) {
       if (!usado && hija?.decir && !gesto) hija.decir('Pulsa Repetir para oír la frase.');
     },
     destruir() {
+      ronda++;
       cerrarHija();
       reproductor?.destruir();
       document.removeEventListener('pointerdown', cerrarMenu);

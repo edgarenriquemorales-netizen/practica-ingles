@@ -1,0 +1,60 @@
+// Qué significa una palabra dentro de su frase, y la traducción de todas las frases de un video.
+import { separar } from './dictado.js';
+import { limpiar, traducir, traducirFrase, conocida, pedirMarcada } from './traduccion.js';
+
+const simple = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const enPalabras = (t) => t.match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu) ?? [];
+
+/** «tomar» y «toma» son la misma: comparten casi todo el principio. */
+function parecido(conTilde, otra) {
+  if (conTilde.toLowerCase() === otra.toLowerCase()) return 1;
+  const a = simple(conTilde), b = simple(otra);
+  if (a === b) return a.length < 4 ? 0 : 0.99; // «él» y «el» no son la misma
+  let n = 0;
+  while (n < a.length && a[n] === b[n]) n++;
+  return n >= 4 && n / Math.max(a.length, b.length) >= 0.6 ? n / Math.max(a.length, b.length) : 0;
+}
+
+/** Busca en la frase traducida el significado que ya conozco: con «asiento» y «¿Está ocupado este asiento?», «asiento». */
+export function buscarEnFrase(significado, fraseEs) {
+  if (!significado || !fraseEs) return null;
+  const frase = enPalabras(fraseEs);
+  let mejor = null, puntos = 0;
+  for (const opcion of significado.split(/[/,;]/).map((x) => enPalabras(x)).filter((x) => x.length)) {
+    for (let i = 0; i + opcion.length <= frase.length; i++) {
+      const p = opcion.map((x, k) => parecido(x, frase[i + k]));
+      const suma = Math.min(...p);
+      if (suma > puntos) [mejor, puntos] = [frase.slice(i, i + opcion.length).join(' ').toLowerCase(), suma];
+    }
+  }
+  return mejor;
+}
+
+/** Marca la palabra número i: «He <b>left</b> the office.» */
+export function marcar(frase, i) {
+  const trozos = separar(frase).map((p) => p.texto);
+  if (!trozos[i]) return null;
+  trozos[i] = trozos[i].replace(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u, '$1<b>$2</b>$3');
+  return trozos.join(' ');
+}
+
+/** { es, general, enFrase }. enFrase: es el significado que tiene aquí, no el del diccionario. */
+export async function enContexto(palabra, frase, i) {
+  const p = limpiar(palabra);
+  const [general, fraseEs] = await Promise.all([conocida(p), traducirFrase(frase)]);
+  // Primero sin gastar consultas; si no se encuentra, se pregunta por la palabra marcada en su frase
+  const marcada = marcar(frase, i);
+  const es = buscarEnFrase(general, fraseEs) ?? (marcada && await pedirMarcada(marcada));
+  if (es) return { es, general, enFrase: true };
+  return { es: general ?? await traducir(p), general, enFrase: false };
+}
+
+/** Traduce las frases que falten, de una en una. Se detiene si el traductor deja de responder. */
+export async function traducirVideo(frases, sigue) {
+  let hechas = 0, fallas = 0;
+  for (const f of frases) {
+    if (!sigue()) break;
+    if (await traducirFrase(f.texto)) { hechas++; fallas = 0; } else if (++fallas > 1) break;
+  }
+  return { hechas, total: frases.length };
+}

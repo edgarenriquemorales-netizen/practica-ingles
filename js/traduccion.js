@@ -6,7 +6,7 @@ const CLAVE = 'traducciones';
 export const limpiar = (t) => palabraLimpia(t.replace(/[’‘]/g, "'"));
 export const diccionario = (p) => `https://dictionary.cambridge.org/dictionary/english-spanish/${encodeURIComponent(p)}`;
 
-const sinCodigos = (t) => t.replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const sinCodigos = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const comoPalabra = (t) => sinCodigos(t).trim().replace(/^[¡¿]+|[.,;:!?]+$/g, '').toLowerCase();
 
 /** Lo útil de la respuesta de MyMemory, o null si no sirve. */
@@ -28,6 +28,13 @@ export function leerOtras(r, palabra, principal = '') {
     .map((m) => comoPalabra(m.translation ?? ''))
     .filter((t) => /^[\p{L}' -]+$/u.test(t) && t.split(' ').length <= 4 && !vistas.has(t) && vistas.add(t))
     .slice(0, MAX_OTRAS);
+}
+
+/** Lo que quedó marcado en «Se <b>fue de</b> la oficina.»: «fue de». null si la marca se perdió o abarca demasiado. */
+export function leerMarcada(r) {
+  const t = leerRespuesta(r, { frase: true })?.match(/<b>(.*?)<\/b>/i)?.[1];
+  const es = t && comoPalabra(t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '));
+  return es && /[\p{L}\p{N}]/u.test(es) && es.split(' ').length <= 4 ? es : null;
 }
 
 const CORREO = 'correo-traductor';
@@ -54,21 +61,25 @@ async function consultar(texto) {
   return correo() && Number(r?.responseStatus) === 403 ? pedirla('') : r; // no aceptó el correo
 }
 
-async function pedir(texto, clave, opciones) {
+const enCamino = new Map(); // si dos partes piden lo mismo a la vez, se consulta una sola vez
+function pedir(texto, clave, leer, extra) {
   const antes = guardadas()[clave];
-  if (antes) return antes;
-  try {
-    const r = await consultar(texto), es = leerRespuesta(r, opciones);
-    if (es) recordar({ [clave]: es, ...(!opciones?.frase && { [`otras:${clave}`]: leerOtras(r, clave, es) }) });
+  if (antes) return Promise.resolve(antes);
+  if (!enCamino.has(clave)) enCamino.set(clave, consultar(texto).then((r) => {
+    const es = leer(r);
+    if (es) recordar({ [clave]: es, ...extra?.(r, es) });
     return es;
-  } catch { return null; }
+  }).catch(() => null).finally(() => enCamino.delete(clave)));
+  return enCamino.get(clave);
 }
 
 /** Devuelven la traducción, o null si no se pudo. */
 export async function traducir(palabra) {
   const p = limpiar(palabra);
-  return (await miLista()).get(p) ?? pedir(p, p);
+  return (await miLista()).get(p) ?? pedir(p, p, leerRespuesta, (r, es) => ({ [`otras:${p}`]: leerOtras(r, p, es) }));
 }
+/** El significado general si ya lo sé, sin consultar. */
+export const conocida = async (p) => (await miLista()).get(p) ?? guardadas()[p] ?? null;
 /** Otras traducciones de una palabra; [] si no hay o no se pudo. Solo consulta si aún no se conocen. */
 export async function otrasTraducciones(palabra, principal) {
   const p = limpiar(palabra), clave = `otras:${p}`;
@@ -83,4 +94,6 @@ export async function otrasTraducciones(palabra, principal) {
     return otras;
   } catch { return []; }
 }
-export const traducirFrase = (frase) => pedir(frase, `frase:${frase}`, { frase: true });
+export const traducirFrase = (frase) => pedir(frase, `frase:${frase}`, (r) => leerRespuesta(r, { frase: true }));
+/** La palabra va marcada con <b> dentro de su frase; la respuesta trae marcada su traducción. */
+export const pedirMarcada = (marcada) => pedir(marcada, `marcada:${marcada}`, leerMarcada);

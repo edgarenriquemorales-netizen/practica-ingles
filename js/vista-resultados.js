@@ -4,6 +4,8 @@ import { crearCasilla, crearSigno } from './casillas.js';
 import { ANIMALES, velocidad, porcentaje, masFalladas } from './resultados.js';
 import { carrera, caenHojas } from './movimiento.js';
 import { guardar, todos } from './guardado.js';
+import { buscarEnFrase } from './contexto.js';
+import { conocida, traducirFrase } from './traduccion.js';
 import { dibujo } from './apariencia.js';
 
 function cifra(pct) {
@@ -24,7 +26,11 @@ function palabras(lista, video, frases) {
   const boton = h('button.boton', { type: 'button', onclick: async () => {
     try {
       const ya = new Map((await todos('pendientes')).map((p) => [p.palabra, p]));
-      for (const x of lista) await guardar('pendientes', { ...ya.get(x.palabra), palabra: x.palabra, frase: frases[x.frase]?.texto ?? '', video: video.id, veces: x.veces + (ya.get(x.palabra)?.veces ?? 0), fecha: Date.now() });
+      for (const x of lista) {
+        const frase = frases[x.frase]?.texto ?? '', antes = ya.get(x.palabra);
+        const es = antes?.es || (frase && buscarEnFrase(await conocida(x.palabra), await traducirFrase(frase))) || '';
+        await guardar('pendientes', { ...antes, palabra: x.palabra, frase, es, video: video.id, veces: x.veces + (ya.get(x.palabra)?.veces ?? 0), fecha: Date.now() });
+      }
       boton.remove();
       avisar(estado, `${plural(lista.length, 'palabra guardada', 'palabras guardadas')} para tus tarjetas`, 'acierto');
       estado.after(h('a.boton', { href: '#/tarjetas' }, 'Ver mis tarjetas'));
