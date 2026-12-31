@@ -22,6 +22,8 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
   const campo = h('input.campo', { type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: false, enterKeyHint: 'go' });
   const zona = h('div.zona');
   const significado = crearSignificado({
+    // Si la tarjeta tapa la frase, queda espacio para deslizarla y verla completa
+    alCambiar: (alto) => { zona.style.paddingBottom = alto ? `${Math.max(10, zona.getBoundingClientRect().bottom - significado.el.getBoundingClientRect().top + 8)}px` : ''; },
     ya: (p) => leer('pendientes', p),
     guardarla: (x) => guardarDato('pendientes', { ...x, video, veces: 1, fecha: Date.now() }),
   });
@@ -112,8 +114,16 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
     if (sonido) sonar();
   }
 
+  /** Al completar la frase sale su traducción, sin pedirla. */
+  async function traducirSola() {
+    const n = avance.n;
+    const bien = await significado.abrirFrase(frases[n].texto, { sola: true });
+    if (!bien && !signal.aborted && n === avance.n && d.completa) avisar(estado, 'Frase completa. No pude traducirla: falla la conexión o se acabó el límite de hoy.', 'acierto');
+  }
+
   function cerrarFrase() {
     avisar(estado, COMPLETA, 'acierto');
+    traducirSola();
     rotularBoton();
     alPasar(avance.n + 1);
   }
@@ -223,7 +233,7 @@ export function vistaDictado({ video, frases, tapar, avance, tocar, alCambiar, a
   abrir({ sonido: false });
   return {
     el,
-    empezar({ sonido }) { medidas(); if (!tactil) enfocar(); if (sonido && !d.completa) sonar(); },
+    empezar({ sonido }) { medidas(); if (!tactil) enfocar(); if (d.completa) traducirSola(); else if (sonido) sonar(); },
     decir: (texto, tipo) => avisar(estado, texto, tipo),
     soltar() { fin.abort(); },
     destruir() { latido(); guardar(); fin.abort(); },

@@ -2,8 +2,8 @@
 import { h } from './dom.js';
 import { traducir, traducirFrase, otrasTraducciones, limpiar, diccionario } from './traduccion.js';
 
-/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conFrase (el libro) agrega otras traducciones y el botón para traducir la frase. */
-export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false }) {
+/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. alCambiar(alto) avisa cuando aparece, cambia de tamaño o se cierra. conFrase (el libro) agrega otras traducciones y el botón para traducir la frase. */
+export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false, alCambiar = () => {} }) {
   const texto = h('p', { role: 'status' });
   const extra = h('span.significado-extra');
   const el = h('div.significado', { hidden: true }, texto, extra,
@@ -18,18 +18,27 @@ export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false
     el.animate({ opacity: [0, 1] }, { duration: 140 });
   }
 
-  async function abrirFrase(frase) {
+  /** sola: nadie la pidió, así que aparece ya traducida. Devuelve false si no se pudo traducir. */
+  async function abrirFrase(frase, { sola = false } = {}) {
     const mio = ++turno;
-    texto.replaceChildren('Traduciendo…');
-    extra.replaceChildren();
-    aparecer();
+    if (!sola) {
+      texto.replaceChildren('Traduciendo…');
+      extra.replaceChildren();
+      aparecer();
+    }
     const es = await traducirFrase(frase);
-    if (mio !== turno) return;
+    if (mio !== turno) return true;
+    if (sola && !es) return false;
+    extra.replaceChildren();
     texto.replaceChildren(es ?? 'No pude traducir la frase. Revisa tu conexión o inténtalo mañana: el traductor tiene un límite diario.');
+    aparecer();
     texto.scrollTop = 0;
+    return !!es;
   }
 
   function cerrar() { turno++; el.hidden = true; }
+  // Avisa cuánto mide, para que lo de atrás le haga lugar
+  new ResizeObserver(() => alCambiar(el.offsetHeight)).observe(el);
 
   async function abrir(palabra, frase) {
     const p = limpiar(palabra), mio = ++turno;
