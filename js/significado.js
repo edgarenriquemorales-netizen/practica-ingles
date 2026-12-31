@@ -1,8 +1,8 @@
 // La tarjetita que dice qué significa una palabra. Aparece sobre los botones y no cierra el teclado.
 import { h } from './dom.js';
-import { traducir, traducirFrase, limpiar, diccionario } from './traduccion.js';
+import { traducir, traducirFrase, otrasTraducciones, limpiar, diccionario } from './traduccion.js';
 
-/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conFrase agrega el botón para traducir la frase. */
+/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conFrase (el libro) agrega otras traducciones y el botón para traducir la frase. */
 export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false }) {
   const texto = h('p', { role: 'status' });
   const extra = h('span.significado-extra');
@@ -50,6 +50,9 @@ export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false
     } }, ya ? 'Guardada' : 'Guardar');
     boton.disabled = !!ya;
     extra.replaceChildren(...(!es ? [h('a', { href: diccionario(p), target: '_blank', rel: 'noopener' }, 'Diccionario')] : conFrase ? [h('button', { type: 'button', 'aria-label': 'Traducir la frase', onclick: () => abrirFrase(frase) }, 'Frase')] : []), boton);
+    if (!conFrase || !es) return;
+    const otras = await otrasTraducciones(p, es);
+    if (mio === turno && otras.length) texto.append(h('small.otras', {}, `También: ${otras.join(', ')}`));
   }
   return { el, abrir, abrirFrase, cerrar };
 }

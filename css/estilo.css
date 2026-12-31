@@ -455,11 +455,19 @@ dialog .estado { padding: 0; min-height: 0; }
 .lector-pie .avance { margin: 0; height: 4px; }
 .lector-pie .significado { left: 50%; translate: -50%; bottom: calc(100% + 6px); width: min(560px, 100% - 24px); }
 .lector-pie .significado p { max-height: 40vh; }
+@media (max-width: 520px) {
+  /* El texto usa todo el ancho y los botones van debajo */
+  .lector-pie .significado { flex-wrap: wrap; padding: 10px 6px 2px 14px; }
+  .lector-pie .significado p { flex: 1 0 calc(100% - 8px); font-size: 17px; }
+  .lector-pie .significado-extra { flex: 1; margin-left: -10px; }
+  .lector-pie .significado :is(button, a) { padding: 0 10px; font-size: 16px; }
+}
 .lector-botones { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 8px 12px; }
 .lector-botones label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .lector-botones input { width: 4.2em; text-align: center; padding-inline: 4px; appearance: textfield; -moz-appearance: textfield; }
 .lector-botones input::-webkit-inner-spin-button { appearance: none; }
 .lector-botones .boton { padding: 0 12px; }
+@media (max-width: 359px) { .lector-botones { gap: 5px; padding-inline: 8px; } .lector-botones .boton { padding: 0 8px; font-size: 15px; } .lector-botones input { width: 3.4em; } }
 .boton:disabled { opacity: .45; cursor: default; }
 .boton[aria-pressed="true"] { background: var(--texto); color: var(--fondo); }
 
@@ -527,6 +535,7 @@ dialog .estado { padding: 0; min-height: 0; }
 .acciones i { font-style: normal; }
 .significado { position: absolute; z-index: 2; left: var(--margen); bottom: calc(100% + 2px); width: min(520px, 100% - 2 * var(--margen)); display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 14px; background: var(--superficie); border: 2px solid var(--texto); border-radius: 12px; }
 .significado p { flex: 1; min-width: 0; overflow: hidden auto; line-height: 1.25; overflow-wrap: anywhere; }
+.significado .otras { display: block; margin: 3px 0 2px; font-size: 15px; color: var(--texto-2); }
 .significado b { font: 400 18px/1.2 var(--letra-casilla); margin-right: 4px; }
 .significado :is(button, a) { min-width: 44px; min-height: 44px; padding: 0 10px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--principal); font-weight: 600; }
 .significado button:disabled { color: var(--acierto); cursor: default; }

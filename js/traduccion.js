@@ -6,12 +6,28 @@ const CLAVE = 'traducciones';
 export const limpiar = (t) => palabraLimpia(t.replace(/[’‘]/g, "'"));
 export const diccionario = (p) => `https://dictionary.cambridge.org/dictionary/english-spanish/${encodeURIComponent(p)}`;
 
+const sinCodigos = (t) => t.replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const comoPalabra = (t) => sinCodigos(t).trim().replace(/^[¡¿]+|[.,;:!?]+$/g, '').toLowerCase();
+
 /** Lo útil de la respuesta de MyMemory, o null si no sirve. */
 export function leerRespuesta(r, { frase = false } = {}) {
   const t = r?.responseData?.translatedText?.trim();
   if (Number(r?.responseStatus) !== 200 || !t || /MYMEMORY WARNING/i.test(t)) return null;
-  const limpio = t.replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-  return frase ? limpio : limpio.replace(/[.,;]+$/, '').toLowerCase();
+  return frase ? sinCodigos(t) : comoPalabra(t);
+}
+
+const MAX_OTRAS = 3;
+/** Otras traducciones de la misma palabra que vienen en la respuesta, de la mejor a la peor. */
+export function leerOtras(r, palabra, principal = '') {
+  if (Number(r?.responseStatus) !== 200 || !Array.isArray(r.matches)) return [];
+  const vistas = new Set([principal.toLowerCase(), palabra]);
+  return r.matches
+    // Solo lo que traduce exactamente esa palabra; lo demás son frases parecidas
+    .filter((m) => limpiar(m.segment ?? '') === palabra && Number(m.match) >= 0.98)
+    .sort((a, b) => Number(b.quality) - Number(a.quality))
+    .map((m) => comoPalabra(m.translation ?? ''))
+    .filter((t) => /^[\p{L}' -]+$/u.test(t) && t.split(' ').length <= 4 && !vistas.has(t) && vistas.add(t))
+    .slice(0, MAX_OTRAS);
 }
 
 const CORREO = 'correo-traductor';
@@ -30,15 +46,20 @@ const miLista = () => (lista ??= fetch('palabras.json').then((r) => (r.ok ? r.js
   .then((ps) => new Map(ps.map((p) => [p.en.toLowerCase(), p.es])))
   .catch(() => { lista = null; return new Map(); }));
 
+const recordar = (nuevas) => { try { localStorage.setItem(CLAVE, JSON.stringify({ ...guardadas(), ...nuevas })); } catch { /* sin espacio: se vuelve a pedir */ } };
+
+async function consultar(texto) {
+  const pedirla = async (de) => (await fetch(direccion(texto, de), { signal: AbortSignal.timeout(8000) })).json();
+  const r = await pedirla(correo());
+  return correo() && Number(r?.responseStatus) === 403 ? pedirla('') : r; // no aceptó el correo
+}
+
 async function pedir(texto, clave, opciones) {
   const antes = guardadas()[clave];
   if (antes) return antes;
   try {
-    const consultar = async (de) => (await fetch(direccion(texto, de), { signal: AbortSignal.timeout(8000) })).json();
-    let r = await consultar(correo());
-    if (correo() && Number(r?.responseStatus) === 403) r = await consultar(''); // no aceptó el correo
-    const es = leerRespuesta(r, opciones);
-    if (es) try { localStorage.setItem(CLAVE, JSON.stringify({ ...guardadas(), [clave]: es })); } catch { /* sin espacio: se vuelve a pedir */ }
+    const r = await consultar(texto), es = leerRespuesta(r, opciones);
+    if (es) recordar({ [clave]: es, ...(!opciones?.frase && { [`otras:${clave}`]: leerOtras(r, clave, es) }) });
     return es;
   } catch { return null; }
 }
@@ -47,5 +68,19 @@ async function pedir(texto, clave, opciones) {
 export async function traducir(palabra) {
   const p = limpiar(palabra);
   return (await miLista()).get(p) ?? pedir(p, p);
+}
+/** Otras traducciones de una palabra; [] si no hay o no se pudo. Solo consulta si aún no se conocen. */
+export async function otrasTraducciones(palabra, principal) {
+  const p = limpiar(palabra), clave = `otras:${p}`;
+  const antes = guardadas()[clave];
+  if (antes) return antes;
+  try {
+    const r = await consultar(p);
+    if (!leerRespuesta(r)) return [];
+    // La respuesta principal también puede ser distinta de la de mi lista
+    const otras = leerOtras({ ...r, matches: [{ segment: p, match: 1, quality: 101, translation: r.responseData.translatedText }, ...(r.matches ?? [])] }, p, principal);
+    recordar({ [clave]: otras });
+    return otras;
+  } catch { return []; }
 }
 export const traducirFrase = (frase) => pedir(frase, `frase:${frase}`, { frase: true });
