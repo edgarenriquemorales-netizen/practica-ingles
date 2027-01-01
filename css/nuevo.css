@@ -34,7 +34,7 @@
 .nuevo .portada :focus-visible { outline-color: var(--tinta); }
 .nuevo .portada-arriba { display: grid; grid-template-columns: 1fr auto; align-items: center; }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; letter-spacing: -.01em; }
-.marca svg { width: 34px; stroke: currentColor; stroke-width: 2.4; }
+.marca svg { width: 42px; }
 .nuevo .secciones { grid-column: 1 / -1; grid-row: 2; gap: 2px; margin: 8px -4px 0; }
 .nuevo .secciones a { border-radius: 10px; }
 .nuevo .secciones a[aria-current] { background: var(--tinta); color: var(--crema); }
