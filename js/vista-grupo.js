@@ -80,7 +80,7 @@ export async function vistaGrupo(seccion) {
     titulo.textContent = TITULOS[grupo.fase];
     [...pasos.children].forEach((li, i) => { const k = FASES.indexOf(grupo.fase); li.className = i < k ? 'hecho' : ''; i === k ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
     avisar(estado, grupo.sinTraducir && grupo.fase === 'deslizar' ? `No pude traducir ${plural(grupo.sinTraducir, 'palabra', 'palabras')}; saldrán otro día.` : '');
-    juego = JUEGOS[grupo.fase]({ grupo: quedan(), estado, imagenDe, actual, siguiente, fallo, dominarla, seccion });
+    juego = JUEGOS[grupo.fase]({ grupo: quedan(), estado, imagenDe, actual, siguiente, fallo, dominarla });
     cuerpo.replaceChildren(juego.el);
     aparecer(juego.el);
     contar();
@@ -114,7 +114,7 @@ export async function vistaGrupo(seccion) {
     if (otra) { grupo.palabras.push(otra); grupo.cola.push(otra.en); }
     siguiente();
     if (!vivo || !juego) return;
-    avisar(estado, `«${p.en}» ya es conocida. ${otra ? 'Entró otra en su lugar. ' : ''}`, 'acierto');
+    avisar(estado, `«${p.en}» quedó dominada. ${otra ? 'Entró otra en su lugar. ' : ''}`, 'acierto');
     if (grupo.fase === fase) estado.append(h('button.enlace', { type: 'button', onclick: () => {
       progreso.set(p.en, antes);
       guardar('progreso', antes);

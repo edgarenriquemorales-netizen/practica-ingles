@@ -1,4 +1,4 @@
-// Quitar de una vez las palabras que ya conozco: se tocan y se confirman juntas.
+// Quitar de una vez las palabras que ya domino: se tocan y se confirman juntas.
 import { h, avisar, plural } from './dom.js';
 import { botonModo, colorDeBarra } from './apariencia.js';
 import { ICONOS } from './iconos.js';
@@ -37,7 +37,7 @@ export async function vistaConocidas(seccion) {
   function pintar() {
     const n = elegidas.size, hay = quedan().length;
     for (const [en, b] of fichas) b.setAttribute('aria-pressed', elegidas.has(en));
-    titulo.textContent = hay ? 'Toca las que ya conoces' : 'Ya no quedan palabras aquí';
+    titulo.textContent = hay ? 'Toca las que ya dominas' : 'Ya no quedan palabras aquí';
     quitarBoton.textContent = `Quitar ${plural(n, 'palabra', 'palabras')}`;
     quitarBoton.hidden = !n;
     quitarBoton.disabled = false;

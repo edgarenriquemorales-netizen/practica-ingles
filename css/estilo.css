@@ -401,11 +401,11 @@ dialog .estado.aviso { padding: 10px 14px; }
 .pie-juego { display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; }
 .pie-juego .principal { margin-left: auto; }
 
-.deslizar { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 16px; justify-items: center; }
+.deslizar { grid-template: minmax(0, 1fr) / minmax(0, 1fr); justify-items: center; }
 .mesa { position: relative; width: min(100%, 420px); min-height: 300px; max-height: 460px; }
 .tarjeta-palabra, .debajo { position: absolute; inset: 0; border-radius: 22px; }
 .debajo { background: var(--superficie); border: 2px solid var(--borde); opacity: .75; transform: translateY(9px) scale(.95); }
-.tarjeta-palabra { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; --si: 0; --no: 0; perspective: 1100px; z-index: 1; will-change: transform; }
+.tarjeta-palabra { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; --si: 0; --no: 0; --ya: 0; perspective: 1100px; z-index: 1; will-change: transform; }
 .tarjeta-palabra:active { cursor: grabbing; }
 .tarjeta-palabra.sale { z-index: 3; pointer-events: none; }
 .giro { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 560ms cubic-bezier(.45, .05, .25, 1); }
@@ -423,18 +423,12 @@ dialog .estado.aviso { padding: 10px 14px; }
 .sello { position: absolute; top: 18px; display: flex; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 9px; font-weight: 750; border: 3px solid; background: var(--superficie); }
 .sello.si { left: 18px; color: var(--acierto); rotate: -8deg; opacity: var(--si); }
 .sello.no { right: 18px; color: var(--error); rotate: 8deg; opacity: var(--no); }
-.botones-tarjeta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 420px); }
-.botones-tarjeta .boton { padding: 0 6px; min-height: 50px; }
-@media (max-width: 899px) { .botones-tarjeta kbd { display: none; } }
-@media (max-width: 359px) { .botones-tarjeta .boton { gap: 4px; padding: 0 2px; font-size: 16px; } }
-@media (min-width: 600px) and (min-height: 521px) { .deslizar { grid-template-rows: minmax(0, min(460px, calc(100dvh - 400px))) auto; align-content: start; } }
+@media (min-width: 600px) and (min-height: 521px) { .deslizar { grid-template-rows: minmax(0, min(460px, calc(100dvh - 300px))); align-content: start; } }
 /* Celular acostado: la tarjeta y sus botones, lado a lado */
 @media (max-height: 520px) and (min-width: 560px) {
   .sesion .barra { min-height: 48px; }
   .sesion-cuerpo { padding-block: 8px; gap: 6px; }
-  .deslizar { grid-template: 1fr auto 1fr / minmax(0, 1.5fr) minmax(170px, 1fr); column-gap: 20px; }
-  .mesa { grid-area: 1 / 1 / -1 / 2; min-height: 208px; }
-  .mandos { grid-area: 2 / 2; }
+  .mesa { min-height: 208px; }
   .cara { padding: 10px 16px; gap: 8px; }
   .cara .emoji { font-size: 52px; }
   .cara .figura img { max-height: 84px; }

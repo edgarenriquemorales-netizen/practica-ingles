@@ -267,14 +267,9 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 .nuevo .reverso .rotulo .casilla { --c-fondo: #F5C451; --c-borde: #1F1413; --c-letra: #1F1413; }
 .nuevo .sello { border-width: 2.5px; border-radius: 12px; }
 .nuevo .figura img { border: 2px solid var(--borde); }
-.nuevo .botones-tarjeta .boton { padding: 0 6px; }
-.mandos { display: grid; gap: 14px; width: min(100%, 420px); }
-.botones-tarjeta:not(:focus-within) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.pistas { display: flex; justify-content: space-between; padding: 0 6px; font-weight: 650; color: var(--texto-2); }
-.conocer, .mazo-botones { display: flex; flex-wrap: wrap; gap: 10px; }
-.conocer .boton { flex: 1; }
+.mazo-botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .nuevo .mazo-botones .boton.principal { --sombra: #FFF3DC; }
-.nuevo .sello.ya { inset: 0; margin: auto; width: max-content; height: max-content; z-index: 2; padding: 10px 20px; font-size: 26px; font-weight: 800; rotate: -8deg; background: #F5C451; color: #1F1413; border-color: #1F1413; }
+.nuevo .sello.ya { opacity: var(--ya); pointer-events: none; inset: 0; margin: auto; width: max-content; height: max-content; z-index: 2; padding: 10px 20px; font-size: 26px; font-weight: 800; rotate: -8deg; background: #F5C451; color: #1F1413; border-color: #1F1413; }
 .nuevo .sello.ya svg { width: 28px; stroke: currentColor; stroke-width: 3.4; }
 .nuevo .niveles { align-items: start; }
 @media (min-height: 521px) { .nuevo.sesion:has(.deslizar) .estado { min-height: 72px; } }
@@ -293,7 +288,7 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 .conocida[aria-pressed="true"] { background: #F5C451; color: #1F1413; }
 .conocida[aria-pressed="true"] span { color: inherit; }
 .conocida[aria-pressed="true"] svg { visibility: visible; }
-.compacto .sesion:has(.lista-conocidas) .barra { display: grid; }
+.compacto .sesion .barra { display: grid; }
 .pegadas-abajo .boton[hidden] { display: none; }
 .pegadas-abajo { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; padding: 12px 16px max(10px, env(safe-area-inset-bottom)); background: var(--fondo); border-top: 2.5px solid var(--borde); }
 .nuevo .pegadas-abajo .estado { flex-basis: 100%; min-height: 0; padding: 0; text-align: center; }
@@ -315,7 +310,6 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 .nuevo .cambios b { font-weight: 700; }
 .nuevo.vacia { padding-inline: var(--lado); }
 .nuevo.vacia h1 { font-weight: 800; }
-@media (max-width: 359px) { .nuevo .botones-tarjeta .boton { font-size: 15px; padding: 0 2px; } .nuevo .botones-tarjeta svg { width: 19px; } }
 @media (max-width: 599px) { .breve .portada-texto > p { margin: 14px 0 0; font-size: 16px; } }
 @media (min-width: 900px) { .breve .portada-texto > p { margin-bottom: 0; } }
 

@@ -141,11 +141,11 @@ export function acomodar(elementos, cambio, desde = new Map()) {
 /** La tarjeta se levanta un poco mientras gira. */
 export const levantar = (el) => (reducido.matches ? null : el.animate({ scale: [1, 1.05, 1] }, { duration: 560, easing: 'ease-in-out' }));
 
-/** La tarjeta conocida recibe su sello y se va hacia arriba. La siguiente ya se puede usar. */
-export function despedir(el, sello) {
+/** La tarjeta dominada muestra su sello un momento y cae. La siguiente ya se puede usar. */
+export function despedir(el, { dx = 0, dy = 0 } = {}) {
+  const aqui = `translate(${dx}px, ${dy}px)`, lejos = window.innerHeight;
   const a = reducido.matches
-    ? el.animate({ opacity: [1, 1, 0] }, { duration: 620, fill: 'forwards' })
-    : el.animate([{ transform: 'none' }, { transform: 'scale(1.03)', offset: 0.45, easing: 'cubic-bezier(.5,0,.8,.4)' }, { transform: 'translateY(-115%) rotate(-7deg) scale(.9)', opacity: 1, offset: 0.92 }, { transform: 'translateY(-125%) rotate(-8deg) scale(.88)', opacity: 0 }], { duration: 780, fill: 'forwards' });
-  if (!reducido.matches) sello.animate({ scale: [1.9, 0.94, 1], opacity: [0, 1, 1] }, { duration: 240, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    ? el.animate([{ transform: aqui, opacity: 1 }, { transform: aqui, opacity: 1, offset: 0.6 }, { transform: aqui, opacity: 0 }], { duration: 620, fill: 'forwards' })
+    : el.animate([{ transform: aqui }, { transform: `translate(${dx}px, ${dy + 12}px) scale(1.02)`, offset: 0.4, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: `translate(${dx}px, ${lejos}px) rotate(4deg)` }], { duration: 640, fill: 'forwards' });
   a.onfinish = a.oncancel = () => el.remove();
 }

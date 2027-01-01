@@ -61,7 +61,7 @@ export async function vistaTarjetas() {
     const cuenta = h('span', {}, plural(total, 'palabra', 'palabras'));
     const boton = listas < total && h('a.boton.principal', { href: `#/tarjetas/${s}` }, aMedias.has(s) ? 'Seguir' : 'Practicar');
     return h('section.mazo', { 'data-tema': SECCIONES[s].tema }, h('h3', {}, SECCIONES[s].nombre), h('p', {}, cuenta, ` · ${situacion(pendientes(palabras, progreso, hoy).length, listas, total, aMedias.has(s))}`), barra(listas, total),
-      boton && h('div.mazo-botones', {}, boton, h('a.boton', { href: `#/tarjetas/${s}/conocidas` }, 'Quitar conocidas')), listaDe(s, palabras, progreso, (d) => { total += d; cuenta.textContent = plural(total, 'palabra', 'palabras'); if (boton) boton.parentElement.hidden = total <= 0; }));
+      boton && h('div.mazo-botones', {}, boton, h('a.boton', { href: `#/tarjetas/${s}/conocidas` }, 'Quitar dominadas')), listaDe(s, palabras, progreso, (d) => { total += d; cuenta.textContent = plural(total, 'palabra', 'palabras'); if (boton) boton.parentElement.hidden = total <= 0; }));
   }));
 
   const detalle = (n) => {
@@ -81,7 +81,7 @@ export async function vistaTarjetas() {
     if (n.completo) { const el = h('div.nivel', { 'data-tema': TEMA_NIVEL[n.nivel] }, cuerpo); el.insertAdjacentHTML('beforeend', ICONOS.acierto); return el; }
     const el = h('a.nivel', { href: `#/tarjetas/${n.nivel}`, 'data-tema': TEMA_NIVEL[n.nivel] }, cuerpo);
     el.insertAdjacentHTML('beforeend', ICONOS.siguiente);
-    return h('div.nivel-abre', {}, el, h('a.boton', { href: `#/tarjetas/${n.nivel}/conocidas` }, 'Quitar conocidas'));
+    return h('div.nivel-abre', {}, el, h('a.boton', { href: `#/tarjetas/${n.nivel}/conocidas` }, 'Quitar dominadas'));
   });
 
   const el = h('div.biblioteca.nuevo.entra', {},
