@@ -348,36 +348,43 @@ dialog.ficha-palabra { width: min(960px, 100vw - 48px); height: min(760px, 100dv
 .ficha-dentro header { position: relative; padding: max(26px, env(safe-area-inset-top)) 72px 24px var(--lado-ficha); background: var(--sol); color: #1F1413; border-bottom: 2.5px solid var(--borde); }
 .ficha-palabra { --lado-ficha: clamp(20px, 5vw, 40px); }
 .ficha-dentro header .boton-solo { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; color: inherit; }
-.nuevo .ficha-dentro h2 { font-size: clamp(24px, 6vw, 30px); font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
-.ficha-es { font-size: clamp(38px, 11vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
-.ficha-es.sin { font-size: 30px; }
-.ficha-nota { margin-top: 8px; font-size: 16px; }
+.nuevo .ficha-dentro h2 { font: 700 16px/1.2 var(--letra-texto); margin-bottom: 12px; }
+.ficha-frase { font-size: clamp(27px, 8.4vw, 33px); font-weight: 750; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: break-word; margin-right: calc(var(--lado-ficha) - 72px); }
+.ficha-frase.larga { font-size: 25px; }
+.ficha-frase.muy-larga { font-size: 20px; }
+.ficha-frase .junto { white-space: nowrap; }
+.ficha-palabra-es { display: inline-flex; flex-direction: column; white-space: normal; max-width: 100%; margin: 0 1px 8px; padding: 3px 12px 9px; border-radius: 12px; background: #1F1413; color: #F5C451; }
+.ficha-palabra-es b { font-weight: inherit; }
+.ficha-es { font-size: max(19px, .6em); font-weight: 650; line-height: 1.2; letter-spacing: 0; color: #FFF3DC; overflow-wrap: anywhere; }
+.ficha-traducida { margin-top: 10px; font-size: 18px; line-height: 1.45; }
+.ficha-palabra u { text-decoration: underline 3px; text-underline-offset: 4px; }
+.ficha-cuerpo u { text-decoration-color: var(--naranja); }
+.ficha-nota { margin-top: 10px; font-size: 16px; font-weight: 600; }
 .ficha-partes { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px var(--lado-ficha); }
 .nuevo .ficha-partes h3 { font: 700 16px/1.2 var(--letra-texto); color: var(--texto-2); margin-bottom: 8px; }
 .ficha-cuerpo { display: grid; gap: 6px; font-size: 18px; line-height: 1.45; overflow-wrap: break-word; }
 .ficha-cuerpo .ficha-en { font-size: 21px; font-weight: 600; line-height: 1.35; }
 .ficha-cuerpo mark { background: #F5C451; color: #1F1413; border-radius: 5px; padding: 0 4px; margin: 0 -2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .ficha-cuerpo .espera { color: var(--texto-2); }
-.ficha-cuerpo small { font-size: 14px; color: var(--texto-2); }
-.ficha-cuerpo small a { display: inline-block; padding: 12px 0; margin: -12px 0; color: inherit; }
-.ficha-cuerpo ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ficha-cuerpo li { padding: 7px 14px; border: 2px solid var(--borde); border-radius: 12px; background: var(--superficie); font-size: 19px; font-weight: 650; }
+.ficha-cuerpo ul { margin: -6px 0 0; padding: 0; list-style: none; }
+.ficha-cuerpo li { padding: 8px 0; border-bottom: 1.5px solid color-mix(in srgb, var(--texto) 24%, transparent); font-size: 19px; font-weight: 600; }
 .ficha-dentro footer { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 12px var(--lado-ficha) calc(16px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 2.5px solid var(--borde); }
 .ficha-dentro footer .boton.principal { flex: 1; min-width: 0; }
 @media (min-width: 760px) {
   .ficha-partes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
-  .ficha-otras { grid-column: 1 / -1; }
   .ficha-dentro footer { justify-content: flex-end; }
   .ficha-dentro footer .boton.principal { flex: none; min-width: 240px; }
 }
 @media (min-width: 900px) and (min-height: 640px) {
   .ficha-dentro header { padding-block: 34px 32px; }
-  .nuevo .ficha-dentro h2 { font-size: 36px; }
-  .ficha-es { font-size: 76px; }
+  .ficha-frase { font-size: 46px; }
+  .ficha-frase.larga { font-size: 33px; }
+  .ficha-frase.muy-larga { font-size: 24px; }
+  .ficha-traducida { font-size: 23px; margin-top: 14px; }
   .ficha-partes { padding-block: 32px; gap: 36px 44px; }
   .ficha-cuerpo { font-size: 21px; gap: 10px; }
   .ficha-cuerpo .ficha-en { font-size: 26px; }
-  .ficha-cuerpo li { font-size: 22px; padding: 9px 18px; }
+  .ficha-cuerpo li { font-size: 22px; }
 }
 /* En el celular ocupa toda la pantalla */
 @media (max-width: 599px), (max-height: 520px) {
@@ -385,7 +392,7 @@ dialog.ficha-palabra { width: min(960px, 100vw - 48px); height: min(760px, 100dv
 }
 @media (max-height: 520px) {
   .ficha-dentro header { padding-block: 10px 12px; }
-  .ficha-es { font-size: 34px; }
+  .ficha-frase { font-size: 25px; }
   .ficha-partes { padding-block: 14px; gap: 14px 28px; }
   .ficha-dentro footer { padding-block: 8px 12px; }
 }
@@ -440,7 +447,9 @@ dialog.ficha-palabra { width: min(960px, 100vw - 48px); height: min(760px, 100dv
   .sesion-cabeza .avance { background: var(--fondo); }
 
   .ficha-dentro header { color: #F2F6F6; }
-  .ficha-dentro .ficha-es { color: #F5C451; }
+  .ficha-palabra-es { background: #F5C451; color: #1F1413; }
+  .ficha-es { color: #1F1413; }
+  .ficha-cuerpo u { text-decoration-color: #F5C451; }
   /* Libro */
   .portada .estado.error { color: #FFB4A0; }
   .pagina { color: #E6ECED; }

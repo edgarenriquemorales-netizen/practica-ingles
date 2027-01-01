@@ -44,6 +44,6 @@ export async function vistaLibros() {
         h('h1', {}, 'Libro', h('span', {}, libros.length ? 'Sigue donde te quedaste' : 'Lee y toca lo que no conozcas')),
         h('div.portada-botones', {}, libros[0] && h('a.boton.principal', { href: `#/libro/${libros[0].id}` }, `Seguir con ${libros[0].nombre}`), boton, archivo),
         estado))),
-    h('main.mazos', {}, libros.length ? [h('h2', {}, 'Mis libros'), h('ul.libros', {}, libros.map(fila))] : null, h('p.nota', {}, 'El PDF se queda en este navegador. No se sube a ningún lado.')));
+    h('main.mazos', {}, libros.length ? [h('h2', {}, 'Mis libros'), h('ul.libros', {}, libros.map(fila))] : null, h('p.nota', {}, 'El PDF se queda en este navegador. No se sube a ningún lado. Los ejemplos al tocar una palabra son de la comunidad de ', h('a', { href: 'https://tatoeba.org/es', target: '_blank', rel: 'noopener' }, 'Tatoeba'), ' (CC BY).')));
   return { el, alMostrar: () => { colorDeBarra(el.querySelector('.portada')); setTimeout(() => el.classList.remove('entra'), 900); }, destruir() {} };
 }

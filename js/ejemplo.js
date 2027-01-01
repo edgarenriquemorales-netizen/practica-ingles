@@ -18,7 +18,7 @@ export function leerEjemplo(r, palabra, frase = '') {
   return null;
 }
 
-/** enElLibro(palabra, frase) busca en otras páginas. Devuelve { en, es, autor?, enlace?, pagina? } o null. */
+/** enElLibro(palabra, frase) busca en otras páginas. Devuelve { en, es } o null. */
 export async function otroEjemplo(palabra, frase, enElLibro) {
   const p = limpiar(palabra), clave = `ejemplo:${p}`, antes = recordado(clave);
   if (Array.isArray(antes) && !igual(antes[0], frase)) return { en: antes[0], es: antes[1], autor: antes[2], enlace: antes[3] };
