@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { cargarVideos, estadoDe, miniatura, duracion } from './datos.js';
-import { botonModo, rotulo, secciones, colorDeBarra, dibujo } from './apariencia.js';
+import { cabecera, colorDeBarra } from './apariencia.js';
+import { escena } from './escenas.js';
 import { pedirVideo } from './dialogo-video.js';
 import { guardaDeVerdad } from './guardado.js';
 
@@ -16,8 +17,8 @@ function tarjeta(v, estado) {
   return h('a.tarjeta', { href: `#/video/${v.id}`, 'data-id': v.id },
     h('span.miniatura', {}, imagen, v.duracion ? h('span.duracion', {}, duracion(v.duracion)) : null),
     estado.enCurso && total ? h('span.barrita', {}, h('i', { style: `transform:scaleX(${estado.enCurso.n / total})` })) : null,
-    h('strong', {}, v.titulo || 'Video sin título'),
-    h('span.situacion', {}, situacion(estado)));
+    h('span.tarjeta-texto', {}, h('strong', {}, v.titulo || 'Video sin título'),
+      h('span.situacion', {}, situacion(estado))));
 }
 
 export async function vistaBiblioteca() {
@@ -31,18 +32,17 @@ export async function vistaBiblioteca() {
     if (nuevo) location.hash = `#/video/${nuevo.id}`;
   } }, h('span', {}, 'Agregar un video'));
 
-  const el = h('div.biblioteca', {},
-    h('header.portada', {},
-      h('div.portada-arriba', {}, rotulo('Videos', 'h1'), botonModo()),
-      secciones('#/videos'),
-      h('p', {}, ultimo ? 'Sigue donde te quedaste.' : 'Elige un video y escribe lo que oyes.'),
-      h('div.portada-botones', {},
+  const el = h('div.biblioteca.nuevo.entra', {},
+    h('header.portada.breve', {},
+      cabecera('#/videos'),
+      h('div.portada-centro', {}, escena('videos'), h('div.portada-texto', {},
+        h('h1', {}, 'Videos', h('span', {}, ultimo ? 'Sigue donde te quedaste' : 'Elige uno y escribe lo que oyes')),
+        h('div.portada-botones', {},
         ultimo && h('a.boton.principal', { href: `#/video/${ultimo.id}` }, `Seguir con ${ultimo.titulo || 'tu video'}`),
-        agregar),
-      !guardaDeVerdad && h('p.estado.error', {}, 'Este navegador no deja guardar datos, quizá por el modo privado. Tu avance se perderá al cerrar.'),
-      dibujo('sol')),
+        agregar))),
+      !guardaDeVerdad && h('p.estado.error', {}, 'Este navegador no deja guardar datos, quizá por el modo privado. Tu avance se perderá al cerrar.')),
     h('main', {}, temas.map((t) => h('section.banda', { 'data-tema': t.clave },
-      h('h2', {}, t.nombre),
+      h('h2', {}, h('span', {}, t.nombre)),
       h('div.fila', {}, videos.filter((v) => v.tema === t.clave).map((v) => tarjeta(v, estados.get(v.id))))))));
-  return { el, alMostrar: () => colorDeBarra(document.body), destruir() {} };
+  return { el, alMostrar: () => { colorDeBarra(el.querySelector('.portada')); setTimeout(() => el.classList.remove('entra'), 900); }, destruir() {} };
 }

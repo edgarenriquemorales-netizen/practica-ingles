@@ -19,7 +19,7 @@ export function pedirCorreo() {
     h('div.acciones-dialogo', {},
       correo() ? h('button.boton', { type: 'button', onclick: () => guardar('') }, 'Quitar correo') : h('button.boton', { type: 'button', onclick: cerrar }, 'Cancelar'),
       h('button.boton.principal', { type: 'submit' }, 'Guardar')));
-  const dialogo = h('dialog', {}, formulario);
+  const dialogo = h('dialog.nuevo', {}, formulario);
   formulario.addEventListener('submit', (e) => {
     e.preventDefault();
     const valor = campo.value.trim();

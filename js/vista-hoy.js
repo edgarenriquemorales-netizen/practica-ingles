@@ -1,6 +1,6 @@
 import { h, avisar, plural } from './dom.js';
 import { ICONOS } from './iconos.js';
-import { botonModo, secciones, colorDeBarra } from './apariencia.js';
+import { cabecera, colorDeBarra } from './apariencia.js';
 import { escena } from './escenas.js';
 import { crearCasilla } from './casillas.js';
 import { todos, leer, guardar, guardaDeVerdad } from './guardado.js';
@@ -116,7 +116,7 @@ export async function vistaHoy() {
 
   const el = h('div.biblioteca.hoy.nuevo.entra', {},
     h('header.portada', {},
-      h('div.portada-arriba', {}, h('p.marca', {}, escena('marca'), 'Práctica de inglés'), secciones('#/'), botonModo()),
+      cabecera('#/'),
       h('div.portada-centro', {}, escena('portada'),
         h('div.portada-texto', {}, titulo, saludo, botones, h('div.racha-fila', {}, tira, cifra))),
       !guardaDeVerdad && h('p.estado.error', {}, 'Este navegador no deja guardar datos, quizá por el modo privado. Tu avance se perderá al cerrar.')),

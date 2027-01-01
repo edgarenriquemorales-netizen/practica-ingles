@@ -2,6 +2,7 @@ import { ICONOS } from './iconos.js';
 import { h } from './dom.js';
 import { cambiarVista } from './movimiento.js';
 import { crearCasilla } from './casillas.js';
+import { escena } from './escenas.js';
 
 export function botonModo() {
   const boton = h('button.boton-banda', { type: 'button' });
@@ -37,6 +38,9 @@ export function secciones(actual) {
   return h('nav.secciones', { 'aria-label': 'Secciones' }, [['#/', 'Hoy'], ['#/videos', 'Videos'], ['#/tarjetas', 'Tarjetas'], ['#/libro', 'Libro']]
     .map(([href, texto]) => h('a', { href, 'aria-current': href === actual ? 'page' : null }, texto)));
 }
+
+/** Lo de arriba en cada sección: la marca, el menú y el modo. */
+export const cabecera = (actual) => h('div.portada-arriba', {}, h('p.marca', {}, escena('marca'), 'Práctica de inglés'), secciones(actual), botonModo());
 
 export function colorDeBarra(elemento) {
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(elemento).backgroundColor;

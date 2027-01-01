@@ -19,9 +19,13 @@
 .nuevo .casilla { font-weight: 800; }
 
 /* Botones que se hunden */
-.nuevo .boton { min-height: 48px; padding: 0 20px; border: 2px solid var(--borde); border-radius: 12px; background: var(--superficie); color: var(--texto); font-weight: 650; box-shadow: 0 5px 0 var(--borde); margin-bottom: 5px; transition: transform .12s, box-shadow .12s; }
+:where(.nuevo) .boton { min-height: 48px; padding: 0 20px; }
+.nuevo .boton { border: 2px solid var(--borde); border-radius: 12px; background: var(--superficie); color: var(--texto); font-weight: 650; box-shadow: 0 5px 0 var(--borde); margin-bottom: 5px; transition: transform .12s, box-shadow .12s; }
 .nuevo .boton.principal { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); box-shadow: 0 5px 0 var(--sombra); }
 .nuevo .boton:active { transform: translateY(5px); box-shadow: 0 0 0 var(--borde); }
+
+@media (hover: hover) and (pointer: fine) { .nuevo .boton:not(.principal):hover { border-color: var(--borde); filter: brightness(1.04); } }
+.nuevo .acciones-panel .boton { padding-inline: 14px; }
 
 /* Portada */
 .nuevo .portada { --texto: var(--tinta); background: var(--sol); color: var(--tinta); padding: max(12px, env(safe-area-inset-top)) var(--lado) 34px; }
@@ -35,8 +39,8 @@
 .nuevo .secciones a { border-radius: 10px; }
 .nuevo .secciones a[aria-current] { background: var(--tinta); color: var(--crema); }
 .escena { display: block; width: 100%; max-width: 330px; margin: 8px auto 14px; stroke: var(--linea); stroke-width: 3.4; }
-.nuevo h1 { font-size: clamp(34px, 10.4vw, 54px); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
-.nuevo h1 span { display: block; margin-top: 6px; font-weight: 350; font-size: .74em; line-height: 1.15; letter-spacing: -.005em; }
+.nuevo .portada h1 { font-size: clamp(34px, 10.4vw, 54px); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+.nuevo .portada h1 span { display: block; margin-top: 6px; font-weight: 350; font-size: .74em; line-height: 1.15; letter-spacing: -.005em; }
 .portada-texto > p { margin: 12px 0 18px; font-size: 18px; line-height: 1.4; }
 .nuevo .portada-botones { gap: 10px 12px; }
 .nuevo .racha-fila { margin-top: 22px; gap: 14px 22px; }
@@ -88,7 +92,7 @@
 /* Celular acostado: el dibujo al lado, para que los botones queden a la vista */
 @media (max-width: 899px) and (min-width: 600px) {
   .portada-centro { display: grid; grid-template-columns: minmax(0, .8fr) 1fr; gap: 28px; align-items: center; margin-top: 10px; }
-  .nuevo h1 { font-size: 38px; }
+  .nuevo .portada h1 { font-size: 38px; }
 }
 
 /* Movimiento: solo transform y opacity */
@@ -120,6 +124,100 @@
   .nuevo .parte h3 { font-size: 20px; }
 }
 
+/* Videos: la lista */
+.biblioteca.nuevo { --margen: var(--lado); }
+.nuevo[data-tema], .nuevo [data-tema] { --tema: #F5C451; }
+.nuevo[data-tema="industria"], .nuevo [data-tema="industria"] { --tema: #8FA58C; }
+.nuevo[data-tema="viajes"], .nuevo [data-tema="viajes"] { --tema: #E2703A; }
+.nuevo[data-tema="peliculas"], .nuevo [data-tema="peliculas"] { --tema: #E8B49A; }
+.breve .escena { margin: 0; }
+.breve h1 { margin-bottom: 18px; }
+@media (max-width: 599px) { /* el dibujo a un lado, para que los videos se vean pronto */
+  .breve .portada-centro { position: relative; padding-top: 14px; }
+  .breve .escena { position: absolute; right: -6px; top: 4px; width: min(38vw, 160px); }
+  .nuevo .breve h1 { font-size: 34px; }
+  .nuevo .breve h1 span { max-width: 52vw; font-size: 22px; line-height: 1.2; text-wrap: pretty; }
+}
+.nuevo .portada-botones .boton { padding-block: 9px; }
+.nuevo .banda { background: none; color: var(--texto); padding: 26px 0 0; }
+.nuevo .banda:last-child { padding-bottom: 44px; }
+.nuevo .banda h2 { font-size: 20px; font-weight: 800; padding-bottom: 12px; }
+.nuevo .banda h2 span { display: inline-block; padding: 5px 14px; background: var(--tema); color: #1F1413; border: 2.5px solid var(--borde); border-radius: 12px; }
+.nuevo .tarjeta { gap: 0; overflow: hidden; background: var(--superficie); border: 2.5px solid var(--borde); border-radius: 20px; }
+.nuevo .tarjeta:focus-visible { outline-color: var(--halo); }
+.nuevo .miniatura { margin: 0; border: 0; border-bottom: 2.5px solid var(--borde); border-radius: 0; background: var(--tema); }
+.nuevo .duracion { background: #1F1413; color: #FFF; }
+.nuevo .tarjeta .barrita { flex: none; height: 8px; margin: 0; border-radius: 0; background: var(--superficie); border-bottom: 2.5px solid var(--borde); box-sizing: content-box; }
+.nuevo .tarjeta .barrita i { background: var(--naranja); }
+.tarjeta-texto { display: grid; gap: 4px; align-content: space-between; flex: 1; padding: 12px 14px 14px; }
+.nuevo .tarjeta strong { font-weight: 700; }
+
+/* Videos: el dictado y sus paneles */
+.app.nuevo { min-height: 0; }
+.nuevo .franjas, .nuevo .sol, .nuevo .hojas { display: none; }
+.nuevo .escenario { border-bottom: 2.5px solid var(--borde); }
+.nuevo .video { background: #1F1413; color: #FFF; }
+.nuevo .video-aviso { background: #1F1413; }
+.nuevo .avance { background: var(--superficie); border-top: 2.5px solid var(--borde); height: 9px; }
+.nuevo .avance i { background: var(--naranja); }
+.nuevo :is(.ficha h1, .panel h2, .panel h3, dialog h2, .palabra.dada, .signo, .significado b) { font-weight: 800; }
+.nuevo .ficha h1 { line-height: 1.25; letter-spacing: -.005em; }
+.nuevo .palabra.dada { font-weight: 700; }
+.nuevo .menu-lista { border: 2.5px solid var(--borde); border-radius: 14px; box-shadow: 0 5px 0 var(--borde); }
+.nuevo .menu-lista :focus-visible { outline-color: var(--halo); }
+.nuevo .casilla.escrita { --c-borde: var(--borde); }
+.nuevo .casilla.activa { --c-borde: var(--halo); }
+.nuevo .casilla.mal { --c-borde: var(--error); }
+.nuevo .casilla.bien { --c-fondo: #F5C451; --c-borde: #1F1413; --c-letra: #1F1413; }
+.nuevo .casilla.revelada { --c-fondo: #E8B49A; --c-borde: #1F1413; --c-letra: #1F1413; }
+.nuevo .paloma { background: #1C6470; border-color: #1C6470; }
+.nuevo .paloma svg { stroke: #FFF; }
+.nuevo .acciones .boton { box-shadow: 0 4px 0 var(--borde); margin-bottom: 4px; }
+.nuevo .acciones .boton.principal { box-shadow: 0 4px 0 var(--sombra); }
+.nuevo .acciones .boton:active { transform: translateY(4px); box-shadow: 0 0 0 var(--borde); }
+.nuevo .significado { border: 2.5px solid var(--borde); border-radius: 14px; }
+.nuevo :is(textarea, input:not([type=radio], [type=checkbox], .campo), select) { border: 2px solid var(--borde); border-radius: 12px; }
+.nuevo :is(textarea, input, select):focus-visible { outline-color: var(--halo); }
+.nuevo .tiempo button { border: 2px solid var(--borde); border-radius: 12px; }
+.nuevo .aviso { border-radius: 12px; }
+.nuevo .falladas li, .nuevo .opcion { border: 2px solid var(--borde); border-radius: 12px; }
+.nuevo .opcion.es-correcta { border-color: var(--acierto); }
+.nuevo .opcion.es-mala { border-color: var(--error); }
+.nuevo .cifra .casilla { --c-fondo: #F5C451; --c-borde: #1F1413; --c-letra: #1F1413; }
+.nuevo .pista::before { background: var(--naranja); border: 2.5px solid var(--borde); height: 14px; border-radius: 8px; }
+dialog.nuevo { min-height: 0; border: 2.5px solid var(--borde); border-radius: 22px; }
+dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
+.entra .banda { animation: rebota .4s cubic-bezier(.3, 1.5, .5, 1) 100ms backwards; }
+
+@media (min-width: 900px) {
+  .app.nuevo { min-height: 100dvh; }
+  .breve .portada-centro { grid-template-columns: minmax(0, 380px) 1fr; }
+  .breve .escena { max-width: none; margin: 0; }
+  .nuevo .portada.breve { padding-bottom: 36px; }
+  .nuevo .banda h2 { font-size: 24px; }
+  .nuevo .tarjeta { transition: transform 160ms ease-out; }
+  .nuevo .tarjeta:hover { transform: translateY(-4px); }
+  .nuevo .tarjeta:hover .miniatura { transform: none; }
+  .nuevo .video { border: 2.5px solid var(--borde); border-bottom: 0; border-radius: 18px 18px 0 0; }
+  .nuevo .ficha { padding-right: var(--margen); }
+  .nuevo .avance { height: 11px; }
+}
+.compacto .app.nuevo { min-height: 0; }
+.compacto .nuevo .video { border: 0; border-radius: 0; }
+.compacto .nuevo .avance { height: 8px; }
+.compacto .nuevo .escenario { border-bottom-width: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .entra .banda { animation: aparece 160ms both; }
+  .nuevo .tarjeta { transition: none; }
+  .nuevo .tarjeta:hover { transform: none; }
+}
+
+@container (max-width: 560px) { .nuevo .acciones kbd { display: none; } }
+
+.flotante.nuevo { min-height: 0; background: #1C6470; color: #FFF; border: 2.5px solid #060C0E; border-radius: 14px; font-weight: 700; }
+/* Con el celular acostado va sobre el video, para no tapar las casillas */
+.compacto.de-lado body:has(.escenario) .flotante { left: 19%; max-width: max(184px, 36vw); }
+
 /* De noche: azul petróleo, letra blanca y contornos negros. Lo elegido va en amarillo. */
 [data-modo="oscuro"] .nuevo {
   .portada { --tinta: #F4F4F5; }
@@ -129,7 +227,7 @@
   .portada .boton:not(.principal), .boton:not(.principal) { --borde: #060C0E; background: var(--boton); color: var(--texto); }
   :focus-visible { outline-color: var(--halo); }
   h1 { color: #F5C451; }
-  h1 span { color: var(--texto); }
+  .portada h1 span { color: var(--texto); }
   .secciones a[aria-current], .opciones input:checked + span { background: #F5C451; color: #1F1413; }
   .opciones span { background: var(--superficie); border-color: var(--borde); }
   .semana .casilla { --c-fondo: var(--boton); --c-borde: var(--borde); }
@@ -148,4 +246,15 @@
   .escena .hoja path:last-child, .escena .cola { stroke: var(--naranja); }
   .escena .gato > path:first-child { fill: var(--naranja); }
   .escena .gato path:not(.cola, :first-child) { stroke: var(--linea); }
+
+  /* Videos */
+  .barra, .escenario { --tinta: #F4F4F5; --tema: var(--sol); }
+  .barra .opciones input:checked + span, .escenario .opciones input:checked + span { color: #1F1413; }
+  .casilla:not(.bien, .revelada) { --c-fondo: var(--superficie); }
+  .cifra .casilla { --c-fondo: #F5C451; }
+  .miniatura img { filter: brightness(.92); }
+  .banda h2 span { filter: brightness(.94); }
+  .significado, .menu-lista { background: #2A535E; }
+  .menu-lista button:hover { background: var(--superficie); }
+  ::placeholder { color: var(--texto-2); }
 }

@@ -38,7 +38,7 @@ export async function vistaVideo(id) {
   const lista = h('div.menu-lista');
   const menu = h('details.menu', {}, h('summary.boton-banda', {}, 'Opciones'), lista);
   const hoja = h('main.hoja');
-  const el = h('div.app', { 'data-tema': video.tema },
+  const el = h('div.app.nuevo', { 'data-tema': video.tema },
     h('header.barra', {}, h('a.boton-banda', { href: '#/videos', icono: 'atras' }, 'Videos'), h('div.barra-derecha', {}, menu, botonModo())),
     h('section.escenario', { 'aria-label': 'Video' }, h('div.franjas'), dibujo('sol'), marco,
       h('div.ficha', {}, titulo, cuenta, modos), h('div.avance', { 'aria-hidden': 'true' }, barra)),

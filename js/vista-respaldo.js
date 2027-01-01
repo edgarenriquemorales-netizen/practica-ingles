@@ -32,7 +32,7 @@ function confirmar(respaldo) {
   } }, 'Reemplazar todo');
   const juntar = h('button.boton.principal', { type: 'button', onclick: () => aplicar(false) }, 'Juntar');
   const botones = [cancelar, reemplazar, juntar];
-  const dialogo = h('dialog', {}, h('form', { method: 'dialog' },
+  const dialogo = h('dialog.nuevo', {}, h('form', { method: 'dialog' },
     h('h2', {}, 'Cargar respaldo'),
     h('p', {}, `Es del ${fechaLarga(respaldo.fecha)} y trae ${contenido(respaldo.datos)}.`),
     h('p', {}, 'Al juntarlo con lo de este navegador, en cada palabra, video y libro se queda lo más reciente.'),

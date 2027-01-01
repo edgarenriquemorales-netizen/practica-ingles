@@ -19,7 +19,7 @@ export async function pedirVideo({ temas, cambiar = null }) {
     h('div.acciones-dialogo', {},
       h('button.boton', { type: 'button', onclick: () => dialogo.close() }, 'Cancelar'),
       h('button.boton.principal', { type: 'submit' }, cambiar ? 'Cambiar video' : 'Agregar video')));
-  const dialogo = h('dialog', {}, formulario);
+  const dialogo = h('dialog.nuevo', {}, formulario);
   let resultado = null;
   formulario.addEventListener('submit', async (e) => {
     e.preventDefault();
