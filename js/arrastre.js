@@ -1,11 +1,12 @@
-// Arrastrar con el dedo o el ratón. Un toque corto sigue siendo un clic.
+// Arrastrar con el dedo o el ratón, o tocar sin mover.
+// El toque se atiende al soltar: después de un arrastre, el navegador a veces no manda el clic siguiente.
 
-/** alMover({ dx, dy }), alSoltar({ dx, dy, vx, vy, x, y }), alCancelar(). Devuelve la función que lo apaga. */
-export function arrastrar(el, { puede = () => true, sujetar = false, alEmpezar, alMover, alSoltar, alCancelar }) {
+/** alTocar(), alMover({ dx, dy }), alSoltar({ dx, dy, vx, vy, x, y }), alCancelar(). Devuelve la función que lo apaga. */
+export function arrastrar(el, { puede = () => true, sujetar = false, alTocar, alEmpezar, alMover, alSoltar, alCancelar }) {
   const fin = new AbortController(), { signal } = fin;
   let g = null;
   el.addEventListener('pointerdown', (e) => {
-    if (e.button || g || !puede()) return;
+    if (e.button || g || !puede() || e.target.closest('a')) return;
     // Si el elemento se está acomodando, el toque sigue siendo suyo aunque se mueva bajo el dedo
     if (sujetar) el.setPointerCapture(e.pointerId);
     g = { id: e.pointerId, x: e.clientX, y: e.clientY, movio: false, rastro: [[e.timeStamp, e.clientX, e.clientY]] };
@@ -28,11 +29,12 @@ export function arrastrar(el, { puede = () => true, sujetar = false, alEmpezar, 
     if (e.pointerId !== g?.id) return;
     const { movio, x, y, rastro } = g;
     g = null;
-    if (!movio) return;
-    // El clic que sigue a un arrastre no cuenta
+    if (!movio && cancelado) return;
+    // El clic que sigue al gesto no cuenta: ya se atendió
     const tragar = (c) => { c.stopPropagation(); c.preventDefault(); };
     el.addEventListener('click', tragar, { capture: true, once: true });
-    setTimeout(() => el.removeEventListener('click', tragar, true), 60);
+    setTimeout(() => el.removeEventListener('click', tragar, true), 300);
+    if (!movio) return alTocar();
     if (cancelado) return alCancelar();
     const [t0, x0, y0] = rastro[0], dt = e.timeStamp - t0, rapidez = (d) => (dt > 0 && dt < 250 ? d / dt : 0);
     alSoltar({ dx: e.clientX - x, dy: e.clientY - y, vx: rapidez(e.clientX - x0), vy: rapidez(e.clientY - y0), x: e.clientX, y: e.clientY });

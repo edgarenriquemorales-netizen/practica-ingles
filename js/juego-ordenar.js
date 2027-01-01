@@ -62,9 +62,11 @@ export function juegoOrdenar({ estado, imagenDe, actual, siguiente, fallo }) {
   const mover = (hacer, desde) => { if (hacer()) { avisar(estado, ''); pintar(desde); revisar(); return true; } pintar(desde); return false; };
 
   function crearFicha(letra, f) {
-    const b = h('button.casilla.letra', { type: 'button', onclick: () => mover(() => (letras.puestas.includes(f) ? letras.quitar(f) : letras.poner(f))) }, h('b', {}, letra));
+    const tocar = () => mover(() => (letras.puestas.includes(f) ? letras.quitar(f) : letras.poner(f)));
+    const b = h('button.casilla.letra', { type: 'button', onclick: tocar }, h('b', {}, letra));
     apagar.push(arrastrar(b, {
       sujetar: true,
+      alTocar: tocar,
       puede: () => !b.disabled && !letras.fijas[letras.puestas.indexOf(f)],
       alEmpezar: () => b.classList.add('en-mano'),
       alMover: ({ dx, dy }) => { b.style.transform = `translate(${dx}px, ${dy}px)`; },

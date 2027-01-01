@@ -80,7 +80,7 @@ export function juegoDeslizar({ estado, imagenDe, actual, siguiente, fallo, domi
       t.style.setProperty('--ya', baja ? parte(dy) : 0);
     };
     const volver = (m) => { t.style.transform = ''; for (const k of ['--si', '--no', '--ya']) t.style.setProperty(k, 0); if (m) regresar(t, m); };
-    apagar = arrastrar(t, { alMover: mover, alCancelar: () => volver(), alSoltar: ({ dx, dy, vx, vy }) => {
+    apagar = arrastrar(t, { alTocar: voltear, alMover: mover, alCancelar: () => volver(), alSoltar: ({ dx, dy, vx, vy }) => {
       if (haciaAbajo(dx, dy)) {
         if ((dy > LEJOS && vy > -RAPIDO) || (vy > RAPIDO && dy > 30)) { t.style.transform = ''; return dominada({ dx: dx * 0.35, dy }); }
         return volver({ dx: dx * 0.35, dy });
