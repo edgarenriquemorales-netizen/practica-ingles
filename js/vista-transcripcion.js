@@ -55,22 +55,22 @@ export function vistaRevisar(frasesOriginales, { avisos = [], ajustar = null, to
         valor.textContent = conDecimas(nuevo);
         tocar(f);
       };
-      return h('span.tiempo', { role: 'group', 'aria-label': nombre }, h('span', {}, nombre),
+      return h('span.tiempo', { role: 'group', 'aria-label': nombre },
         h('button', { type: 'button', 'aria-label': `${nombre}: medio segundo antes`, onclick: () => mover(-0.5) }, '−'), valor,
         h('button', { type: 'button', 'aria-label': `${nombre}: medio segundo después`, onclick: () => mover(0.5) }, '+'));
     };
     const texto = h('textarea', { rows: 1, value: f.texto, spellcheck: false, 'aria-label': 'Texto de la frase', oninput: () => { f.texto = texto.value; } });
-    const el = h('li', {}, texto,
-      h('div.controles', {},
-        h('button.boton', { type: 'button', icono: 'oir', onclick: () => tocar(f) }, 'Oír'),
-        tiempo('inicio', 'Inicio'), tiempo('fin', 'Final'),
-        h('button.boton', { type: 'button', onclick: () => {
+    const el = h('li', {},
+      h('button.boton.oir', { type: 'button', icono: 'oir', 'aria-label': 'Oír la frase', onclick: () => tocar(f) }),
+      texto,
+      h('div.controles', {}, tiempo('inicio', 'Inicio'), h('span', { 'aria-hidden': 'true' }, '→'), tiempo('fin', 'Final')),
+      h('button.quitar', { type: 'button', icono: 'borrar', 'aria-label': 'Quitar la frase', onclick: () => {
           const i = frases.indexOf(f);
           frases.splice(i, 1);
           el.remove();
           contar();
           avisar(estado, `Quité la frase ${i + 1}. No cambia nada hasta que guardes.`);
-        } }, 'Quitar')));
+        } }));
     return el;
   }
 
@@ -89,7 +89,7 @@ export function vistaRevisar(frasesOriginales, { avisos = [], ajustar = null, to
   return h('div.panel.revisar', {},
     titulo,
     avisos.map((a) => h('p.aviso', { icono: 'aviso' }, a)),
-    h('p', {}, ajustar === null ? 'Oye las primeras y compáralas con el texto. Puedes corregir las palabras o mover el inicio y el final.' : 'Corrige las palabras o mueve el inicio y el final de cada frase.'),
+    h('p', {}, ajustar === null ? 'Oye las primeras y corrige el texto si hace falta. Con − y + mueves dónde empieza y termina el audio.' : 'Corrige el texto. Con − y + mueves dónde empieza y termina el audio.'),
     lista,
     ajustar === null && frases.length > PRIMERAS && resto,
     h('div.acciones-panel.pegadas', {}, estado, guardar, h('button.boton', { type: 'button', onclick: volver }, ajustar === null ? 'Volver a pegar' : 'Cancelar')));
