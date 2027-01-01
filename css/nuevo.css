@@ -1,0 +1,120 @@
+/* Diseño nuevo: amarillo liso, línea negra y letra Hanken. Por ahora solo en las pantallas con «nuevo». */
+@font-face { font-family: "Hanken"; src: url("../fuentes/hanken.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.nuevo {
+  --sol: #F5C451; --linea: #1F1413; --naranja: #E2703A; --vino: #54001A;
+  --tinta: #1F1413; --crema: #FFF3DC;
+  --fondo: #FFF3DC; --superficie: #FFF9EC; --texto: #1F1413; --texto-2: #603B20;
+  --principal: #1F1413; --sobre-principal: #FFF3DC; --sombra: #E2703A; --borde: #1F1413; --halo: #1C6470;
+  --letra-casilla: "Hanken", system-ui, sans-serif; --letra-texto: "Hanken", system-ui, sans-serif;
+  --lado: max(20px, env(safe-area-inset-left), calc(50vw - 560px));
+  min-height: 100dvh; background: var(--fondo); color: var(--texto); font-family: var(--letra-texto);
+}
+[data-modo="oscuro"] .nuevo {
+  --sol: #D39B2F; --fondo: #221816; --superficie: #33251F; --texto: #FBE9CC; --texto-2: #D9BFA0;
+  --principal: #F5C451; --sobre-principal: #1F1413; --sombra: #9F4717; --borde: #FBE9CC; --halo: #8FC4BE;
+}
+.nuevo svg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nuevo .casilla { font-weight: 800; }
+
+/* Botones que se hunden */
+.nuevo .boton { min-height: 48px; padding: 0 20px; border: 2px solid var(--borde); border-radius: 12px; background: var(--superficie); color: var(--texto); font-weight: 650; box-shadow: 0 5px 0 var(--borde); margin-bottom: 5px; transition: transform .12s, box-shadow .12s; }
+.nuevo .boton.principal { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); box-shadow: 0 5px 0 var(--sombra); }
+.nuevo .boton:active { transform: translateY(5px); box-shadow: 0 0 0 var(--borde); }
+
+/* Portada */
+.nuevo .portada { --texto: var(--tinta); background: var(--sol); color: var(--tinta); padding: max(12px, env(safe-area-inset-top)) var(--lado) 34px; }
+.nuevo .portada .boton:not(.principal) { --borde: #1F1413; --superficie: #FFF3DC; }
+.nuevo .portada .boton.principal { --principal: #1F1413; --sobre-principal: #FFF3DC; --sombra: #E2703A; }
+.nuevo .portada :focus-visible { outline-color: var(--tinta); }
+.nuevo .portada-arriba { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 19px; }
+.marca svg { width: 34px; stroke: currentColor; stroke-width: 2.4; }
+.nuevo .secciones { grid-column: 1 / -1; grid-row: 2; gap: 2px; margin: 8px -4px 0; }
+.nuevo .secciones a { border-radius: 10px; }
+.nuevo .secciones a[aria-current] { background: var(--tinta); color: var(--crema); }
+.escena { display: block; width: 100%; max-width: 330px; margin: 8px auto 14px; stroke: var(--linea); stroke-width: 3.4; }
+.nuevo h1 { font-size: clamp(34px, 10.4vw, 54px); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+.nuevo h1 span { display: block; margin-top: 6px; font-weight: 350; font-size: .74em; line-height: 1.15; letter-spacing: -.005em; }
+.portada-texto > p { margin: 12px 0 18px; font-size: 18px; line-height: 1.4; }
+.nuevo .portada-botones { gap: 10px 12px; }
+.nuevo .racha-fila { margin-top: 22px; gap: 14px 22px; }
+.nuevo .semana { --c: 36px; gap: 8px; }
+.nuevo .semana .casilla { --c-borde: var(--tinta); --c-letra: var(--tinta); --c-fondo: var(--crema); border-width: 2px 2px 5px; }
+.nuevo .semana .bien { --c-fondo: var(--naranja); }
+.nuevo .semana .es-hoy { padding-bottom: 5px; border-color: var(--tinta); }
+.nuevo .racha { display: block; }
+.nuevo .racha b { font-weight: 700; font-size: 18px; }
+.nuevo .racha small { display: block; color: inherit; }
+
+/* Página principal */
+.nuevo .mazos { padding: 30px var(--lado) 56px; gap: 16px; }
+.nuevo .mazos h2 { font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
+.nuevo .rutina-cabeza { scroll-margin-top: 12px; }
+.nuevo .rutina-cabeza h2 { margin: 0; }
+.nuevo .opciones span { border-color: var(--texto); }
+.nuevo .opciones label:first-of-type span { border-radius: 12px 0 0 12px; }
+.nuevo .opciones label:last-of-type span { border-radius: 0 12px 12px 0; }
+.nuevo .opciones input:checked + span { background: var(--texto); color: var(--fondo); }
+.nuevo .opciones input:focus-visible + span { outline-color: var(--halo); }
+.nuevo .parte { --tema: var(--naranja); display: grid; grid-template-columns: clamp(78px, 27vw, 112px) minmax(0, 1fr); padding: 0; gap: 0; overflow: hidden; border: 2.5px solid var(--borde); border-radius: 24px; background: var(--superficie); color: var(--texto); }
+.nuevo .parte[data-parte="video"] { --tema: #F5C451; }
+.nuevo .parte[data-parte="lectura"] { --tema: #8FA58C; }
+.nuevo .parte > svg { width: 100%; height: 100%; padding: 8px; background: var(--tema); border-right: 2.5px solid var(--borde); stroke: var(--linea); stroke-width: 3.4; }
+.parte-cuerpo { display: grid; gap: 10px; align-content: start; padding: 16px 16px 18px; }
+.nuevo .parte h3 { font-weight: 800; }
+.nuevo .parte .barrita { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--texto) 16%, transparent); }
+.nuevo .parte .barrita i { background: var(--texto); border-radius: 4px; }
+.nuevo .parte :focus-visible, .nuevo .mazos :focus-visible { outline-color: var(--halo); }
+.nuevo .examen.toca { border-color: var(--borde); border-radius: 24px; }
+
+@media (min-width: 760px) {
+  .nuevo .partes { gap: 20px; }
+  .nuevo .parte { grid-template: 150px 1fr / minmax(0, 1fr); }
+  .nuevo .parte > svg { border-right: 0; border-bottom: 2.5px solid var(--borde); padding: 12px; }
+  .parte-cuerpo { grid-template-rows: auto auto 1fr auto; padding: 18px 20px 20px; }
+}
+@media (min-width: 900px) {
+  .nuevo .portada { padding-block: 20px 52px; }
+  .nuevo .portada-arriba { grid-template-columns: 1fr auto auto; gap: 8px; }
+  .nuevo .secciones { grid-column: auto; grid-row: auto; margin: 0; }
+  .portada-centro { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; margin-top: 18px; }
+  .escena { max-width: none; margin: 0; }
+  .portada-texto > p { font-size: 20px; margin: 18px 0 24px; }
+  .nuevo .mazos { padding-top: 48px; }
+  .nuevo .mazos h2 { font-size: 34px; }
+}
+/* Celular acostado: el dibujo al lado, para que los botones queden a la vista */
+@media (max-width: 899px) and (min-width: 600px) {
+  .portada-centro { display: grid; grid-template-columns: minmax(0, .8fr) 1fr; gap: 28px; align-items: center; margin-top: 10px; }
+  .nuevo h1 { font-size: 38px; }
+}
+
+/* Movimiento: solo transform y opacity */
+.escena .ex, .escena .cola { transform-box: fill-box; transform-origin: center; }
+.escena .cola { transform-origin: 0 100%; animation: cola 1.6s ease-in-out infinite alternate; }
+.escena .hoja { animation: mece 2.6s ease-in-out infinite alternate; }
+.escena .e1 { animation: late 2.4s ease-in-out infinite; }
+.escena .e3 { animation: gira 14s linear infinite; }
+.entra :is(.escena, .portada-texto > *, .rutina-cabeza, .parte) { animation: rebota .4s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.entra .portada-texto > :nth-child(2), .entra .rutina-cabeza { animation-delay: 50ms; }
+.entra .portada-texto > :nth-child(3), .entra .parte:nth-child(1) { animation-delay: 100ms; }
+.entra .portada-texto > :nth-child(4), .entra .parte:nth-child(2) { animation-delay: 150ms; }
+.entra .parte:nth-child(3) { animation-delay: 200ms; }
+@keyframes rebota { from { opacity: 0; transform: scale(.86); } }
+@keyframes mece { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(5px); } }
+@keyframes cola { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+@keyframes late { 50% { transform: scale(1.08); } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .escena * { animation: none !important; }
+  .entra :is(.escena, .portada-texto > *, .rutina-cabeza, .parte) { animation: aparece 160ms both; }
+  .nuevo .boton { transition: none; }
+}
+.nuevo .parte-minutos { white-space: nowrap; }
+@media (max-width: 359px) {
+  .nuevo .semana { --c: 31px; gap: 6px; }
+  .nuevo .parte { grid-template-columns: 62px minmax(0, 1fr); }
+  .parte-cuerpo { padding-inline: 12px; }
+  .nuevo .parte h3 { font-size: 20px; }
+}

@@ -314,7 +314,7 @@ dialog .estado { padding: 0; min-height: 0; }
 .hoy .estado:empty { display: none; }
 .partes { list-style: none; padding: 0; display: grid; gap: 12px; }
 /* Sobre los colores de tema los botones son iguales en los dos modos */
-.parte { --principal: #54001A; --sobre-principal: var(--crema); --superficie: var(--crema); --texto: #3D393A; position: relative; background: var(--tema); color: var(--tinta); border-radius: 16px; padding: 16px; display: grid; gap: 8px; grid-template-rows: auto auto 1fr auto; }
+.parte { position: relative; background: var(--tema); color: var(--tinta); border-radius: 16px; padding: 16px; display: grid; gap: 8px; grid-template-rows: auto auto 1fr auto; }
 .parte .barrita { width: 100%; margin: 0; }
 .parte-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .parte h3 { font: 400 22px/1.2 var(--letra-casilla); }
