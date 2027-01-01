@@ -11,9 +11,9 @@
   min-height: 100dvh; background: var(--fondo); color: var(--texto); font-family: var(--letra-texto);
 }
 [data-modo="oscuro"] .nuevo {
-  --sol: #163840; --fondo: #0F1D21; --superficie: #1B3037; --texto: #F4F4F5; --texto-2: #AFC3C8;
-  --principal: #F5C451; --sobre-principal: #1F1413; --sombra: #A8481F; --borde: #28525C; --halo: #F5C451;
-  --boton: #28525C; --hundido: #071114;
+  --sol: #1B4750; --fondo: #15313A; --superficie: #21454F; --texto: #F4F4F5; --texto-2: #AFC3C8;
+  --principal: #F5C451; --sobre-principal: #1F1413; --sombra: #A8481F; --borde: #060C0E; --halo: #F5C451;
+  --boton: #2E616C;
 }
 .nuevo svg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .nuevo .casilla { font-weight: 800; }
@@ -120,20 +120,21 @@
   .nuevo .parte h3 { font-size: 20px; }
 }
 
-/* De noche: azul petróleo, letra blanca y nada de bordes claros. Lo elegido va en amarillo. */
+/* De noche: azul petróleo, letra blanca y contornos negros. Lo elegido va en amarillo. */
 [data-modo="oscuro"] .nuevo {
   .portada { --tinta: #F4F4F5; }
-  .portada .boton.principal { --principal: #F5C451; --sobre-principal: #1F1413; --sombra: #A8481F; }
-  .portada .boton:not(.principal), .boton:not(.principal) { --borde: var(--hundido); background: var(--boton); border-color: var(--boton); color: var(--texto); }
+  .portada .boton.principal { --principal: #F5C451; --sobre-principal: #1F1413; }
+  .boton.principal { border-color: var(--borde); box-shadow: 0 5px 0 var(--borde); }
+  .boton:active { box-shadow: 0 0 0 var(--borde); }
+  .portada .boton:not(.principal), .boton:not(.principal) { --borde: #060C0E; background: var(--boton); color: var(--texto); }
   :focus-visible { outline-color: var(--halo); }
   h1 { color: #F5C451; }
   h1 span { color: var(--texto); }
   .secciones a[aria-current], .opciones input:checked + span { background: #F5C451; color: #1F1413; }
-  .opciones span { background: var(--superficie); border-color: transparent; }
-  .semana .casilla { --c-fondo: var(--boton); --c-borde: var(--boton); border-bottom-color: var(--hundido); }
-  .semana .bien { --c-fondo: var(--naranja); --c-borde: var(--naranja); --c-letra: #1F1413; }
+  .opciones span { background: var(--superficie); border-color: var(--borde); }
+  .semana .casilla { --c-fondo: var(--boton); --c-borde: var(--borde); }
+  .semana .bien { --c-fondo: var(--naranja); --c-letra: #1F1413; }
   .semana .es-hoy { border-color: #F5C451; }
-  .parte, .parte > svg { border-color: transparent; }
   .parte > svg { filter: brightness(.9); }
   .barrita i { background: #F5C451; }
 
