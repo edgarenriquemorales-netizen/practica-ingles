@@ -1,6 +1,7 @@
 import { h, avisar } from './dom.js';
 import { botonModo, colorDeBarra } from './apariencia.js';
-import { crearSignificado } from './significado.js';
+import { crearFicha } from './ficha-palabra.js';
+import { sirve } from './ejemplo.js';
 import { oraciones, trocear } from './texto-pdf.js';
 import { guardar, leer } from './guardado.js';
 import { abrirPdf } from './pdf.js';
@@ -18,8 +19,8 @@ export async function vistaLector(id) {
   let original = false, vivo = true, turno = 0, plazo;
   let letra = Math.min(LETRAS.length - 1, Math.max(0, Number(localStorage.getItem('letra-libro') ?? 1) || 0));
 
-  const significado = crearSignificado({
-    conFrase: true,
+  const ficha = crearFicha({
+    enElLibro: otraFrase,
     ya: (p) => leer('vocablos', p),
     guardarla: (x) => guardar('vocablos', { ...x, libro: id, pagina: libro.pagina, fecha: Date.now() }),
   });
@@ -36,7 +37,22 @@ export async function vistaLector(id) {
   const el = h('div.lector.nuevo', {},
     h('header.barra', {}, h('a.boton-banda', { href: '#/libro', icono: 'atras' }, 'Libros'), h('h1', {}, libro.nombre), h('div.barra-derecha', {}, menos, mas, botonModo())),
     h('main', {}, texto, estado),
-    h('footer.lector-pie', {}, significado.el, h('div.avance', { 'aria-hidden': 'true' }, barra), h('div.lector-botones', {}, antes, h('label', {}, numero, h('span', { 'aria-hidden': 'true' }, `de ${libro.paginas}`)), despues, comoEs)));
+    h('footer.lector-pie', {}, h('div.avance', { 'aria-hidden': 'true' }, barra), h('div.lector-botones', {}, antes, h('label', {}, numero, h('span', { 'aria-hidden': 'true' }, `de ${libro.paginas}`)), despues, comoEs)), ficha.el);
+
+  /** La misma palabra en otra frase del libro, en las páginas más cercanas. */
+  async function otraFrase(palabra, frase) {
+    const n = libro.pagina;
+    for (let d = 0; d <= 12; d++) {
+      for (const k of d ? [n + d, n - d] : [n]) {
+        if (!vivo || k < 1 || k > libro.paginas) continue;
+        for (const p of await pdf.texto(k).catch(() => [])) {
+          const en = p.titulo ? null : oraciones(p.texto).map((x) => x.replace(/\s+/g, ' ').trim()).find((x) => x !== frase && sirve(x, palabra));
+          if (en) return { en, pagina: k };
+        }
+      }
+    }
+    return null;
+  }
 
   function ponerLetra() {
     el.style.setProperty('--letra', `${LETRAS[letra]}px`);
@@ -57,7 +73,7 @@ export async function vistaLector(id) {
 
   async function mostrar(lado = 0) {
     const mio = ++turno, n = libro.pagina;
-    significado.cerrar();
+    ficha.cerrar();
     numero.value = n;
     antes.disabled = n <= 1;
     despues.disabled = n >= libro.paginas;
@@ -97,28 +113,21 @@ export async function vistaLector(id) {
     texto.querySelectorAll('.pal[tabindex="0"]').forEach((x) => { x.tabIndex = -1; });
     pal.tabIndex = 0;
     pal.classList.add('tocada');
-    significado.abrir(pal.textContent, pal.closest('.oracion').textContent.replace(/\s+/g, ' ').trim());
-    destapar();
+    const limpio = (t) => t.replace(/\s+/g, ' ');
+    const trozos = [...pal.closest('.oracion').childNodes], i = trozos.indexOf(pal);
+    const antes = limpio(trozos.slice(0, i).map((x) => x.textContent).join('')).trimStart(), despues = limpio(trozos.slice(i + 1).map((x) => x.textContent).join('')).trimEnd();
+    ficha.abrir({ palabra: pal.textContent, antes, frase: antes + pal.textContent + despues, marcada: `${antes}<b>${pal.textContent}</b>${despues}` });
   }
-  // El significado no tapa la palabra que se tocó, aunque crezca al llegar la traducción
-  const destapar = () => {
-    const pal = !significado.el.hidden && texto.querySelector('.pal.tocada');
-    const sobra = pal ? pal.getBoundingClientRect().bottom + 10 - significado.el.getBoundingClientRect().top : 0;
-    if (sobra > 0) scrollBy({ top: sobra, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  const tapa = new ResizeObserver(destapar);
-  tapa.observe(significado.el);
-  texto.addEventListener('click', (e) => { const p = e.target.closest('.pal'); if (p) tocar(p); else significado.cerrar(); });
+  texto.addEventListener('click', (e) => { const p = e.target.closest('.pal'); if (p) tocar(p); });
 
   const teclas = (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return;
+    if (ficha.abierta || e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return;
     const pal = document.activeElement?.classList.contains('pal') ? document.activeElement : null;
     const flecha = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (pal && flecha) {
       const todas = [...texto.querySelectorAll('.pal')], otra = todas[todas.indexOf(pal) + flecha];
       if (otra) { pal.tabIndex = -1; otra.tabIndex = 0; otra.focus(); }
     } else if (pal && (e.key === 'Enter' || e.key === ' ')) tocar(pal);
-    else if (e.key === 'Escape') significado.cerrar();
     else if (flecha) ir(libro.pagina + flecha);
     else return;
     e.preventDefault();
@@ -138,6 +147,6 @@ export async function vistaLector(id) {
   return {
     el,
     alMostrar() { colorDeBarra(el.querySelector('.barra')); lugar(); window.addEventListener('scroll', alBajar, { passive: true }); },
-    async destruir() { vivo = false; tapa.disconnect(); window.removeEventListener('scroll', alBajar); document.removeEventListener('keydown', teclas); await guardarLugar(); pdf.cerrar(); },
+    async destruir() { vivo = false; window.removeEventListener('scroll', alBajar); document.removeEventListener('keydown', teclas); await guardarLugar(); pdf.cerrar(); },
   };
 }

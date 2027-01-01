@@ -1,10 +1,10 @@
 // La tarjetita que dice qué significa una palabra. Aparece sobre los botones y no cierra el teclado.
 import { h } from './dom.js';
 import { masTraducciones } from './contexto.js';
-import { traducir, traducirFrase, otrasTraducciones, limpiar, diccionario } from './traduccion.js';
+import { traducirFrase, limpiar, diccionario } from './traduccion.js';
 
-/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conContexto(palabra, frase, lugar) da el significado dentro de la frase. alCambiar(alto) avisa cuando aparece, cambia de tamaño o se cierra. conFrase (el libro) agrega otras traducciones y el botón para traducir la frase. */
-export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false, conContexto = null, alCambiar = () => {} }) {
+/** ya(palabra) dice si está guardada; guardarla({ palabra, frase, es }) la guarda. conContexto(palabra, frase, lugar) da el significado dentro de la frase. alCambiar(alto) avisa cuando aparece, cambia de tamaño o se cierra. */
+export function crearSignificado({ ya: estaGuardada, guardarla, conContexto, alCambiar = () => {} }) {
   const texto = h('p', { role: 'status' });
   const extra = h('span.significado-extra');
   const el = h('div.significado', { hidden: true }, texto, extra,
@@ -48,7 +48,7 @@ export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false
     texto.replaceChildren(titulo, ' Buscando…');
     extra.replaceChildren();
     aparecer();
-    const [{ es, general, enFrase }, ya] = await Promise.all([conContexto ? conContexto(p, frase, lugar) : traducir(p).then((x) => ({ es: x })), Promise.resolve(estaGuardada(p)).catch(() => null)]);
+    const [{ es, general, enFrase }, ya] = await Promise.all([conContexto(p, frase, lugar), Promise.resolve(estaGuardada(p)).catch(() => null)]);
     if (mio !== turno) return;
     texto.replaceChildren(titulo, !es ? ' Sin traducción.' : es === p ? ' Se escribe igual en español, o es un nombre.' : ` ${es}`);
     const boton = h('button', { type: 'button', onclick: async () => {
@@ -59,16 +59,13 @@ export function crearSignificado({ ya: estaGuardada, guardarla, conFrase = false
       } catch { boton.disabled = false; boton.textContent = 'Reintentar'; }
     } }, ya ? 'Guardada' : 'Guardar');
     boton.disabled = !!ya;
-    extra.replaceChildren(...(!es ? [h('a', { href: diccionario(p), target: '_blank', rel: 'noopener' }, 'Diccionario')] : conFrase ? [h('button', { type: 'button', 'aria-label': 'Traducir la frase', onclick: () => abrirFrase(frase) }, 'Frase')] : []), boton);
-    if (conContexto && es) {
+    extra.replaceChildren(...(!es ? [h('a', { href: diccionario(p), target: '_blank', rel: 'noopener' }, 'Diccionario')] : []), boton);
+    if (es) {
       if (!enFrase) texto.append(h('small.otras', {}, 'Es su significado literal; no pude ver el de esta frase.'));
       const { literal, otra } = await masTraducciones(p, { es, general, enFrase });
       if (mio !== turno) return;
       if (literal || otra) texto.append(h('small.otras.varias', {}, literal && h('span', {}, `Literal: ${literal}`), otra && h('span', {}, `Otra: ${otra}`)));
     }
-    if (!conFrase || !es) return;
-    const otras = await otrasTraducciones(p, es);
-    if (mio === turno && otras.length) texto.append(h('small.otras', {}, `También: ${otras.join(', ')}`));
   }
   return { el, abrir, abrirFrase, cerrar };
 }

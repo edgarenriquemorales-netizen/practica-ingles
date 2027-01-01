@@ -38,13 +38,13 @@ export function marcar(frase, i) {
   return trozos.join(' ');
 }
 
-/** { es, general, enFrase }. enFrase: es el significado que tiene aquí, no el del diccionario. */
+/** i: el lugar de la palabra en la frase, o la frase ya marcada. Da { es, general, enFrase }. enFrase: es el significado que tiene aquí, no el del diccionario. */
 export async function enContexto(palabra, frase, i) {
   const p = limpiar(palabra);
   const [general, fraseEs] = await Promise.all([conocida(p), traducirFrase(frase)]);
   // Primero sin gastar consultas; si no se encuentra, se pregunta por la palabra marcada en su frase
-  const marcada = marcar(frase, i);
-  const es = buscarEnFrase(general, fraseEs) ?? (marcada && await pedirMarcada(marcada));
+  const marcada = typeof i === 'string' ? i : marcar(frase, i);
+  const es = buscarEnFrase(general, fraseEs) ?? (marcada && marcada.length < 490 && await pedirMarcada(marcada));
   if (es) return { es, general, enFrase: true };
   return { es: general ?? await traducir(p), general, enFrase: false };
 }
@@ -67,6 +67,14 @@ export async function masTraducciones(p, { es, general, enFrase }) {
   const vistas = [es, literal].filter(Boolean).join(' / ');
   const otra = elegirOtra(vistas, sabidas) ?? (!enFrase && es.includes(' / ') ? null : elegirOtra(vistas, await otrasTraducciones(p, sabidas[0] ?? es)));
   return { literal, otra };
+}
+
+/** Hasta cuatro traducciones distintas de la que ya se ve, con las de mi lista primero. */
+export async function otrasDe(p, { es, general }) {
+  const sabidas = (general ?? await traducir(p))?.split(' / ') ?? [];
+  const salida = [];
+  for (const o of [...sabidas, ...await otrasTraducciones(p, sabidas[0] ?? es)]) if (o && ![...es.split(' / '), ...salida].some((v) => casiIgual(v, o))) salida.push(o);
+  return salida.slice(0, 4);
 }
 
 /** Traduce las frases que falten, de una en una. Se detiene si el traductor deja de responder. */

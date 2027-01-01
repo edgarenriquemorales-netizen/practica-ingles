@@ -50,10 +50,12 @@ const guardadas = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) ?
 
 let lista;
 const miLista = () => (lista ??= fetch('palabras.json').then((r) => (r.ok ? r.json() : Promise.reject()))
-  .then((ps) => new Map(ps.map((p) => [p.en.toLowerCase(), p.es])))
+  .then((ps) => new Map(ps.map((p) => [p.en.toLowerCase(), p])))
   .catch(() => { lista = null; return new Map(); }));
 
-const recordar = (nuevas) => { try { localStorage.setItem(CLAVE, JSON.stringify({ ...guardadas(), ...nuevas })); } catch { /* sin espacio: se vuelve a pedir */ } };
+export const fraseDeMiLista = async (p) => (await miLista()).get(p)?.frase ?? null;
+export const recordado = (clave) => guardadas()[clave];
+export const recordar = (nuevas) => { try { localStorage.setItem(CLAVE, JSON.stringify({ ...guardadas(), ...nuevas })); } catch { /* sin espacio: se vuelve a pedir */ } };
 
 async function consultar(texto) {
   const pedirla = async (de) => (await fetch(direccion(texto, de), { signal: AbortSignal.timeout(8000) })).json();
@@ -76,10 +78,10 @@ function pedir(texto, clave, leer, extra) {
 /** Devuelven la traducción, o null si no se pudo. */
 export async function traducir(palabra) {
   const p = limpiar(palabra);
-  return (await miLista()).get(p) ?? pedir(p, p, leerRespuesta, (r, es) => ({ [`otras:${p}`]: leerOtras(r, p, es) }));
+  return (await miLista()).get(p)?.es ?? pedir(p, p, leerRespuesta, (r, es) => ({ [`otras:${p}`]: leerOtras(r, p, es) }));
 }
 /** El significado general si ya lo sé, sin consultar. */
-export const conocida = async (p) => (await miLista()).get(p) ?? guardadas()[p] ?? null;
+export const conocida = async (p) => (await miLista()).get(p)?.es ?? guardadas()[p] ?? null;
 /** Otras traducciones de una palabra; [] si no hay o no se pudo. Solo consulta si aún no se conocen. */
 export async function otrasTraducciones(palabra, principal) {
   const p = limpiar(palabra), clave = `otras:${p}`;
@@ -94,6 +96,22 @@ export async function otrasTraducciones(palabra, principal) {
     return otras;
   } catch { return []; }
 }
-export const traducirFrase = (frase) => pedir(frase, `frase:${frase}`, (r) => leerRespuesta(r, { frase: true }));
+const MAX_LETRAS = 450; // MyMemory no acepta más de 500 por consulta
+/** Parte una frase larga en sus comas, o entre palabras si no hay. */
+export function partir(frase, max = MAX_LETRAS) {
+  const partes = [];
+  let resto = frase.trim();
+  while (resto.length > max) {
+    const trozo = resto.slice(0, max), coma = Math.max(...[', ', '; ', ': ', '— '].map((c) => trozo.lastIndexOf(c)));
+    const corte = coma > max / 3 ? coma + 1 : trozo.lastIndexOf(' ') > 0 ? trozo.lastIndexOf(' ') : max;
+    partes.push(resto.slice(0, corte).trim());
+    resto = resto.slice(corte).trim();
+  }
+  return resto ? [...partes, resto] : partes;
+}
+export async function traducirFrase(frase) {
+  const es = await Promise.all(partir(frase).map((x) => pedir(x, `frase:${x}`, (r) => leerRespuesta(r, { frase: true }))));
+  return es.length && es.every(Boolean) ? es.join(' ') : null;
+}
 /** La palabra va marcada con <b> dentro de su frase; la respuesta trae marcada su traducción. */
 export const pedirMarcada = (marcada) => pedir(marcada, `marcada:${marcada}`, leerMarcada);
