@@ -237,6 +237,56 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 /* Con el celular acostado va sobre el video, para no tapar las casillas */
 .compacto.de-lado body:has(.escenario) .flotante { left: 19%; max-width: max(184px, 36vw); }
 
+/* Tarjetas: mis palabras y niveles */
+.nuevo :is(.mazo, .nivel) { color: #1F1413; border: 2.5px solid var(--borde); border-radius: 20px; }
+.nuevo .mazo h3 { font-size: 22px; font-weight: 800; }
+.nuevo .mazo > .boton.principal { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
+.nuevo .mazo > .boton { --borde: #1F1413; --sombra: #FFF3DC; }
+.nuevo .marcador { align-items: center; }
+.nuevo :is(.mazo, .nivel) .barrita { height: 9px; border-radius: 5px; background: rgb(255 255 255 / .45); border: 2px solid #1F1413; box-sizing: content-box; width: auto; justify-self: stretch; }
+.nuevo :is(.mazo, .nivel) .barrita i { background: #1F1413; }
+.nuevo .mis-palabras[open] { border: 2px solid var(--borde); border-radius: 14px; }
+.nuevo .mis-palabras[open] :focus-visible { outline-color: var(--halo); }
+.nuevo .nivel { transition: transform .12s; }
+.nuevo a.nivel:active { transform: scale(.985); }
+.nuevo .nivel .rotulo .casilla { --c-fondo: #FFF9EC; --c-borde: #1F1413; --c-letra: #1F1413; }
+.nuevo .nivel strong { font-weight: 750; }
+.nuevo .nivel > svg { width: 24px; stroke: currentColor; stroke-width: 2.6; }
+.nuevo .nivel.cerrado { background: none; color: var(--texto-2); border: 2.5px dashed color-mix(in srgb, var(--texto-2) 70%, var(--fondo)); }
+.nuevo .nivel.cerrado .rotulo .casilla { --c-fondo: transparent; --c-borde: var(--texto-2); --c-letra: var(--texto-2); }
+
+/* Un grupo de tarjetas */
+.nuevo.sesion { --margen: 16px; }
+.nuevo .sesion-cabeza { border-bottom: 2.5px solid var(--borde); }
+.nuevo .donde { font-weight: 750; }
+.nuevo .pasos [aria-current] { font-weight: 800; }
+.nuevo.sesion h1 { font-weight: 800; letter-spacing: -.01em; }
+.nuevo .cara { border: 2.5px solid var(--borde); border-radius: 24px; }
+.nuevo .debajo { border: 2.5px solid var(--borde); border-radius: 24px; opacity: 1; background: var(--tema); }
+.nuevo .frente strong { font-weight: 800; letter-spacing: -.01em; }
+.nuevo .reverso .rotulo .casilla { --c-fondo: #F5C451; --c-borde: #1F1413; --c-letra: #1F1413; }
+.nuevo .sello { border-width: 2.5px; border-radius: 12px; }
+.nuevo .figura img { border: 2px solid var(--borde); }
+.nuevo .botones-tarjeta .boton { padding: 0 6px; }
+.nuevo .vacio { border-color: var(--texto-2); }
+.nuevo :is(.lleno, .pista-figura strong) { font-weight: 800; }
+.nuevo .opciones-palabra .opcion { border-radius: 14px; transition: transform .12s; }
+.nuevo .opciones-palabra .opcion:not(:disabled):active { transform: scale(.97); }
+.nuevo .opcion.es-correcta { background: #F5C451; border-color: #1F1413; color: #1F1413; }
+.nuevo .lugar { height: calc(var(--c) * 1.2); border-color: var(--texto-2); }
+.nuevo .lugar:has(.letra) { border-color: transparent; }
+.nuevo .letra { --c-borde: var(--borde); }
+.nuevo .letra.en-mano { box-shadow: 0 10px 18px rgb(6 12 14 / .3); }
+.nuevo :is(.marcador, .nivel-abierto) .casilla { --c-fondo: #F5C451; --c-borde: #1F1413; --c-letra: #1F1413; }
+.nuevo .nivel-abierto { border: 2.5px solid var(--borde); border-radius: 22px; }
+.nuevo .nivel-abierto .casilla { --c-fondo: #FFF9EC; }
+.nuevo .cambios b { font-weight: 700; }
+.nuevo.vacia { padding-inline: var(--lado); }
+.nuevo.vacia h1 { font-weight: 800; }
+@media (max-width: 359px) { .nuevo .botones-tarjeta .boton { font-size: 15px; padding: 0 2px; } .nuevo .botones-tarjeta svg { width: 19px; } }
+@media (max-width: 599px) { .breve .portada-texto > p { margin: 14px 0 0; font-size: 16px; } }
+@media (min-width: 900px) { .breve .portada-texto > p { margin-bottom: 0; } }
+
 /* De noche: azul petróleo, letra blanca y contornos negros. Lo elegido va en amarillo. */
 [data-modo="oscuro"] .nuevo {
   .portada { --tinta: #F4F4F5; }
@@ -255,21 +305,20 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
   .parte > svg { filter: brightness(.9); }
   .barrita i { background: #F5C451; }
 
-  /* El dibujo, también de noche. El gato negro se perdía, así que es naranja */
+  /* El dibujo, también de noche. El gato negro se perdía, así que es blanco */
   .escena > path:first-of-type { fill: #6FA3A3; }
   .escena [fill="#FFF9EC"] { fill: #FFF; }
   .escena g[clip-path] [fill="#FFF3DC"], .escena .e3, .escena .e1 circle { fill: #F5C451; }
   .escena g[clip-path] [fill="#F5C451"] { fill: #C98A3C; }
   .escena .e1 path { fill: var(--linea); stroke: var(--linea); }
   .escena .e4 { stroke: #F5C451; }
-  .escena .hoja path:last-child, .escena .cola { stroke: var(--naranja); }
-  .escena .gato > path:first-child { fill: var(--naranja); }
+  .escena .hoja path:last-child { stroke: var(--naranja); }
+  .escena .cola { stroke: #F4F4F5; }
+  .escena .gato > path:first-child { fill: #F4F4F5; }
   .escena .gato path:not(.cola, :first-child) { stroke: var(--linea); }
-  .breve .escena .gato > path:first-child { fill: #F4F4F5; }
-  .breve .escena .cola { stroke: #F4F4F5; }
 
   /* Videos */
-  .barra, .escenario { --tinta: #F4F4F5; --tema: var(--sol); }
+  .barra, .escenario, .sesion-cabeza { --tinta: #F4F4F5; --tema: var(--sol); }
   .barra .opciones input:checked + span, .escenario .opciones input:checked + span { color: #1F1413; }
   .casilla:not(.bien, .revelada) { --c-fondo: var(--superficie); }
   .cifra .casilla { --c-fondo: #F5C451; }
@@ -278,4 +327,12 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
   .significado, .menu-lista { background: #2A535E; }
   .menu-lista button:hover { background: var(--superficie); }
   ::placeholder { color: var(--texto-2); }
+
+  /* Tarjetas */
+  .mazo, .nivel:not(.cerrado) { filter: brightness(.94); }
+  .mazo > .boton:not(.principal) { color: var(--texto); }
+  .reverso .rotulo .casilla, .marcador .casilla { --c-fondo: #F5C451; }
+  .nivel .rotulo .casilla, .nivel-abierto .casilla { --c-fondo: #FFF; }
+  .nivel.cerrado .rotulo .casilla { --c-fondo: transparent; }
+  .sesion-cabeza .avance { background: var(--fondo); }
 }

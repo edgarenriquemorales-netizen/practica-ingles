@@ -15,7 +15,7 @@ const FASES = ['deslizar', 'completar', 'ordenar'];
 const JUEGOS = { deslizar: juegoDeslizar, completar: juegoCompletar, ordenar: juegoOrdenar };
 const TITULOS = { deslizar: '¿Cómo se dice en inglés?', completar: 'Completa la frase', ordenar: 'Ordena las letras' };
 
-const aviso = (titulo, texto, ...botones) => ({ el: h('div.vacia', {}, h('h1', {}, titulo), h('p', {}, texto), h('div.portada-botones', {}, botones, h('a.boton', { href: '#/tarjetas' }, 'Volver a las tarjetas'))), destruir() {} });
+const aviso = (titulo, texto, ...botones) => ({ el: h('div.vacia.nuevo', {}, h('h1', {}, titulo), h('p', {}, texto), h('div.portada-botones', {}, botones, h('a.boton', { href: '#/tarjetas' }, 'Volver a las tarjetas'))), destruir() {} });
 
 export async function vistaGrupo(seccion) {
   if (!existe(seccion)) return aviso('No encontré esas tarjetas', 'Elige una sección de la lista.');
@@ -57,7 +57,7 @@ export async function vistaGrupo(seccion) {
   const cuenta = h('p.cuenta');
   const barra = h('i');
   const pasos = h('ol.pasos', { 'aria-label': 'Actividades' }, ['Deslizar', 'Completar', 'Ordenar'].map((t) => h('li', {}, t)));
-  const el = h('div.sesion', { 'data-tema': temaDe(seccion) },
+  const el = h('div.sesion.nuevo', { 'data-tema': temaDe(seccion) },
     h('header.sesion-cabeza', {},
       h('div.barra', {}, h('a.boton-banda', { href: '#/tarjetas', icono: 'atras' }, 'Tarjetas'), h('p.donde', {}, nombreDe(seccion)), h('div.barra-derecha', {}, botonModo())),
       pasos, h('div.avance', { 'aria-hidden': 'true' }, barra)),

@@ -1,6 +1,7 @@
 import { h, avisar, plural } from './dom.js';
 import { ICONOS } from './iconos.js';
-import { botonModo, rotulo, secciones, colorDeBarra, dibujo } from './apariencia.js';
+import { cabecera, rotulo, colorDeBarra } from './apariencia.js';
+import { escena } from './escenas.js';
 import { completada, pendientes, estadoDeNiveles, elDia, ESCALONES } from './tarjetas.js';
 import { misPalabras, leerProgreso, palabrasDe, SECCIONES, TEMA_NIVEL } from './mazos.js';
 import { guardar, leer, quitar, todos } from './guardado.js';
@@ -83,14 +84,14 @@ export async function vistaTarjetas() {
     return el;
   });
 
-  const el = h('div.biblioteca', {},
-    h('header.portada', {},
-      h('div.portada-arriba', {}, rotulo('Tarjetas', 'h1'), botonModo()),
-      secciones('#/tarjetas'),
-      h('p', {}, 'Practica en grupos de diez. Cada palabra sube un escalón por día; con cinco, está completada.'),
-      dibujo('sol')),
+  const el = h('div.biblioteca.nuevo.entra', {},
+    h('header.portada.breve', {},
+      cabecera('#/tarjetas'),
+      h('div.portada-centro', {}, escena('mazos'), h('div.portada-texto', {},
+        h('h1', {}, 'Tarjetas', h('span', {}, 'Practica en grupos de diez')),
+        h('p', {}, 'Cada palabra sube un escalón por día. Con cinco, está completada.')))),
     h('main.mazos', {},
       h('h2', {}, 'Mis palabras'), h('div.mazo-fila', {}, mias),
       h('h2', {}, 'Niveles'), h('div.niveles', {}, niveles)));
-  return { el, alMostrar: () => colorDeBarra(document.body), destruir() {} };
+  return { el, alMostrar: () => { colorDeBarra(el.querySelector('.portada')); setTimeout(() => el.classList.remove('entra'), 900); }, destruir() {} };
 }
