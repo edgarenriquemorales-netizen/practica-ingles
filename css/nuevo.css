@@ -313,6 +313,35 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 @media (max-width: 599px) { .breve .portada-texto > p { margin: 14px 0 0; font-size: 16px; } }
 @media (min-width: 900px) { .breve .portada-texto > p { margin-bottom: 0; } }
 
+/* Libro: la lista y el lector */
+.nuevo .libros { gap: 14px; }
+.nuevo .libro { gap: 4px; overflow: hidden; border: 2.5px solid var(--borde); border-radius: 20px; }
+.nuevo .libro strong { font-weight: 750; }
+.nuevo .libro .barrita { height: 9px; background: color-mix(in srgb, var(--texto) 14%, transparent); border-radius: 5px; }
+.nuevo .libro .barrita i { background: var(--naranja); }
+.lomo { align-self: stretch; display: grid; place-items: center; flex: none; width: 84px; background: #8FA58C; border-right: 2.5px solid var(--borde); }
+.libro:nth-child(3n + 2) .lomo { background: #F5C451; }
+.libro:nth-child(3n) .lomo { background: #E2703A; }
+.nuevo .lomo svg { width: 62px; height: auto; margin: 0; background: none; stroke: var(--linea); stroke-width: 3.4; }
+.nuevo .portada .estado { padding: 12px 0 0; min-height: 0; color: inherit; }
+.nuevo .portada .estado:empty { display: none; }
+.nuevo .portada .estado.error { color: #7A1408; }
+.nuevo.lector { --margen: 16px; }
+.nuevo.lector .barra { background: var(--sol); border-bottom: 2.5px solid var(--borde); z-index: 3; }
+.nuevo.lector .barra h1 { font-weight: 750; letter-spacing: 0; }
+/* Acostado, la barra se va con la página para dejar sitio al texto */
+.compacto .nuevo.lector .barra { display: flex; position: static; min-height: 48px; }
+.nuevo .pagina h2 { font-weight: 800; }
+.nuevo .pal.tocada { background: #F5C451; color: #1F1413; box-shadow: 0 0 0 2px #F5C451; }
+.nuevo .pagina canvas { border: 2px solid var(--borde); border-radius: 12px; }
+.nuevo .lector-pie .avance { height: 7px; }
+.nuevo .lector-botones { padding-top: 10px; }
+.nuevo .lector-botones .boton { padding: 0 13px; }
+.nuevo .lector-botones input { text-align: center; font-weight: 650; }
+.nuevo .boton[aria-pressed="true"] { background: var(--principal); color: var(--sobre-principal); transform: translateY(3px); box-shadow: 0 2px 0 var(--sombra); }
+@media (max-width: 359px) { .nuevo .lector-botones .boton { padding: 0 8px; } }
+@media (min-width: 760px) { .nuevo .libros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* De noche: azul petróleo, letra blanca y contornos negros. Lo elegido va en amarillo. */
 [data-modo="oscuro"] .nuevo {
   .portada { --tinta: #F4F4F5; }
@@ -361,4 +390,13 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
   .nivel .rotulo .casilla, .nivel-abierto .casilla { --c-fondo: #FFF; }
   .nivel.cerrado .rotulo .casilla { --c-fondo: transparent; }
   .sesion-cabeza .avance { background: var(--fondo); }
+
+  /* Libro */
+  .portada .estado.error { color: #FFB4A0; }
+  .pagina { color: #E6ECED; }
+  .lomo { filter: brightness(.94); }
+  .boton[aria-pressed="true"] { background: #F5C451; color: #1F1413; }
 }
+/* Lo que se ve detrás mientras carga o al estirar la página */
+body { background: #FFF3DC; }
+[data-modo="oscuro"] body { background: #15313A; }

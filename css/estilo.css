@@ -1,5 +1,3 @@
-@font-face { font-family: "Caprasimo"; src: url("../fuentes/caprasimo.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Atkinson Next"; src: url("../fuentes/atkinson-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 /* Otoño setentero. Los tonos salen de la paleta «70's vibes»; los marcados con * son
    el mismo tono más claro u oscuro, para que el texto se lea bien. */
@@ -12,8 +10,8 @@
   --borde: #985F42; --hoja: #E9C592; /* * */
   --tinta: #2E1512; /* * texto sobre los colores de tema, igual en los dos modos */
   --crema: #FFF6E6;
-  --letra-casilla: "Caprasimo", Georgia, serif;
-  --letra-texto: "Atkinson Next", system-ui, sans-serif;
+  --letra-casilla: "Hanken", Georgia, serif;
+  --letra-texto: "Hanken", system-ui, sans-serif;
   --margen: 16px;
 }
 [data-modo="oscuro"] {

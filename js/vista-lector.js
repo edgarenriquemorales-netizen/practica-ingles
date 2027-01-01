@@ -10,7 +10,7 @@ const LETRAS = [17, 19, 21, 24, 28];
 
 export async function vistaLector(id) {
   const libro = await leer('libros', id);
-  const vacia = (titulo, texto) => ({ el: h('div.vacia', {}, h('h1', {}, titulo), h('p', {}, texto), h('a.boton.principal', { href: '#/libro' }, 'Volver a mis libros')), destruir() {} });
+  const vacia = (titulo, texto) => ({ el: h('div.vacia.nuevo', {}, h('h1', {}, titulo), h('p', {}, texto), h('a.boton.principal', { href: '#/libro' }, 'Volver a mis libros')), destruir() {} });
   if (!libro) return vacia('No encontré ese libro', 'Quizá lo quitaste o está en otro navegador. Cárgalo de nuevo.');
   let pdf;
   try { pdf = await abrirPdf(libro.archivo); } catch (e) { return vacia('No se pudo abrir el libro', e.message); }
@@ -33,7 +33,7 @@ export async function vistaLector(id) {
   const menos = h('button.boton-banda', { type: 'button', 'aria-label': 'Letra más chica', onclick: () => cambiarLetra(-1) }, 'A−');
   const mas = h('button.boton-banda', { type: 'button', 'aria-label': 'Letra más grande', onclick: () => cambiarLetra(1) }, 'A+');
   const comoEs = h('button.boton', { type: 'button', 'aria-pressed': 'false', onclick: () => { original = !original; comoEs.setAttribute('aria-pressed', original); mostrar(); } }, 'Ver original');
-  const el = h('div.lector', {},
+  const el = h('div.lector.nuevo', {},
     h('header.barra', {}, h('a.boton-banda', { href: '#/libro', icono: 'atras' }, 'Libros'), h('h1', {}, libro.nombre), h('div.barra-derecha', {}, menos, mas, botonModo())),
     h('main', {}, texto, estado),
     h('footer.lector-pie', {}, significado.el, h('div.avance', { 'aria-hidden': 'true' }, barra), h('div.lector-botones', {}, antes, h('label', {}, numero, h('span', { 'aria-hidden': 'true' }, `de ${libro.paginas}`)), despues, comoEs)));
@@ -90,7 +90,7 @@ export async function vistaLector(id) {
     const p = libro.parrafo && texto.querySelector(`[data-p="${libro.parrafo}"]`);
     if (p) scrollTo(0, p.getBoundingClientRect().top + scrollY - cabeza() - 8);
   }
-  const cabeza = () => el.querySelector('.barra').offsetHeight;
+  const cabeza = () => { const b = el.querySelector('.barra'); return getComputedStyle(b).position === 'sticky' ? b.offsetHeight : 0; };
 
   function tocar(pal) {
     texto.querySelector('.pal.tocada')?.classList.remove('tocada');
@@ -98,7 +98,16 @@ export async function vistaLector(id) {
     pal.tabIndex = 0;
     pal.classList.add('tocada');
     significado.abrir(pal.textContent, pal.closest('.oracion').textContent.replace(/\s+/g, ' ').trim());
+    destapar();
   }
+  // El significado no tapa la palabra que se tocó, aunque crezca al llegar la traducción
+  const destapar = () => {
+    const pal = !significado.el.hidden && texto.querySelector('.pal.tocada');
+    const sobra = pal ? pal.getBoundingClientRect().bottom + 10 - significado.el.getBoundingClientRect().top : 0;
+    if (sobra > 0) scrollBy({ top: sobra, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const tapa = new ResizeObserver(destapar);
+  tapa.observe(significado.el);
   texto.addEventListener('click', (e) => { const p = e.target.closest('.pal'); if (p) tocar(p); else significado.cerrar(); });
 
   const teclas = (e) => {
@@ -129,6 +138,6 @@ export async function vistaLector(id) {
   return {
     el,
     alMostrar() { colorDeBarra(el.querySelector('.barra')); lugar(); window.addEventListener('scroll', alBajar, { passive: true }); },
-    async destruir() { vivo = false; window.removeEventListener('scroll', alBajar); document.removeEventListener('keydown', teclas); await guardarLugar(); pdf.cerrar(); },
+    async destruir() { vivo = false; tapa.disconnect(); window.removeEventListener('scroll', alBajar); document.removeEventListener('keydown', teclas); await guardarLugar(); pdf.cerrar(); },
   };
 }

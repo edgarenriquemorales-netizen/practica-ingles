@@ -28,7 +28,7 @@ const buscar = (hash) => { for (const [re, hondo, lugar, abrir] of RUTAS) { cons
 async function preparar(ruta) {
   try { return await ruta.abrir(); } catch (e) {
     console.error(e);
-    return { el: h('div.vacia', {}, h('h1', {}, 'No se pudo cargar la página'), h('p', {}, 'Revisa tu conexión y vuelve a intentarlo.'), h('button.boton.principal', { onclick: () => location.reload() }, 'Reintentar')), destruir() {} };
+    return { el: h('div.vacia.nuevo', {}, h('h1', {}, 'No se pudo cargar la página'), h('p', {}, 'Revisa tu conexión y vuelve a intentarlo.'), h('button.boton.principal', { onclick: () => location.reload() }, 'Reintentar')), destruir() {} };
   }
 }
 
