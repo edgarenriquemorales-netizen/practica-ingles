@@ -401,14 +401,14 @@ dialog .estado.aviso { padding: 10px 14px; }
 .pie-juego { display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; }
 .pie-juego .principal { margin-left: auto; }
 
-.deslizar { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 12px; justify-items: center; }
+.deslizar { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 16px; justify-items: center; }
 .mesa { position: relative; width: min(100%, 420px); min-height: 300px; max-height: 460px; }
 .tarjeta-palabra, .debajo { position: absolute; inset: 0; border-radius: 22px; }
 .debajo { background: var(--superficie); border: 2px solid var(--borde); opacity: .75; transform: translateY(9px) scale(.95); }
 .tarjeta-palabra { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; --si: 0; --no: 0; perspective: 1100px; z-index: 1; will-change: transform; }
 .tarjeta-palabra:active { cursor: grabbing; }
 .tarjeta-palabra.sale { z-index: 3; pointer-events: none; }
-.giro { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 250ms cubic-bezier(.3, .2, .2, 1); }
+.giro { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 560ms cubic-bezier(.45, .05, .25, 1); }
 .volteada .giro { transform: rotateY(180deg); }
 .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 22px; text-align: center; border-radius: 22px; background: var(--superficie); border: 2.5px solid var(--texto); border-bottom-width: 7px; overflow: hidden; }
 .frente strong { font: 400 clamp(28px, 9cqw, 40px)/1.15 var(--letra-casilla); text-wrap: balance; overflow-wrap: anywhere; }
@@ -427,15 +427,14 @@ dialog .estado.aviso { padding: 10px 14px; }
 .botones-tarjeta .boton { padding: 0 6px; min-height: 50px; }
 @media (max-width: 899px) { .botones-tarjeta kbd { display: none; } }
 @media (max-width: 359px) { .botones-tarjeta .boton { gap: 4px; padding: 0 2px; font-size: 16px; } }
-@media (min-width: 600px) and (min-height: 521px) { .deslizar { grid-template-rows: minmax(0, min(460px, calc(100dvh - 416px))) auto auto; align-content: start; } }
+@media (min-width: 600px) and (min-height: 521px) { .deslizar { grid-template-rows: minmax(0, min(460px, calc(100dvh - 400px))) auto; align-content: start; } }
 /* Celular acostado: la tarjeta y sus botones, lado a lado */
 @media (max-height: 520px) and (min-width: 560px) {
   .sesion .barra { min-height: 48px; }
   .sesion-cuerpo { padding-block: 8px; gap: 6px; }
-  .deslizar { grid-template: 1fr auto auto 1fr / minmax(0, 1.5fr) minmax(170px, 1fr); column-gap: 20px; }
+  .deslizar { grid-template: 1fr auto 1fr / minmax(0, 1.5fr) minmax(170px, 1fr); column-gap: 20px; }
   .mesa { grid-area: 1 / 1 / -1 / 2; min-height: 208px; }
-  .botones-tarjeta { grid-area: 2 / 2; grid-template-columns: minmax(0, 1fr); }
-  .deslizar .enlace { grid-area: 3 / 2; }
+  .mandos { grid-area: 2 / 2; }
   .cara { padding: 10px 16px; gap: 8px; }
   .cara .emoji { font-size: 52px; }
   .cara .figura img { max-height: 84px; }
@@ -532,7 +531,6 @@ dialog .estado.aviso { padding: 10px 14px; }
   .sesion-cuerpo { padding: 26px 16px 30px; gap: 16px; }
   .sesion h1 { font-size: 30px; }
   .mesa { min-height: 380px; }
-  .botones-tarjeta { width: min(100%, 520px); }
   .frase-hueco { font-size: 30px; }
   .respuesta, .monton { --c: 52px; }
   .emoji { font-size: 92px; }
@@ -615,8 +613,11 @@ dialog .estado.aviso { padding: 10px 14px; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: 160ms both aparece !important; }
   ::view-transition-old(root) { animation-direction: reverse !important; }
   .tarjeta .miniatura { transition: none !important; }
-  .casilla.bien, .giro { transition: none; }
-  .volteada .giro, .giro { animation: aparece 140ms; }
+  .casilla.bien { transition: none; }
+  /* Sin girar: una cara se desvanece y aparece la otra */
+  .giro, .volteada .giro { transform: none; transition: none; }
+  .reverso { transform: none; opacity: 0; pointer-events: none; transition: opacity 320ms ease; }
+  .volteada .reverso { opacity: 1; pointer-events: auto; }
   .nivel-abierto .casilla { animation: aparece 160ms both; }
   .avance i { transition: none; }
   .boton:active { transform: none; }

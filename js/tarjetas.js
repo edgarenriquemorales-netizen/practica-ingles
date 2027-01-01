@@ -17,7 +17,7 @@ export function acertar(p, hoy) {
   return { ...p, escalon: p.escalon + (sube ? 1 : 0), subio: sube ? hoy : p.subio, visto: hoy, ultimaMal: false };
 }
 export const fallar = (p, hoy) => ({ ...p, escalon: Math.max(0, p.escalon - 1), visto: hoy, fallos: p.fallos + 1, ultimaMal: true });
-/** «Ya me la sé». */
+/** «Ya conocida». */
 export const dominar = (p, hoy) => ({ ...p, escalon: ESCALONES, visto: hoy, ultimaMal: false });
 export const completada = (p) => (p?.escalon ?? 0) >= ESCALONES;
 
@@ -165,4 +165,17 @@ export function cerrarGrupo(grupo, progreso, hoy) {
     const despues = grupo.fallos.includes(p.en) ? fallar(antes, hoy) : acertar(antes, hoy);
     return { palabra: p, antes, despues };
   });
+}
+
+/** La palabra que entra al grupo cuando una sale por conocida. undefined si no queda ninguna. */
+export function reemplazo(palabras, grupo, progreso, hoy, azar = Math.random) {
+  const dentro = new Set(grupo.palabras.map((p) => p.en));
+  return elegirGrupo(palabras.filter((p) => p.es && !dentro.has(p.en)), progreso, hoy, { max: 1, repasos: 1, azar })[0];
+}
+
+/** El grupo sin esas palabras, o null si se queda vacío. */
+export function sinPalabras(grupo, fuera) {
+  const g = { ...grupo, palabras: grupo.palabras.filter((p) => !fuera.has(p.en)), cola: grupo.cola.filter((en) => !fuera.has(en)), fallos: grupo.fallos.filter((en) => !fuera.has(en)) };
+  g.total = Math.max(g.cola.length, (grupo.total ?? grupo.palabras.length) - (grupo.cola.length - g.cola.length));
+  return g.palabras.some((p) => !g.dominadas.includes(p.en)) ? g : null;
 }

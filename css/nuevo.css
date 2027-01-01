@@ -240,8 +240,8 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 /* Tarjetas: mis palabras y niveles */
 .nuevo :is(.mazo, .nivel) { color: #1F1413; border: 2.5px solid var(--borde); border-radius: 20px; }
 .nuevo .mazo h3 { font-size: 22px; font-weight: 800; }
-.nuevo .mazo > .boton.principal { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
-.nuevo .mazo > .boton { --borde: #1F1413; --sombra: #FFF3DC; }
+.nuevo .mazo .boton.principal { background: var(--principal); border-color: var(--principal); color: var(--sobre-principal); }
+.nuevo .mazo .boton { --borde: #1F1413; --sombra: #FFF3DC; }
 .nuevo .marcador { align-items: center; }
 .nuevo :is(.mazo, .nivel) .barrita { height: 9px; border-radius: 5px; background: rgb(255 255 255 / .45); border: 2px solid #1F1413; box-sizing: content-box; width: auto; justify-self: stretch; }
 .nuevo :is(.mazo, .nivel) .barrita i { background: #1F1413; }
@@ -268,6 +268,38 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 .nuevo .sello { border-width: 2.5px; border-radius: 12px; }
 .nuevo .figura img { border: 2px solid var(--borde); }
 .nuevo .botones-tarjeta .boton { padding: 0 6px; }
+.mandos { display: grid; gap: 14px; width: min(100%, 420px); }
+.botones-tarjeta:not(:focus-within) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.pistas { display: flex; justify-content: space-between; padding: 0 6px; font-weight: 650; color: var(--texto-2); }
+.conocer, .mazo-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.conocer .boton { flex: 1; }
+.nuevo .mazo-botones .boton.principal { --sombra: #FFF3DC; }
+.nuevo .sello.ya { inset: 0; margin: auto; width: max-content; height: max-content; z-index: 2; padding: 10px 20px; font-size: 26px; font-weight: 800; rotate: -8deg; background: #F5C451; color: #1F1413; border-color: #1F1413; }
+.nuevo .sello.ya svg { width: 28px; stroke: currentColor; stroke-width: 3.4; }
+.nuevo .niveles { align-items: start; }
+@media (min-height: 521px) { .nuevo.sesion:has(.deslizar) .estado { min-height: 72px; } }
+.nivel-abre { display: grid; gap: 10px; justify-items: start; }
+.nivel-abre .nivel { width: 100%; }
+
+/* Quitar conocidas */
+.nuevo .lista-conocidas { max-width: 1000px; grid-template-rows: auto auto 1fr; align-content: start; padding: 20px 20px 24px; gap: 6px; }
+.lista-conocidas .cuenta { white-space: normal; margin-bottom: 10px; }
+.conocidas { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); align-content: start; gap: 10px; }
+.conocida { position: relative; min-height: 62px; padding: 8px 34px 8px 14px; display: grid; align-content: center; text-align: left; line-height: 1.25; background: var(--superficie); color: var(--texto); border: 2px solid var(--borde); border-radius: 14px; overflow-wrap: anywhere; transition: transform .12s; }
+.conocida:active { transform: scale(.96); }
+.conocida b { font-weight: 750; }
+.conocida span { font-size: 15px; color: var(--texto-2); }
+.conocida svg { position: absolute; right: 9px; top: 9px; width: 20px; stroke: currentColor; stroke-width: 3.2; visibility: hidden; }
+.conocida[aria-pressed="true"] { background: #F5C451; color: #1F1413; }
+.conocida[aria-pressed="true"] span { color: inherit; }
+.conocida[aria-pressed="true"] svg { visibility: visible; }
+.compacto .sesion:has(.lista-conocidas) .barra { display: grid; }
+.pegadas-abajo .boton[hidden] { display: none; }
+.pegadas-abajo { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; padding: 12px 16px max(10px, env(safe-area-inset-bottom)); background: var(--fondo); border-top: 2.5px solid var(--borde); }
+.nuevo .pegadas-abajo .estado { flex-basis: 100%; min-height: 0; padding: 0; text-align: center; }
+.pegadas-abajo .estado:empty { display: none; }
+.nuevo .pegadas-abajo .boton { padding: 0 15px; }
+.nuevo.sesion:has(.lista-conocidas) { grid-template-rows: auto 1fr auto; }
 .nuevo .vacio { border-color: var(--texto-2); }
 .nuevo :is(.lleno, .pista-figura strong) { font-weight: 800; }
 .nuevo .opciones-palabra .opcion { border-radius: 14px; transition: transform .12s; }
@@ -330,7 +362,7 @@ dialog.nuevo::backdrop { background: rgb(10 14 15 / .65); }
 
   /* Tarjetas */
   .mazo, .nivel:not(.cerrado) { filter: brightness(.94); }
-  .mazo > .boton:not(.principal) { color: var(--texto); }
+  .mazo .boton:not(.principal) { color: var(--texto); }
   .reverso .rotulo .casilla, .marcador .casilla { --c-fondo: #F5C451; }
   .nivel .rotulo .casilla, .nivel-abierto .casilla { --c-fondo: #FFF; }
   .nivel.cerrado .rotulo .casilla { --c-fondo: transparent; }

@@ -116,3 +116,20 @@ test('al cerrar el grupo cada palabra sube o baja; las dominadas no se tocan', (
   const r = T.cerrarGrupo({ palabras, fallos: ['b'], dominadas: ['c'] }, mapa({ ...T.nueva('b'), escalon: 2 }), hoy);
   assert.deepEqual(r.map((x) => [x.palabra.en, x.antes.escalon, x.despues.escalon]), [['a', 0, 1], ['b', 2, 1]]);
 });
+
+test('al marcar una como conocida entra otra que no esté en el grupo ni dominada', () => {
+  const palabras = ['a', 'b', 'c', 'd'].map((en) => ({ en, es: en })).concat({ en: 'e', es: '' });
+  const grupo = { palabras: palabras.slice(0, 2) };
+  const progreso = mapa({ ...T.nueva('c'), escalon: 5 });
+  assert.equal(T.reemplazo(palabras, grupo, progreso, hoy).en, 'd');
+  grupo.palabras.push(palabras[3]);
+  assert.equal(T.reemplazo(palabras, grupo, progreso, hoy), undefined);
+});
+
+test('quitar varias también las saca del grupo a medias', () => {
+  const grupo = { palabras: ['a', 'b', 'c'].map((en) => ({ en })), cola: ['b', 'c'], fallos: ['c'], dominadas: [], total: 3 };
+  const g = T.sinPalabras(grupo, new Set(['c']));
+  assert.deepEqual([g.palabras.length, g.cola, g.fallos, g.total], [2, ['b'], [], 2]);
+  assert.equal(T.sinPalabras(grupo, new Set(['a', 'b', 'c'])), null);
+  assert.equal(grupo.cola.length, 2);
+});

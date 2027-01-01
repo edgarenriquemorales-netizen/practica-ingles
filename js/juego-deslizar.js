@@ -2,19 +2,24 @@ import { h, avisar } from './dom.js';
 import { rotulo } from './apariencia.js';
 import { figura } from './figura.js';
 import { arrastrar } from './arrastre.js';
-import { lanzar, regresar } from './movimiento.js';
+import { lanzar, regresar, levantar, despedir } from './movimiento.js';
 
 const LEJOS = 90, RAPIDO = 0.45; // px, px/ms
 
-export function juegoDeslizar({ estado, imagenDe, actual, siguiente, fallo, dominarla }) {
+export function juegoDeslizar({ estado, imagenDe, actual, siguiente, fallo, dominarla, seccion }) {
   const mesa = h('div.mesa');
-  const boton = (clase, icono, texto, tecla, hacer) => h(`button.boton${clase}`, { type: 'button', icono, onclick: hacer }, h('span', {}, texto), h('kbd', {}, tecla));
+  const boton = (clase, icono, texto, hacer) => h(`button.boton${clase}`, { type: 'button', icono, onclick: hacer }, h('span', {}, texto));
   const el = h('div.deslizar', {}, mesa,
-    h('div.botones-tarjeta', {},
-      boton('', 'error', 'No la sé', '←', () => decidir(-1)),
-      boton('', 'voltear', 'Voltear', 'Espacio', () => voltear()),
-      boton('.principal', 'acierto', 'La sé', '→', () => decidir(1))),
-    h('button.enlace', { type: 'button', onclick: () => { quitarla(); dominarla(); } }, 'Ya me la sé: no volver a mostrarla'));
+    h('div.mandos', {},
+      h('p.pistas', {}, h('span', {}, '← No la sé'), h('span', {}, 'La sé →')),
+      // Solo aparecen al llegar con Tab, para quien no puede deslizar
+      h('div.botones-tarjeta', {},
+        boton('', 'error', 'No la sé', () => decidir(-1)),
+        boton('', 'voltear', 'Voltear', () => voltear()),
+        boton('.principal', 'acierto', 'La sé', () => decidir(1))),
+      h('div.conocer', {},
+        h('button.boton', { type: 'button', title: 'No volver a mostrarla', onclick: () => conocida() }, 'Ya conocida'),
+        h('a.boton', { href: `#/tarjetas/${seccion}/conocidas`, title: 'Marcar varias palabras a la vez' }, 'Quitar varias'))));
   let tarjeta = null, apagar = null;
 
   function crear(p) {
@@ -26,13 +31,14 @@ export function juegoDeslizar({ estado, imagenDe, actual, siguiente, fallo, domi
     const sellos = [h('span.sello.si', { icono: 'acierto', 'aria-hidden': 'true' }, 'La sé'), h('span.sello.no', { icono: 'error', 'aria-hidden': 'true' }, 'No la sé')];
     const giro = h('div.giro', {}, frente, reverso);
     const t = h('div.tarjeta-palabra', {}, giro, sellos);
-    t.frente = frente; t.reverso = reverso;
+    t.giro = giro; t.frente = frente; t.reverso = reverso;
     return t;
   }
 
   function voltear() {
     if (!tarjeta) return;
     const v = tarjeta.classList.toggle('volteada');
+    levantar(tarjeta.giro);
     tarjeta.frente.setAttribute('aria-hidden', v);
     tarjeta.reverso.setAttribute('aria-hidden', !v);
     const p = actual();
@@ -54,6 +60,17 @@ export function juegoDeslizar({ estado, imagenDe, actual, siguiente, fallo, domi
     if (lado < 0) { fallo(p.en); avisar(estado, `${p.es}: ${p.en}. Vuelve a salir al final.`); }
     else avisar(estado, '');
     siguiente({ repetir: lado < 0 });
+  }
+
+  function conocida() {
+    if (!tarjeta) return;
+    const t = tarjeta, sello = h('span.sello.ya', { icono: 'acierto', 'aria-hidden': 'true' }, 'Conocida');
+    apagar();
+    tarjeta = null;
+    t.classList.add('sale');
+    t.append(sello);
+    despedir(t, sello);
+    dominarla();
   }
 
   function mostrar() {

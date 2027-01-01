@@ -2,7 +2,7 @@
 import { h, avisar, plural } from './dom.js';
 import { ICONOS } from './iconos.js';
 import { botonModo, rotulo, colorDeBarra, dibujo } from './apariencia.js';
-import { elDia, elegirGrupo, cerrarGrupo, dominar, nueva, completada, estadoDeNiveles, hueco, revolver, NIVELES } from './tarjetas.js';
+import { elDia, elegirGrupo, cerrarGrupo, dominar, nueva, completada, estadoDeNiveles, reemplazo, hueco, revolver, NIVELES } from './tarjetas.js';
 import { palabrasDe, leerProgreso, completarSignificados, misPalabras, nombreDe, temaDe, existe, imagenDe, SECCIONES } from './mazos.js';
 import { guardar, leer, quitar } from './guardado.js';
 import { caenHojas, aparecer } from './movimiento.js';
@@ -80,7 +80,7 @@ export async function vistaGrupo(seccion) {
     titulo.textContent = TITULOS[grupo.fase];
     [...pasos.children].forEach((li, i) => { const k = FASES.indexOf(grupo.fase); li.className = i < k ? 'hecho' : ''; i === k ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
     avisar(estado, grupo.sinTraducir && grupo.fase === 'deslizar' ? `No pude traducir ${plural(grupo.sinTraducir, 'palabra', 'palabras')}; saldrán otro día.` : '');
-    juego = JUEGOS[grupo.fase]({ grupo: quedan(), estado, imagenDe, actual, siguiente, fallo, dominarla });
+    juego = JUEGOS[grupo.fase]({ grupo: quedan(), estado, imagenDe, actual, siguiente, fallo, dominarla, seccion });
     cuerpo.replaceChildren(juego.el);
     aparecer(juego.el);
     contar();
@@ -110,14 +110,17 @@ export async function vistaGrupo(seccion) {
     progreso.set(p.en, dominar(antes, elDia()));
     grupo.dominadas.push(p.en);
     guardar('progreso', progreso.get(p.en)).catch(() => {});
-    const fase = grupo.fase;
+    const fase = grupo.fase, otra = reemplazo(palabras, grupo, progreso, elDia());
+    if (otra) { grupo.palabras.push(otra); grupo.cola.push(otra.en); }
     siguiente();
     if (!vivo || !juego) return;
-    avisar(estado, `«${p.en}» quedó completada. `, 'acierto');
+    avisar(estado, `«${p.en}» ya es conocida. ${otra ? 'Entró otra en su lugar. ' : ''}`, 'acierto');
     if (grupo.fase === fase) estado.append(h('button.enlace', { type: 'button', onclick: () => {
       progreso.set(p.en, antes);
       guardar('progreso', antes);
       grupo.dominadas = grupo.dominadas.filter((x) => x !== p.en);
+      // La que entró sale, si todavía no la practiqué
+      if (otra && grupo.cola.includes(otra.en) && !grupo.fallos.includes(otra.en)) { grupo.palabras = grupo.palabras.filter((x) => x.en !== otra.en); grupo.cola = grupo.cola.filter((x) => x !== otra.en); }
       grupo.cola = [p.en, ...grupo.cola.filter((x) => x !== p.en)];
       guardarGrupo();
       contar();

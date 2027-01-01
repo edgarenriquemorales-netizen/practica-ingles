@@ -11,6 +11,7 @@ const RUTAS = [
   [/^#\/videos$/, 0, 1, async () => (await import('./vista-biblioteca.js')).vistaBiblioteca()],
   [/^#\/tarjetas$/, 0, 2, async () => (await import('./vista-tarjetas.js')).vistaTarjetas()],
   [/^#\/tarjetas\/(\w+)$/, 1, 2, async (s) => (await import('./vista-grupo.js')).vistaGrupo(s)],
+  [/^#\/tarjetas\/(\w+)\/conocidas$/, 2, 2, async (s) => (await import('./vista-conocidas.js')).vistaConocidas(s)],
   [/^#\/libro$/, 0, 3, async () => (await import('./vista-libros.js')).vistaLibros()],
   [/^#\/libro\/([\w-]+)$/, 1, 3, async (id) => (await import('./vista-lector.js')).vistaLector(id)],
   [/^/, 0, 0, () => vistaHoy()],
