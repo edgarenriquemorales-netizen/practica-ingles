@@ -1,4 +1,4 @@
-# Práctica de inglés
+# Metas: práctica de inglés
 
 Página personal para practicar inglés (Oxford Test of English). Sin framework ni compilación.
 

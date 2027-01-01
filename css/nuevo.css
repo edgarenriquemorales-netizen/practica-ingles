@@ -33,7 +33,7 @@
 .nuevo .portada .boton.principal { --principal: #1F1413; --sobre-principal: #FFF3DC; --sombra: #E2703A; }
 .nuevo .portada :focus-visible { outline-color: var(--tinta); }
 .nuevo .portada-arriba { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-.marca { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 19px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; letter-spacing: -.01em; }
 .marca svg { width: 34px; stroke: currentColor; stroke-width: 2.4; }
 .nuevo .secciones { grid-column: 1 / -1; grid-row: 2; gap: 2px; margin: 8px -4px 0; }
 .nuevo .secciones a { border-radius: 10px; }

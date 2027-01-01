@@ -40,7 +40,7 @@ export function secciones(actual) {
 }
 
 /** Lo de arriba en cada sección: la marca, el menú y el modo. */
-export const cabecera = (actual) => h('div.portada-arriba', {}, h('p.marca', {}, escena('marca'), 'Práctica de inglés'), secciones(actual), botonModo());
+export const cabecera = (actual) => h('div.portada-arriba', {}, h('p.marca', {}, escena('marca'), 'Metas'), secciones(actual), botonModo());
 
 export function colorDeBarra(elemento) {
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(elemento).backgroundColor;
