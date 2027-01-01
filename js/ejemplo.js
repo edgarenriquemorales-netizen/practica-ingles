@@ -23,7 +23,7 @@ export async function otroEjemplo(palabra, frase, enElLibro) {
   const p = limpiar(palabra), clave = `ejemplo:${p}`, antes = recordado(clave);
   if (Array.isArray(antes) && !igual(antes[0], frase)) return { en: antes[0], es: antes[1], autor: antes[2], enlace: antes[3] };
   try {
-    const r = await fetch(direccionEjemplo(p), { signal: AbortSignal.timeout(5000) });
+    const r = await fetch(direccionEjemplo(p), { signal: AbortSignal.timeout(9000) });
     const e = r.ok && leerEjemplo(await r.json(), p, frase);
     if (e) { recordar({ [clave]: [e.en, e.es, e.autor, e.enlace] }); return e; }
   } catch { /* sin conexión o no responde: se sigue con lo de casa */ }
